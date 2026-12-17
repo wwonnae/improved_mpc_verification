@@ -201,3 +201,31 @@ def test_refine_is_deterministic():
     r1 = Q.refine(H, q, A, l, u, x0, np.zeros(len(l)))
     r2 = Q.refine(H, q, A, l, u, x0, np.zeros(len(l)))
     assert np.array_equal(r1.x, r2.x) and np.array_equal(r1.lam, r2.lam)
+
+
+def test_linear_algebra_failure_reported_as_singular(monkeypatch):
+    """화이트박스: LU 분해가 예외를 내면 'singular'로 돌려준다(인증하지 않는다)."""
+    H, q, A, l, u = _random_qp(13)
+
+    def boom(*a, **k):
+        raise np.linalg.LinAlgError("forced")
+    monkeypatch.setattr(Q.la, "lu_factor", boom)
+    out = Q.active_set_refine(H, q, A, l, u, np.zeros(H.shape[0]), np.zeros(len(l)))
+    assert out[2] is False and out[4] == "singular"
+
+
+def test_nonfinite_kkt_solution_reported(monkeypatch):
+    """화이트박스: KKT 해에 NaN이 나오면 'nonfinite'로 돌려준다."""
+    H, q, A, l, u = _random_qp(14)
+    monkeypatch.setattr(Q.la, "lu_solve", lambda lu, rhs, check_finite=False: np.full(rhs.shape, np.nan))
+    out = Q.active_set_refine(H, q, A, l, u, np.zeros(H.shape[0]), np.zeros(len(l)))
+    assert out[2] is False and out[4] == "nonfinite"
+
+
+def test_kkt_check_failure_after_converged_active_set(monkeypatch):
+    """화이트박스: 활성집합이 수렴해도 최종 KKT 검사를 못 통과하면 인증하지 않는다('kkt_check')."""
+    H, q, A, l, u = _random_qp(15)
+    x, lam, st = Q.clarabel_solve(H, q, A, l, u)
+    monkeypatch.setattr(Q, "certified", lambda viol: False)
+    out = Q.active_set_refine(H, q, A, l, u, x, lam)
+    assert out[2] is False and out[4] == "kkt_check"

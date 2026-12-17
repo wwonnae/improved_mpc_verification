@@ -164,11 +164,10 @@ def active_set_refine(H: np.ndarray, q: np.ndarray, A: np.ndarray, l: np.ndarray
             lam = _scatter_duals(lam_m, group, A @ x, l, u)
             ok = certified(kkt_violation(H, q, A, l, u, x, lam))
             return (x, lam, True, k, "ok") if ok else (None, None, False, k, "kkt_check")
-        if k == max_iter:
-            break
-        U = (U & ~bu) | vu
-        L = (L & ~bl) | vl
-        U &= ~L
+        if k < max_iter:   # 마지막 시도 뒤에는 갱신하지 않는다
+            U = (U & ~bu) | vu
+            L = (L & ~bl) | vl
+            U &= ~L
     return None, None, False, max_iter, "max_iter"
 
 

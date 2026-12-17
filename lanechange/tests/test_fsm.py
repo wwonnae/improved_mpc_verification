@@ -150,3 +150,11 @@ def test_safe_stop_is_terminal_no_recovery():
     out = step(fsm, sr, y=0.0, psi_deg=0.0, t=T0)
     assert out.state == FSMState.SAFE_STOP
     assert out is fsm  # 상태 불변이므로 새 FSM을 만들지 않고 그대로 반환
+
+
+def test_unknown_state_is_left_unchanged():
+    """REQ-FSM-01: 상태는 5개뿐이다. 그 밖의 값이 들어오면(정의되지 않은 상태) 어떤 전이도 하지 않고 그대로 둔다."""
+    from lanechange.baseline.fsm import FSM, SensorReadings, step
+    odd = FSM(state="UNKNOWN", last_change_t=0.0, state_enter_t=0.0)
+    out = step(odd, SensorReadings(front_gap=5.0, left_clear=True, right_clear=True), 0.0, 0.0, 10.0)
+    assert out is odd

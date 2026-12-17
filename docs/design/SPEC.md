@@ -102,6 +102,7 @@
 | REQ-SIM-03 | 초기 조건: v0–U(0.3,0.5)m/s, y0–**TruncatedNormal(0, 0.05², [−0.15,0.15])**, ψ0=0 | `SETTINGS_DECISION.md` "확정된 설정값 목록" 2 — 절단하지 않으면 KEEP_L2 위치제약 \|y\|≤0.15(REQ-MPC-04)를 벗어난 값을 뽑을 수 있어 첫 스텝부터 QP infeasible 가능. ψ0는 0으로 둠 |
 | REQ-SIM-04 | 에피소드: 최대 200 step(10s at 20Hz), "안전하게 회피 및 복귀를 완료" 또는 SAFE_STOP 도달 시 종료 | 기준 설계(구조). "완료"의 정확한 트리거는 REQ-SIM-05 |
 | REQ-SIM-05 | "완료" 트리거 정의 | `SETTINGS_DECISION.md` §6 — EVADE_L에 진입했던 에피소드가 다시 KEEP_L2 상태가 되면 완료(REQ-FSM-02e 조건이 위치·헤딩을 요구하므로 "안전하게"를 내포) |
+| REQ-SIM-07 | 기준 시나리오(`paper`)의 좌측 차로(L1)에는 장애물이 없다 — 따라서 left_clear는 항상 참이고 SAFE_STOP은 0건이 기대값이다. 좌측 차로 장애물(REQ-FSM-02b, SAFE_STOP 경로)은 별도의 추가 검증 시나리오(`left_obstacle`)로 확인한다 | 기준 설계(시나리오 범위). 측정 기대값은 `MEASURE_PLAN.md` P트랙 표 |
 | REQ-SIM-08 | 충돌(collision) 판정: 실거리 기반 기하 판정 — front_gap(종방향)만으로는 차선변경 중 옆면·모서리 접촉을 못 잡음(재검토로 확인) | `SETTINGS_DECISION.md` §8(안전거리 G_SAFE_MIN=0.20은 "정지 거리"이지 "충돌 거리"가 아님) |
 
 ## REQ-EVAL: 평가 지표 정의

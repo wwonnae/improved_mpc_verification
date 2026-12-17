@@ -102,3 +102,17 @@ def test_i6_row_groups_merge_only_constant_rows():
     dyn = range(mpc._row_dyn0, mpc._row_dyn0 + 2 * (mpc.N - 1))
     assert all(counts[mpc._row_group[r]] == 1 for r in dyn)
     assert counts.max() >= 2   # δ0 경계 행과 첫 rate 행은 합쳐진다
+
+
+def test_i2_wide_variant_and_cap_hit_without_i1():
+    """화이트박스(improved/mpc.py): I2 'wide'(ψ 하한 없음)가 step 1에서 활성이면 y 하한만 기록하고,
+    I1이 꺼진 채 반복 상한에 걸리면 조향 경계만으로 근사해 채택 여부를 정한다(rate 검사 없음)."""
+    from lanechange.improved.sensors import FrontObstacleInfo
+    mpc = ImprovedMPC(enable_i1=False, enable_i1b=True, enable_i2=True, enable_i3=False, i2_variant="wide",
+                      enable_i5=True, i5_max_iter=1)
+    info = FrontObstacleInfo(gap_near=0.0, gap_far=0.3, y_lo=-0.075, y_hi=0.075)
+    r = mpc.solve(y0=0.0, psi0_rad=0.0, v0=0.5, target_y=0.30, state_name="EVADE_L", delta_prev_deg=0.0,
+                  obstacle_info=info)
+    assert r.i2_active and r.i2_y_lower_bound is not None and r.i2_psi_lower_bound is None
+    assert r.solver_status == "maximum iterations reached"
+    assert r.ok != r.approx_rejected

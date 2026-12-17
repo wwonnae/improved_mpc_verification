@@ -223,12 +223,12 @@ def run_episode(scenario: Scenario, mpc: Optional[ImprovedMPC] = None,
                     _record(breakdown, "steering_rate", rate_excess, fsm.state.value)
             # SETTINGS_DECISION.md §19 검증(제어 로직 아님): 고정 상수(TOL_DELTA_DEG)가
             # 아니라 이 스텝 자신의 실측 노름으로 구한 derived_tol_deg(가정 없음)와 비교.
-            if lat.mpc_result is not None:
-                max_derived_tol_deg = max(max_derived_tol_deg, lat.mpc_result.derived_tol_deg)
-                if angle_excess > lat.mpc_result.derived_tol_deg:
-                    steering_angle_violation_rigorous_count += 1
-                if rate_excess > lat.mpc_result.derived_tol_deg:
-                    steering_rate_violation_rigorous_count += 1
+            # (이 블록 전체가 이미 lat.mpc_result is not None 안이다 — v3에서 중복 조건만 뺐다, 동작 동일)
+            max_derived_tol_deg = max(max_derived_tol_deg, lat.mpc_result.derived_tol_deg)
+            if angle_excess > lat.mpc_result.derived_tol_deg:
+                steering_angle_violation_rigorous_count += 1
+            if rate_excess > lat.mpc_result.derived_tol_deg:
+                steering_rate_violation_rigorous_count += 1
 
         v_cmd = longitudinal.compute_v_cmd(fsm.state)
 
