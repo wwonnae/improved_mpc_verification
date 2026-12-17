@@ -1,0 +1,67 @@
+# 저장된 이상탐지 결과 재현 대조 — docs/verification/CI.md "결과 재현 대조"
+# - 각 결과 폴더를 그 결과를 만든 스크립트의 --check로 다시 계산해 바이트 단위로 대조한다(허용오차 없음).
+# - windows: Windows에서 만든 원본 폴더를 대조한다.
+# - ubuntu: 원본이 Linux에서도 그대로 재현되는 폴더는 원본을, 아니면 linux_reference/ 재계산본을 대조한다
+#   (계산값 끝자리 차이 때문, lanechange/anomaly/DESIGN.md §28-1). 대상 목록은 docs/verification/ci/check_results.py.
+# - 실행 시간이 길어(약 30–60분) tests-and-golden과 분리했다.
+name: results-check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: results-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.os }} / py3.9
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux
+          - os: windows-2025
+            target: windows
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+          cache: pip
+          cache-dependency-path: lanechange/requirements-py39.txt
+
+      - name: Install (pinned)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r lanechange/requirements-py39.txt
+
+      - name: Record environment
+        run: |
+          mkdir -p ci-out
+          python -c "import platform,sys;print(platform.platform(), platform.processor(), sys.version)" | tee ci-out/env.txt
+          python -m pip freeze | tee -a ci-out/env.txt
+
+      - name: Results --check
+        run: python docs/verification/ci/check_results.py --os ${{ matrix.target }} 2>&1 | tee ci-out/results_check.txt; exit ${PIPESTATUS[0]}
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: results-check-${{ matrix.os }}
+          path: ci-out/
