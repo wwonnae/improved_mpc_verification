@@ -2,3 +2,4 @@ numpy>=2.0,<3.0
 scipy>=1.10,<2.0
 osqp>=1.0,<2.0
 pytest>=7.0
+clarabel>=0.11,<0.12      # v3 I6(KKT 인증 정밀해)의 내점법 보조 풀이(docs/design/DESIGN_IMPROVED_V3.md)

@@ -40,6 +40,10 @@ I5_MAX_ITER = 972
 # i5_time_limit_off fixture로 이 값을 끄고 검증한다(제품 값은 그대로).
 I5_TIME_LIMIT_SEC = 0.045
 
+# ===== I6(v3, DESIGN_IMPROVED_V3.md): KKT 인증 정밀해 =====
+# 기본 False면 v2와 동작이 같다. v3 조합은 ImprovedMPC(..., enable_i6=True)로 명시해서 쓴다.
+ENABLE_I6_CERTIFIED_REFINE = False
+
 # ===== I1b: 위치제약 소프트화(y,psi) ell-1 벌점 가중치 =====
 # 해석적 도출(DESIGN_IMPROVED.md I1b, exact penalty 조건): 원 하드 문제 KKT 승수 상한을
 # y: 2*qy*0.75*N=2250, psi: 2*qpsi*80deg(rad)*N=1047 로 보수적으로 추정하고, 최댓값(2250)에

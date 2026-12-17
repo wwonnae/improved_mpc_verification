@@ -22,6 +22,9 @@
   limit reached"만이 아니라 "solved inaccurate"/"solved"로도 보고되므로, 발동 여부
   (`time_limit_hit`)는 status 문자열이 아니라 `time_limit_fingerprint`(status+반복 수)로
   판정한다. 이 판정은 기록용이며 제어 분기는 지금처럼 status로만 갈린다.
+- I6(`ENABLE_I6_CERTIFIED_REFINE`, docs/design/DESIGN_IMPROVED_V3.md): OSQP가 낸 해(상태와 무관)를 KKT 조건으로
+  인증한 정밀 최적해로 바꾼다(`qp_refine.py`: 활성집합 정밀화 → 안 되면 Clarabel). 인증되면 그 해를 쓰고,
+  인증되지 않으면 v2와 같은 경로(status 판정 → I3)로 간다.
 
 플래그가 전부 False이면 구조상 baseline의 하드 제약 QP와 수학적으로 동일한 문제가
 된다(슬랙 상한 0, rate 행 비활성) -- Stage 0 동치성 테스트로 확인한다.
@@ -41,6 +44,7 @@ import osqp
 from lanechange.baseline import config as base_config
 from . import config as improved_config
 from .sensors import FrontObstacleInfo
+from . import qp_refine
 
 _DEG2RAD = math.pi / 180.0
 _RAD2DEG = 180.0 / math.pi
@@ -106,6 +110,9 @@ class MPCResult:
     # (2026-10-14 정정 전에는 solver_status=="run time limit reached"만 셌다 -- 절단의 일부를 놓침)
     ax_inf_norm: float = 0.0       # ||Ax||_inf(현재 solve의 실제 A,x로 계산, 근사 아님)
     prim_res: float = 0.0          # res.info.prim_res(OSQP이 보고하는 ||Ax-z||_inf 그 자체)
+    i6_certified: bool = False     # I6: KKT로 인증한 정밀해를 썼는지
+    i6_source: str = ""            # I6: "active_set" | "clarabel" | ""(미사용·인증 실패)
+    i6_iterations: int = 0         # I6: 활성집합 갱신 횟수
     derived_tol_deg: float = 0.0   # eps_abs+eps_rel*(ax_inf_norm+prim_res), deg 환산 --
     # SETTINGS_DECISION.md §19가 쓴 "해석적 상한"(Z_max=1.396rad 가정)이 실측으로
     # 뒷받침되는지 검증하기 위한 스텝별 실제 허용오차(≥ Z_max 가정 없이 그 solve의
@@ -124,7 +131,7 @@ class ImprovedMPC:
     def __init__(self, enable_i1: Optional[bool] = None, enable_i1b: Optional[bool] = None,
                  enable_i2: Optional[bool] = None, enable_i3: Optional[bool] = None,
                  i2_variant: str = "wide", enable_i5: Optional[bool] = None,
-                 i5_max_iter: Optional[int] = None):
+                 i5_max_iter: Optional[int] = None, enable_i6: Optional[bool] = None):
         """플래그를 생략하면 improved/config.py의 현재 값을 사용한다(ablation 실행 시
         인스턴스별로 명시적으로 넘기는 것을 권장).
         i2_variant: "wide"(기존 I2, MARGIN_I2=0.272m, 헤딩 제약 추가 없음) 또는
@@ -132,7 +139,8 @@ class ImprovedMPC:
         DESIGN_IMPROVED.md I2' 참고). enable_i2=False면 이 값은 쓰이지 않는다.
         enable_i5/i5_max_iter: DESIGN_IMPROVED_V2.md I5(반복 상한, 주 메커니즘) --
         enable_i5=False(기본)면 OSQP setup() kwargs가 I5 도입 이전(1회차)과 완전히
-        동일하다(max_iter=20000, time_limit 미지정)."""
+        동일하다(max_iter=20000, time_limit 미지정).
+        enable_i6: DESIGN_IMPROVED_V3.md I6(KKT 인증 정밀해). False(기본)면 v2와 동작이 같다."""
         self.enable_i1 = improved_config.ENABLE_I1_RATE_AWARE_MPC if enable_i1 is None else enable_i1
         self.enable_i1b = improved_config.ENABLE_I1B_SOFT_CONSTRAINTS if enable_i1b is None else enable_i1b
         self.enable_i2 = improved_config.ENABLE_I2_OBSTACLE_AWARE_MPC if enable_i2 is None else enable_i2
@@ -141,6 +149,7 @@ class ImprovedMPC:
         self.i2_variant = i2_variant
         self.enable_i5 = improved_config.ENABLE_I5_ITER_CAP_MPC if enable_i5 is None else enable_i5
         self.i5_max_iter = improved_config.I5_MAX_ITER if i5_max_iter is None else i5_max_iter
+        self.enable_i6 = improved_config.ENABLE_I6_CERTIFIED_REFINE if enable_i6 is None else enable_i6
         if self.enable_i5:
             assert self.i5_max_iter is not None and self.i5_max_iter > 0, \
                 "enable_i5=True면 i5_max_iter(또는 improved_config.I5_MAX_ITER)를 양의 정수로 지정해야 함"
@@ -191,6 +200,14 @@ class ImprovedMPC:
         self._osqp_check_termination = int(self.prob.settings.check_termination)
         self._fail_count = 0
         self._last_solution_deltas: Optional[np.ndarray] = None  # I3용(rad), 길이 N
+        if self.enable_i6:
+            # I6: 헤시안(대칭)과 같은 계수 행 묶음은 solve마다 같으므로 한 번만 만든다. 속도(v)에 따라 값이 바뀌는
+            # 행은 동역학 등식 행뿐이고, 그 행들은 서로·다른 행과 계수가 같을 수 없다(아래 assert로 확인).
+            self._H_dense = qp_refine.symmetric_from_upper(self.P)
+            self._row_group = qp_refine.row_groups(self.A.toarray())
+            dyn_rows = range(self._row_dyn0, self._row_dyn0 + 2 * (N - 1))
+            counts = np.bincount(self._row_group)
+            assert all(counts[self._row_group[r]] == 1 for r in dyn_rows), "동역학 행이 다른 행과 합쳐지면 안 됨"
 
     def _idx_delta(self, k: int) -> int:
         return self._idx_delta0 + k
@@ -462,6 +479,24 @@ class ImprovedMPC:
         prim_res = float(getattr(res.info, "prim_res", 0.0))
         derived_tol_rad = base_config.OSQP_EPS_ABS + _EPS_REL * (ax_inf_norm + prim_res)
         derived_tol_deg = derived_tol_rad * _RAD2DEG
+
+        if self.enable_i6:
+            # I6(DESIGN_IMPROVED_V3.md): OSQP 상태와 무관하게 KKT로 인증한 정밀해를 찾는다. 인증되면 그 해를 쓴다.
+            rr = qp_refine.refine(self._H_dense, q, A_cur.toarray(), l, u, np.asarray(res.x, dtype=float),
+                                  np.asarray(res.y, dtype=float), group=self._row_group)
+            if rr.certified:
+                deltas_rad = np.array([rr.x[self._idx_delta(k)] for k in range(N)])
+                self._last_solution_deltas = deltas_rad
+                compute_ms = (time.perf_counter() - t_start) * 1000.0
+                return MPCResult(delta_deg=float(deltas_rad[0] * _RAD2DEG), solver_status=status, ok=True,
+                                  fallback_used=False, warm_start_shift_used=False,
+                                  compute_time_ms=compute_ms, approx_rejected=False,
+                                  i2_active=i2_active_step1, i2_y_lower_bound=i2_y_lo_step1,
+                                  i2_psi_lower_bound=i2_psi_lo_step1,
+                                  iterations=iterations, time_limit_hit=time_limit_hit,
+                                  i6_certified=True, i6_source=rr.source, i6_iterations=rr.iterations,
+                                  ax_inf_norm=ax_inf_norm, prim_res=prim_res,
+                                  derived_tol_deg=derived_tol_deg)
 
         if status in ("solved", "solved inaccurate"):
             ok = True

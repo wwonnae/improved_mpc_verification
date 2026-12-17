@@ -6,4 +6,8 @@
 numpy==2.0.2
 scipy==1.13.1
 osqp==1.1.1
+# v3 I6(2026-12-18 추가): KKT 인증 정밀해의 보조 풀이. Linux(Python 3.9.25)에서 설치·전체 테스트 확인.
+clarabel==0.11.1
+cffi==2.0.0
+pycparser==2.23
 pytest==8.4.2
