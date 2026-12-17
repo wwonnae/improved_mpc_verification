@@ -126,12 +126,14 @@ def test_determinism():
 
 
 def test_freeze_ok_requires_clean_and_cl_tag():
-    """§24 폐루프 동결 가드: clean + HEAD의 anomaly-cl-freeze 태그만 통과(오프라인 평가 태그는 불통과)."""
+    """§24·§30 폐루프 동결 가드: clean + HEAD의 이번 iteration 폐루프 태그만 통과
+    (오프라인 평가 태그, iteration 3 태그는 불통과)."""
     from lanechange.anomaly import closed_loop as cl
-    assert cl.EVAL_FREEZE_TAG == "anomaly-cl-freeze"
+    assert cl.EVAL_FREEZE_TAG == "anomaly-it4-cl-freeze"
     assert not cl.freeze_ok({"dirty": True, "tag": cl.EVAL_FREEZE_TAG, "commit": "x"})[0]
     assert not cl.freeze_ok({"dirty": False, "tag": None, "commit": "x"})[0]
-    assert not cl.freeze_ok({"dirty": False, "tag": "anomaly-eval-freeze", "commit": "x"})[0]
+    assert not cl.freeze_ok({"dirty": False, "tag": "anomaly-it4-eval-freeze", "commit": "x"})[0]
+    assert not cl.freeze_ok({"dirty": False, "tag": "anomaly-cl-freeze", "commit": "x"})[0]
     assert cl.freeze_ok({"dirty": False, "tag": cl.EVAL_FREEZE_TAG, "commit": "x"})[0]
 
 
@@ -323,7 +325,7 @@ def test_main_refuses_eval_seeds_without_freeze(monkeypatch, capsys):
     assert e.value.code != 0
     assert "거부" in capsys.readouterr().err
 
-    monkeypatch.setattr(cl, "git_info", lambda: {"dirty": False, "tag": "anomaly-eval-freeze", "commit": "x"})
+    monkeypatch.setattr(cl, "git_info", lambda: {"dirty": False, "tag": "anomaly-it4-eval-freeze", "commit": "x"})
     with pytest.raises(SystemExit) as e:
         cl.main()
     assert e.value.code != 0

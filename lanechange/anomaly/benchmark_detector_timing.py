@@ -202,7 +202,7 @@ def run_normal_episode(scenario_kind: str, seed: int, detector) -> dict:
     """`common.run_anomaly_episode`(kind=None)와 같은 시나리오·노이즈·자이로·MPC 생성."""
     sc = generate_anomaly_scenario(seed, left_obstacle=(scenario_kind == "leftobs"))
     return timed_episode(
-        sc, detector, ImprovedMPC(**an_config.V2_MPC_FLAGS),
+        sc, detector, ImprovedMPC(**an_config.MPC_FLAGS),
         noise_profile=base_sensors.NOISE_PROFILES[an_config.NORMAL_NOISE_PROFILE],
         noise_rng=np.random.default_rng((seed, an_config.NOISE_STREAM_ID)),
         gyro_rng=np.random.default_rng((seed, an_config.GYRO_STREAM_ID)),

@@ -32,7 +32,7 @@ def run_anomaly_episode(seed: int, kind: Optional[str] = None, left_obstacle: bo
     spec = None if kind is None else sample_fault(kind, sc)
     profile = base_sensors.NOISE_PROFILES[an_config.NORMAL_NOISE_PROFILE]
     return run_episode(
-        sc, mpc=ImprovedMPC(**an_config.V2_MPC_FLAGS), fault=spec, detector=detector,
+        sc, mpc=ImprovedMPC(**an_config.MPC_FLAGS), fault=spec, detector=detector,
         noise_profile=profile, noise_rng=np.random.default_rng((seed, an_config.NOISE_STREAM_ID)),
         gyro_rng=np.random.default_rng((seed, an_config.GYRO_STREAM_ID)), sigma_gyro_deg=sigma_gyro_deg,
         max_steps=an_config.ANOMALY_MAX_STEPS, terminate_on_departure=True, record_alog=record_alog)

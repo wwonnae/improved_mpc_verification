@@ -14,6 +14,10 @@ V2_MPC_FLAGS = dict(enable_i1=True, enable_i1b=True, enable_i2=True, enable_i3=T
                     i2_variant="narrow", enable_i5=True,
                     i5_max_iter=improved_config.I5_MAX_ITER)
 assert V2_MPC_FLAGS["i5_max_iter"] == 972
+# iteration 4(DESIGN.md §30, 2026-12-18): 기준 제어기를 improved v3(v2 + I6, KKT 인증 정밀해)로 바꾼다.
+V3_MPC_FLAGS = dict(V2_MPC_FLAGS, enable_i6=True)
+# 결과 폴더의 iteration(없으면 1)에 맞는 제어기. --check는 저장된 iteration으로 고른다(use_iteration).
+MPC_FLAGS_BY_ITERATION = {1: V2_MPC_FLAGS, 2: V2_MPC_FLAGS, 3: V2_MPC_FLAGS, 4: V3_MPC_FLAGS}
 
 # ===== D2: 정상 변동 = 기존 S4 노이즈 프로파일(baseline/sensors.py NOISE_PROFILES) =====
 NORMAL_NOISE_PROFILE = "low"
@@ -40,12 +44,14 @@ TARGET_EPISODE_FAR = 0.02
 # ===== seed 대역 (DESIGN.md §6) =====
 SEEDS_NORMAL_TRAIN = list(range(3000, 3200))   # 정상 학습·임계값(T)
 SEEDS_FAULT_DEV = list(range(3200, 3300))      # 고장 설계 dev(D) — 임계값 결정 금지
-SEEDS_OFFLINE_EVAL = list(range(4000, 4100))   # 오프라인 평가(E), 확정 코드에 1회
-SEEDS_CLOSED_LOOP = list(range(5000, 5100))    # 폐루프 평가(C), 1회
+SEEDS_OFFLINE_EVAL = list(range(8000, 8100))   # 오프라인 평가(E), 확정 코드에 1회 — iteration 4(§30). iteration 3은 4000~4099
+SEEDS_CLOSED_LOOP = list(range(9000, 9100))    # 폐루프 평가(C), 1회 — iteration 4(§30). iteration 3은 5000~5099
+SEEDS_USED_BEFORE_IT4 = list(range(4000, 4100)) + list(range(5000, 5100))   # iteration 3 평가 대역(다시 쓰지 않음)
 
 # 기존 사용 대역(0~1099: P·dev·S4~S7 dev 등, 2000~2099: E3)과 겹치지 않음을 고정
 _EXISTING = set(range(0, 1100)) | set(range(2000, 2100))
-_BANDS = [SEEDS_NORMAL_TRAIN, SEEDS_FAULT_DEV, SEEDS_OFFLINE_EVAL, SEEDS_CLOSED_LOOP]
+_EXISTING |= set(range(6000, 6100))   # improved v3 eval(run_eval_v3.py)
+_BANDS = [SEEDS_NORMAL_TRAIN, SEEDS_FAULT_DEV, SEEDS_OFFLINE_EVAL, SEEDS_CLOSED_LOOP, SEEDS_USED_BEFORE_IT4]
 for _i, _a in enumerate(_BANDS):
     assert not (set(_a) & _EXISTING), "기존 seed 대역과 겹침"
     for _b in _BANDS[_i + 1:]:
@@ -73,6 +79,14 @@ THRESHOLD_QUANTILE = 1.0 - TARGET_EPISODE_FAR  # 0.98, np.quantile(method="highe
 # 임계값(SEEDS_NORMAL_TRAIN) 정상 주행에 쓰는 시나리오. "far"=원거리, "leftobs"=좌측 장애물.
 # iteration 1 결과 파일에는 이 필드가 없으며 ("far",)로 간주한다(--check 호환).
 # iteration 3(DESIGN.md §18, 2026-10-02): A에 ir_miss 채널 추가, A 임계값 재계산.
-ITERATION = 3
+# iteration 4(DESIGN.md §30, 2026-12-18): 기준 제어기 v3(I6). 탐지기·고장·정책은 iteration 3과 같다.
+ITERATION = 4
+MPC_FLAGS = dict(MPC_FLAGS_BY_ITERATION[ITERATION])
+
+
+def use_iteration(iteration) -> None:
+    """--check 전용: 저장된 결과의 iteration(없으면 1)에 맞는 제어기 플래그로 바꾼다."""
+    global MPC_FLAGS
+    MPC_FLAGS = dict(MPC_FLAGS_BY_ITERATION[iteration or 1])
 NORMAL_SCENARIOS = ("far", "leftobs")
 NORMAL_SCENARIOS_IT1 = ("far",)

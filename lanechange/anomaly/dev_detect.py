@@ -114,6 +114,7 @@ def main():
     if args.check:
         d = Path(args.check)
         meta = json.loads((d / "summary.json").read_text(encoding="utf-8"))["meta"]
+        an_config.use_iteration(meta.get("iteration"))   # 저장된 iteration의 제어기로 다시 계산(DESIGN.md §30)
         seeds = list(range(meta["seeds"][0], meta["seeds"][1] + 1))
         rows = compute(make_det_cfg(meta.get("detector", "A"), meta["h"], meta["sigma_gyro_deg"],
                                     meta.get("model_dir")), seeds)

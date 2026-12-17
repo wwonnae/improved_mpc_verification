@@ -75,6 +75,7 @@ def main():
     if args.check:
         d = Path(args.check)
         old = json.loads((d / "thresholds.json").read_text(encoding="utf-8"))
+        an_config.use_iteration(old.get("iteration"))   # 저장된 iteration의 제어기로 다시 계산(DESIGN.md §30)
         seeds = list(range(old["seeds"][0], old["seeds"][1] + 1))
         scenarios = tuple(old.get("scenarios", an_config.NORMAL_SCENARIOS_IT1))
         rows, thr = compute(old["sigma_gyro_deg"], seeds, scenarios)

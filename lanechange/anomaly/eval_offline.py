@@ -522,6 +522,7 @@ def _print_summary(summary: dict) -> None:
 
 def _check(path: Path) -> None:
     meta = json.loads((path / "meta.json").read_text(encoding="utf-8"))
+    an_config.use_iteration(meta.get("iteration"))   # 저장된 iteration의 제어기로 다시 계산(DESIGN.md §30)
     seeds = list(range(meta["seeds"][0], meta["seeds"][1] + 1))
     h_by_detector = meta["h_by_detector"]
     model_dirs = meta["model_dirs"]
@@ -558,7 +559,7 @@ def _check(path: Path) -> None:
     sys.exit(0 if ok else 1)
 
 
-EVAL_FREEZE_TAG = "anomaly-eval-freeze"
+EVAL_FREEZE_TAG = "anomaly-it4-eval-freeze"  # iteration 3: anomaly-eval-freeze
 
 
 def freeze_ok(info: dict) -> "tuple[bool, str]":

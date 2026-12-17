@@ -40,6 +40,7 @@ def _new_out(src: Path) -> Path:
 
 def _common(src: Path) -> "tuple[dict, Path]":
     meta = json.loads((src / "meta.json").read_text(encoding="utf-8"))
+    an_config.use_iteration(meta.get("iteration"))
     out = _new_out(src)
     shutil.copyfile(src / "meta.json", out / "meta.json")
     return meta, out
@@ -49,6 +50,7 @@ def threshold(src: Path) -> Path:
     """calibrate_a --check와 같은 입력(thresholds.json의 σ·seed·시나리오)으로 다시 계산한다.
     thresholds.json은 입력 기록이라 원본을 복사하되, 다시 계산한 h가 원본과 다르면 멈춘다."""
     old = json.loads((src / "thresholds.json").read_text(encoding="utf-8"))
+    an_config.use_iteration(old.get("iteration"))
     seeds = list(range(old["seeds"][0], old["seeds"][1] + 1))
     scenarios = tuple(old.get("scenarios", an_config.NORMAL_SCENARIOS_IT1))
     rows, thr = CA.compute(old["sigma_gyro_deg"], seeds, scenarios)
@@ -63,6 +65,7 @@ def threshold(src: Path) -> Path:
 def dev_detect(src: Path) -> Path:
     """dev_detect --check와 같은 입력(summary.json의 meta)으로 다시 계산한다. summary.json은 같은 meta로 다시 쓴다."""
     meta = json.loads((src / "summary.json").read_text(encoding="utf-8"))["meta"]
+    an_config.use_iteration(meta.get("iteration"))
     seeds = list(range(meta["seeds"][0], meta["seeds"][1] + 1))
     rows = DD.compute(DD.make_det_cfg(meta.get("detector", "A"), meta["h"], meta["sigma_gyro_deg"],
                                       meta.get("model_dir")), seeds)

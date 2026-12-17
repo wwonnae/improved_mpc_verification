@@ -105,7 +105,7 @@ def run_episode(scenario: Scenario, mpc: Optional[ImprovedMPC] = None,
                 max_steps: int = config.MAX_STEPS,
                 terminate_on_departure: bool = False,
                 record_alog: bool = True) -> AnomalyEpisodeResult:
-    mpc = mpc if mpc is not None else ImprovedMPC(**an_config.V2_MPC_FLAGS)
+    mpc = mpc if mpc is not None else ImprovedMPC(**an_config.MPC_FLAGS)
     injector = FaultInjector(fault)
     if detector is not None:
         detector.reset()

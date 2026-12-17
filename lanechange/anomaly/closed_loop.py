@@ -101,7 +101,7 @@ def run_closed_loop_episode(scenario: Scenario, mpc: Optional[ImprovedMPC] = Non
     assert policy in POLICIES
     if policy == "P2" and detector is None:
         raise ValueError("P2는 탐지기(A)가 필요하다")
-    mpc = _MPCTimingRecorder(mpc if mpc is not None else ImprovedMPC(**an_config.V2_MPC_FLAGS))
+    mpc = _MPCTimingRecorder(mpc if mpc is not None else ImprovedMPC(**an_config.MPC_FLAGS))
     injector = FaultInjector(fault)
     if detector is not None:
         detector.reset()
@@ -301,7 +301,7 @@ HEADER = ["run", "seed", "outcome", "total_steps", "finish_step", "onset", "dura
 # §24-2: 실행 PC 부하에 따라 달라질 수 있는 진단값 — episodes CSV와 분리, --check 비교 대상 아님.
 DIAG_FILE = "diag_timing.csv"
 DIAG_HEADER = ["combo", "run", "seed", "time_limit_hits", "max_solve_ms"]
-EVAL_FREEZE_TAG = "anomaly-cl-freeze"
+EVAL_FREEZE_TAG = "anomaly-it4-cl-freeze"  # iteration 3: anomaly-cl-freeze
 
 
 def run_closed_loop_from_seed(run: str, seed: int, policy: str, detector,
@@ -313,7 +313,7 @@ def run_closed_loop_from_seed(run: str, seed: int, policy: str, detector,
     spec = None if kind is None else sample_fault(kind, sc)
     profile = base_sensors.NOISE_PROFILES[an_config.NORMAL_NOISE_PROFILE]
     return run_closed_loop_episode(
-        sc, mpc=ImprovedMPC(**an_config.V2_MPC_FLAGS), fault=spec, detector=detector, policy=policy,
+        sc, mpc=ImprovedMPC(**an_config.MPC_FLAGS), fault=spec, detector=detector, policy=policy,
         noise_profile=profile, noise_rng=np.random.default_rng((seed, an_config.NOISE_STREAM_ID)),
         gyro_rng=np.random.default_rng((seed, an_config.GYRO_STREAM_ID)), sigma_gyro_deg=sigma_gyro_deg,
         max_steps=an_config.ANOMALY_MAX_STEPS, terminate_on_departure=True)
@@ -534,6 +534,7 @@ def _check(path: Path, combos: Optional[List[str]] = None) -> None:
     partial = combos is not None and list(combos) != COMBO_NAMES
     names = COMBO_NAMES if combos is None else list(combos)
     meta = json.loads((path / "meta.json").read_text(encoding="utf-8"))
+    an_config.use_iteration(meta.get("iteration"))   # 저장된 iteration의 제어기로 다시 계산(DESIGN.md §30)
     seeds = list(range(meta["seeds"][0], meta["seeds"][1] + 1))
     rows, diag = compute(seeds, meta["h_by_detector"], meta["model_dirs"], combos=names)
     baseline_rows = None
