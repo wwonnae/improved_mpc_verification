@@ -1,0 +1,21 @@
+{
+  "purpose": "폐루프 평가(DESIGN.md §13-6·§24)",
+  "seeds_mode": "eval",
+  "seeds": [
+    5000,
+    5099
+  ],
+  "iteration": 3,
+  "threshold_dirs": {
+    "A": "lanechange\\results\\anomaly\\20261002_104706_3층PC108_it3_threshold_a"
+  },
+  "model_dirs": {},
+  "h_by_detector": {
+    "A": 9.210921221467048
+  },
+  "combos": [
+    "P0",
+    "P1_A",
+    "P2_A"
+  ]
+}

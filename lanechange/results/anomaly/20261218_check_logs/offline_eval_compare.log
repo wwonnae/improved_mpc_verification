@@ -1,0 +1,22 @@
+episodes_A.csv: 1100행, 부동소수점 끝자리 차이 {'max_score': 54}
+  열 total_steps: run=steer_delay seed=4010 저장본 '104' vs 재계산 '103'
+episodes_A_mismatch0.5.csv: 1100행, 부동소수점 끝자리 차이 {'max_score': 41}
+  열 total_steps: run=steer_delay seed=4010 저장본 '104' vs 재계산 '103'
+episodes_A_mismatch2.csv: 1100행, 부동소수점 끝자리 차이 {'max_score': 75}
+  열 total_steps: run=steer_delay seed=4010 저장본 '104' vs 재계산 '103'
+episodes_A_mismatch5.csv: 1100행, 부동소수점 끝자리 차이 {'max_score': 83}
+  열 total_steps: run=steer_delay seed=4010 저장본 '104' vs 재계산 '103'
+episodes_A_sg0.05.csv: 1100행, 부동소수점 끝자리 차이 {'max_score': 55}
+  열 total_steps: run=steer_delay seed=4010 저장본 '104' vs 재계산 '103'
+episodes_A_sg5.csv: 1100행, 부동소수점 끝자리 차이 {'max_score': 52}
+  열 total_steps: run=steer_delay seed=4010 저장본 '104' vs 재계산 '103'
+summary.json: 끝자리 차이를 뺀 다른 값 9개
+  /A/per_kind/steer_delay/step_prf1/tp: 저장본 14716 vs 재계산 14715
+  /A/per_kind/steer_delay/step_prf1/recall: 저장본 0.9420651686831829 vs 재계산 0.9420614596670934
+  /A/per_kind/steer_delay/step_prf1/f1: 저장본 0.97016844117744 vs 재계산 0.9701664743695401
+  /A/per_kind/steer_delay/step_f1_ci95[0]: 저장본 0.9637724462296157 vs 재계산 0.9637723846803036
+  /A/per_kind/steer_delay/step_f1_ci95[1]: 저장본 0.9760314091028705 vs 재계산 0.9760281904471587
+  /A/per_kind/steer_delay/lead_time_steps/median: 저장본 72.0 vs 재계산 71.5
+  /A/roc_pr/step_ap: 저장본 0.7150347435644806 vs 재계산 0.7150314303213275
+  /A/roc_pr/step_ap_ci95[0]: 저장본 0.6778071454858539 vs 재계산 0.6778069590660724
+  /A/roc_pr/step_ap_ci95[1]: 저장본 0.7549985575898324 vs 재계산 0.7549984121142883

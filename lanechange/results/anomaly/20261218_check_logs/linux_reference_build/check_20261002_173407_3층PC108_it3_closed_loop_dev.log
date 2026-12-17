@@ -1,0 +1,7 @@
+  episodes_P0.csv: 일치
+  episodes_P1_A.csv: 일치
+  episodes_P2_A.csv: 일치
+  summary.json: 일치
+[진단] MPC time_limit_hit 총합 0, 최대 solve 17.344 ms (비교 대상 아님, §24-2)
+--check lanechange/results/anomaly/linux_reference/20261002_173407_3층PC108_it3_closed_loop_dev: 전체 일치
+EXIT 0

@@ -1,0 +1,5 @@
+episodes_P0.csv: 1100행, 부동소수점 끝자리 차이 없음
+  열 total_steps: run=lidar_dropout seed=3256 저장본 '197' vs 재계산 '196'
+  열 total_steps: run=steer_stuck seed=3268 저장본 '222' vs 재계산 '221'
+  열 finish_step: run=lidar_dropout seed=3256 저장본 '177' vs 재계산 '176'
+  열 finish_step: run=steer_stuck seed=3268 저장본 '202' vs 재계산 '201'

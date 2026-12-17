@@ -1,0 +1,2 @@
+--check lanechange/results/anomaly/20261001_233358_DESKTOP-MDCKRJS_stage2_threshold_a: episodes.csv 불일치, h 일치 (9.538691001399076 vs 9.538691001399076)
+EXIT 1

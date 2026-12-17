@@ -1,0 +1,11 @@
+  episodes_P0.csv: 불일치
+    행 457 (run=lidar_dropout seed=3256) 열 total_steps: 저장본 '197' vs 재계산 '196'
+    행 457 (run=lidar_dropout seed=3256) 열 finish_step: 저장본 '177' vs 재계산 '176'
+    행 969 (run=steer_stuck seed=3268) 열 total_steps: 저장본 '222' vs 재계산 '221'
+    행 969 (run=steer_stuck seed=3268) 열 finish_step: 저장본 '202' vs 재계산 '201'
+    (재계산본 보존: lanechange/results/anomaly/20261002_173407_3층PC108_it3_closed_loop_dev/_check_episodes_P0.csv)
+  episodes_P1_A.csv: 일치
+  episodes_P2_A.csv: 일치
+  summary.json: 일치
+[진단] MPC time_limit_hit 총합 0, 최대 solve 9.137 ms (비교 대상 아님, §24-2)
+--check lanechange/results/anomaly/20261002_173407_3층PC108_it3_closed_loop_dev: 불일치 있음

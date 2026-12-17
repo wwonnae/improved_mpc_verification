@@ -1,0 +1,53 @@
+--check lanechange/results/anomaly/linux_reference/20261001_233358_DESKTOP-MDCKRJS_stage2_threshold_a: episodes.csv 일치, h 일치 (9.538691001399076 vs 9.538691001399076)
+--check lanechange/results/anomaly/linux_reference/20261002_001000_DESKTOP-MDCKRJS_it2_threshold_a: episodes.csv 일치, h 일치 (9.210921221467048 vs 9.210921221467048)
+--check lanechange/results/anomaly/linux_reference/20261002_104706_3층PC108_it3_threshold_a: episodes.csv 일치, h 일치 (9.210921221467048 vs 9.210921221467048)
+--check lanechange/results/anomaly/linux_reference/20261002_104836_3층PC108_it3_dev_detect_a: episodes.csv 일치
+--check lanechange/results/anomaly/linux_reference/20261002_121655_3층PC108_it3_threshold_a_sg0.05: episodes.csv 일치, h 일치 (9.210921221467206 vs 9.210921221467206)
+--check lanechange/results/anomaly/linux_reference/20261002_121733_3층PC108_it3_threshold_a_sg5: episodes.csv 일치, h 일치 (9.210921221467045 vs 9.210921221467045)
+--check lanechange/results/anomaly/linux_reference/20261002_123942_3층PC108_it3_dev_detect_a: episodes.csv 일치
+  episodes_A.csv: 일치
+  episodes_A_sg0.05.csv: 일치
+  episodes_A_sg5.csv: 일치
+  episodes_A_mismatch0.5.csv: 일치
+  episodes_A_mismatch2.csv: 일치
+  episodes_A_mismatch5.csv: 일치
+  summary.json: 일치
+--check lanechange/results/anomaly/linux_reference/20261002_140641_3층PC108_it3_eval_offline_dev: 전체 일치
+  episodes_A.csv: 일치
+  episodes_A_sg0.05.csv: 일치
+  episodes_A_sg5.csv: 일치
+  episodes_A_mismatch0.5.csv: 일치
+  episodes_A_mismatch2.csv: 일치
+  episodes_A_mismatch5.csv: 일치
+  summary.json: 일치
+--check lanechange/results/anomaly/linux_reference/20261002_145638_3층PC108_it3_eval_offline_eval: 전체 일치
+  episodes_P0.csv: 일치
+  episodes_P1_A.csv: 일치
+  episodes_P2_A.csv: 일치
+  summary.json: 일치
+[진단] MPC time_limit_hit 총합 0, 최대 solve 7.227 ms (비교 대상 아님, §24-2)
+--check lanechange/results/anomaly/linux_reference/20261002_173407_3층PC108_it3_closed_loop_dev: 전체 일치
+  episodes_P0.csv: 일치
+  episodes_P1_A.csv: 일치
+  episodes_P2_A.csv: 일치
+  summary.json: 일치
+[진단] MPC time_limit_hit 총합 0, 최대 solve 16.52 ms (비교 대상 아님, §24-2)
+--check lanechange/results/anomaly/20261012_142758_3층PC109_it3_closed_loop_eval: 전체 일치
+
+[check_results --os linux] 요약
+  일치      11s  lanechange/results/anomaly/linux_reference/20261001_233358_DESKTOP-MDCKRJS_stage2_threshold_a
+  일치      15s  lanechange/results/anomaly/linux_reference/20261002_001000_DESKTOP-MDCKRJS_it2_threshold_a
+  일치      19s  lanechange/results/anomaly/linux_reference/20261002_104706_3층PC108_it3_threshold_a
+  일치      56s  lanechange/results/anomaly/linux_reference/20261002_104836_3층PC108_it3_dev_detect_a
+  일치      17s  lanechange/results/anomaly/linux_reference/20261002_121655_3층PC108_it3_threshold_a_sg0.05
+  일치      16s  lanechange/results/anomaly/linux_reference/20261002_121733_3층PC108_it3_threshold_a_sg5
+  일치      48s  lanechange/results/anomaly/linux_reference/20261002_123942_3층PC108_it3_dev_detect_a
+  일치     322s  lanechange/results/anomaly/linux_reference/20261002_140641_3층PC108_it3_eval_offline_dev
+  일치     399s  lanechange/results/anomaly/linux_reference/20261002_145638_3층PC108_it3_eval_offline_eval
+  일치     109s  lanechange/results/anomaly/linux_reference/20261002_173407_3층PC108_it3_closed_loop_dev
+  일치     103s  lanechange/results/anomaly/20261012_142758_3층PC109_it3_closed_loop_eval
+  대조하지 않음  20261002_112515_3층PC108_it3_threshold_a_sg0.05 — 버그 수정 전 임계값(DESIGN.md §22)
+  대조하지 않음  20261002_112618_3층PC108_it3_threshold_a_sg5 — 버그 수정 전 임계값(DESIGN.md §22)
+  대조하지 않음  20261001_233623_DESKTOP-MDCKRJS_stage2_dev_detect_a — iteration 3에서 ir_miss 채널 추가 전 코드의 dev 점검(DESIGN.md §18)
+  대조하지 않음  20261002_001154_DESKTOP-MDCKRJS_it2_dev_detect_a — iteration 3에서 ir_miss 채널 추가 전 코드의 dev 점검(DESIGN.md §18)
+  11/11 일치
