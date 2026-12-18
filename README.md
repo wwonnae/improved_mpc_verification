@@ -56,7 +56,13 @@ analysis/           사전 계산(feasibility)과 결과 분석 스크립트(읽
 - 커버리지(라이브러리 모듈 30개, Python 3.13 측정): 구문 100%, 분기 100%. FSM은 MC/DC 11/14 → 14/14.
 - mutation testing(변이 600개, 2026-10 측정): 점수 78.5% → 88.5%.
 - GitHub Actions: ubuntu·windows × Python 3.9에서 테스트, golden, 각종 수치표 대조.
-- 저장된 고장 탐지 결과는 결과를 만든 스크립트의 `--check`로 다시 계산해 바이트 단위로 대조한다. v2로 만든 이전 결과는 Linux에서 계산값 끝자리 차이로 일부 에피소드가 1 step 달라져서(원인 분석: `lanechange/anomaly/DESIGN.md` §28-1), 원본은 그대로 두고 Linux 기준 재계산본을 따로 둔다. 이 원인이 v3의 출발점이 됐다. v3는 정밀화에 BLAS를 쓰는데, CPU마다 OpenBLAS가 다른 계산 커널을 골라 끝자리가 달라지는 것을 CI에서 찾았다. 패키지가 커널과 스레드 수를 고정하도록 고쳤다(`docs/design/DESIGN_IMPROVED_V3.md` §6).
+- 저장된 고장 탐지 결과는 결과를 만든 스크립트의 `--check`로 다시 계산해 바이트 단위로 대조한다(CI `results-check`, ubuntu·windows 모두 19/19).
+  같은 코드·같은 입력이라도 결과가 달라지는 원인 세 가지를 찾아 각각 처리했다(`docs/verification/CI.md` "결과 재현 대조").
+  - 벽시계 기준 안전망(OSQP time_limit)이 느린 러너에서 발동: `--check`는 안전망을 끄고 다시 계산한다.
+  - CPU마다 OpenBLAS가 다른 계산 커널을 고름(v3 정밀화): 패키지가 커널과 스레드 수를 고정한다.
+  - Windows와 Linux의 수학 라이브러리 차이로 점수 끝자리가 다름: 원본은 그대로 두고 OS별 기준 재계산본(`linux_reference/`, `windows_reference/`)을 대조한다.
+    결과 분류·step·탐지 여부는 OS와 관계없이 같다.
+  - v2 결과에서 이 차이가 에피소드 길이까지 바꾼 원인을 추적하다가 반복 상한 근사해 문제를 찾았고, 그것이 v3의 출발점이 됐다(`lanechange/anomaly/DESIGN.md` §28-1).
 
 ## 실행
 
