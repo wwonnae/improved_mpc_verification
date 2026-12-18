@@ -109,6 +109,9 @@ COMBOS = {"v2": dict(DEV.FINAL_COMBO_V1, enable_i5=True, i5_max_iter=972),
 # I7 후보(DESIGN_IMPROVED_V3.md §5-3): I6 + 반복 상한 972 + 헤딩 임계값
 for _th in (15, 20, 25, 30):
     COMBOS[f"v3_i7_{_th}"] = dict(COMBOS["v3"], enable_i7=True, i7_psi_max_deg=float(_th))
+# 고른 임계값(30도, §5-4)에서 반복 상한 후보(§3)
+for _cap in (486, 243):
+    COMBOS[f"v3_i7_30_cap{_cap}"] = dict(COMBOS["v3_i7_30"], i5_max_iter=_cap)
 
 
 def _strip(o):

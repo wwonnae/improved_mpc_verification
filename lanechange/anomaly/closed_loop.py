@@ -76,10 +76,10 @@ class ClosedLoopResult:
 
 class _MPCTimingRecorder:
     """§24-2 진단: `mpc.solve()`를 그대로 호출하고 결과의 `time_limit_hit`·`compute_time_ms`만 집계한다
-    (MPC의 입력·출력·설정은 건드리지 않는다 — compute_lateral은 solve()만 쓴다)."""
+    (MPC의 입력·출력·설정은 건드리지 않는다 — compute_lateral은 solve()와 I7 설정 두 값만 읽으므로 그 두 값도 그대로 넘긴다)."""
 
     def __init__(self, mpc: ImprovedMPC):
-        self._mpc = mpc
+        self._mpc, self.enable_i7, self.i7_psi_max_deg = mpc, mpc.enable_i7, mpc.i7_psi_max_deg
         self.time_limit_hits = 0
         self.max_solve_ms = 0.0
 

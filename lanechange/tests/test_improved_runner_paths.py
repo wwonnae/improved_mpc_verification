@@ -31,6 +31,7 @@ def _res(delta=0.0, **kw):
 
 class _FakeMPC:
     enable_i1 = True
+    enable_i7 = False  # I7 꺼짐(REQ-LAT 그대로)
 
     def __init__(self, script):
         self.script = list(script)

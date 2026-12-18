@@ -46,9 +46,20 @@ ENABLE_I6_CERTIFIED_REFINE = False
 
 # ===== I7(v3, DESIGN_IMPROVED_V3.md §5): 헤딩 인지 라인추종 전환 =====
 # 켜면 KEEP_L1·KEEP_L2에서 라인이 보여도 |psi|가 임계값을 넘으면 라인추종 대신 MPC를 쓴다.
-# 기본 False면 REQ-LAT-01~05 그대로(v3 I6까지와 동작이 같다). 임계값은 dev 후보(15/20/25/30도) 중에서 고른다.
+# 기본 False면 REQ-LAT-01~05 그대로(v3 I6까지와 동작이 같다). 임계값은 dev 후보(15/20/25/30도) 중
+# "기준을 모두 만족하는 가장 큰 값" 규칙으로 30도를 골랐다(DESIGN_IMPROVED_V3.md §5-4).
 ENABLE_I7_HEADING_AWARE_HANDOFF = False
-I7_PSI_LINE_FOLLOW_MAX_DEG = None
+I7_PSI_LINE_FOLLOW_MAX_DEG = 30.0
+
+# ===== v3 최종 조합의 반복 상한(DESIGN_IMPROVED_V3.md §5-6) =====
+# I6가 켜지면 OSQP는 출발점만 주면 되므로 상한 972/486/243을 다시 비교했고, 정확도·안전성은 셋 다 같아
+# "solve 시간 p99가 가장 낮은 것" 규칙으로 486을 골랐다. v2 조합(I5_MAX_ITER=972)은 그대로다.
+V3_I5_MAX_ITER = 486
+
+# v3 최종 조합(eval 3회차·이상탐지 iteration 4가 같이 쓴다)
+V3_FLAGS = dict(enable_i1=True, enable_i1b=True, enable_i2=True, enable_i3=True, i2_variant="narrow",
+                enable_i5=True, i5_max_iter=V3_I5_MAX_ITER, enable_i6=True,
+                enable_i7=True, i7_psi_max_deg=I7_PSI_LINE_FOLLOW_MAX_DEG)
 
 # ===== I1b: 위치제약 소프트화(y,psi) ell-1 벌점 가중치 =====
 # 해석적 도출(DESIGN_IMPROVED.md I1b, exact penalty 조건): 원 하드 문제 KKT 승수 상한을

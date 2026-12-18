@@ -69,7 +69,35 @@ def main(paths):
         print(f"| {p} | " + " | ".join(cells) + " |")
     print()
     for c, w in worse.items():
-        print(f"{c}: v2보다 나빠진 항목 {len(w)}개", w)
+        print(f"{c}: v2보다 나빠진 묶음별 항목 {len(w)}개", w)
+    print()
+    print("dev 합계(원래 제약 위반: step 수 / 최대 m / 누적 m) — v2 채택 때와 같은 판정 방식(DESIGN_IMPROVED_V2.md §9)")
+    base_tot = totals(ds[0])
+    for d in ds:
+        t = totals(d)
+        worse_t = [f"{k}.{name}" for k, v in t.items() for j, name in enumerate(("count", "max", "cum"))
+                   if v[j] > base_tot.get(k, (0, 0.0, 0.0))[j] + 1e-12]
+        print(d["combo"], {k: (v[0], round(v[1], 4), round(v[2], 4)) for k, v in t.items()},
+              "v2보다 늘어난 항목:", worse_t or "없음")
+
+
+def totals(d):
+    tot = {k: [0, 0.0, 0.0] for k in ("lane", "heading", "steering_angle")}
+
+    def rec(o):
+        if isinstance(o, dict) and "violation_breakdown" in o:
+            for k in tot:
+                v = o["violation_breakdown"].get(k)
+                if v:
+                    tot[k][0] += v["count"]
+                    tot[k][1] = max(tot[k][1], v["max"])
+                    tot[k][2] += v["cum"]
+        elif isinstance(o, dict):
+            for v in o.values():
+                rec(v)
+    for tr in d["tracks"].values():
+        rec(tr.get("dev", {}))
+    return tot
 
 
 if __name__ == "__main__":
