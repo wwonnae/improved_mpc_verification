@@ -1,0 +1,397 @@
+{
+  "P0": {
+    "n": 1100,
+    "outcome_counts": {
+      "충돌": 141,
+      "이탈": 156,
+      "탐지 정지": 0,
+      "SAFE_STOP": 104,
+      "성공": 698,
+      "타임아웃": 0
+    },
+    "unexpected_outcomes": [
+      "미정착"
+    ],
+    "collisions": 141,
+    "collisions_ci95": [
+      0.10971241844935369,
+      0.1492392282361852
+    ],
+    "completion_rate": 0.7290909090909091,
+    "unnecessary_stops": {
+      "normal": 0,
+      "harmless": 0,
+      "before_onset": 0,
+      "total": 0
+    },
+    "vs_p0": {
+      "collisions_p0": 141,
+      "collision_delta": 0,
+      "completed_p0": 802,
+      "completion_delta": 0
+    },
+    "per_kind": {
+      "lidar_freeze": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 100,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "lidar_spike": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 1,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 99,
+          "타임아웃": 0
+        }
+      },
+      "lidar_dropout": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 30,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 3,
+          "성공": 67,
+          "타임아웃": 0
+        }
+      },
+      "ir_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 26,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 74,
+          "타임아웃": 0
+        }
+      },
+      "ir_dropout": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 100,
+          "타임아웃": 0
+        }
+      },
+      "right_clear_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 100,
+          "타임아웃": 0
+        }
+      },
+      "steer_delay": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 10,
+          "이탈": 1,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 88,
+          "타임아웃": 0
+        }
+      },
+      "steer_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 29,
+          "탐지 정지": 0,
+          "SAFE_STOP": 1,
+          "성공": 70,
+          "타임아웃": 0
+        }
+      },
+      "left_clear_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 100,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      }
+    }
+  },
+  "P1_A": {
+    "n": 1100,
+    "outcome_counts": {
+      "충돌": 0,
+      "이탈": 0,
+      "탐지 정지": 870,
+      "SAFE_STOP": 100,
+      "성공": 130,
+      "타임아웃": 0
+    },
+    "unexpected_outcomes": [],
+    "collisions": 0,
+    "collisions_ci95": [
+      0.0,
+      0.0034802094793310915
+    ],
+    "completion_rate": 0.20909090909090908,
+    "unnecessary_stops": {
+      "normal": 1,
+      "harmless": 269,
+      "before_onset": 0,
+      "total": 270
+    },
+    "vs_p0": {
+      "collisions_p0": 141,
+      "collision_delta": -141,
+      "completed_p0": 802,
+      "completion_delta": -572
+    },
+    "per_kind": {
+      "lidar_freeze": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "lidar_spike": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 69,
+          "SAFE_STOP": 0,
+          "성공": 31,
+          "타임아웃": 0
+        }
+      },
+      "lidar_dropout": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "ir_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "ir_dropout": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "right_clear_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "steer_delay": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "steer_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "left_clear_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      }
+    }
+  },
+  "P2_A": {
+    "n": 1100,
+    "outcome_counts": {
+      "충돌": 0,
+      "이탈": 0,
+      "탐지 정지": 469,
+      "SAFE_STOP": 200,
+      "성공": 331,
+      "타임아웃": 100
+    },
+    "unexpected_outcomes": [],
+    "collisions": 0,
+    "collisions_ci95": [
+      0.0,
+      0.0034802094793310915
+    ],
+    "completion_rate": 0.4827272727272727,
+    "unnecessary_stops": {
+      "normal": 0,
+      "harmless": 69,
+      "before_onset": 0,
+      "total": 69
+    },
+    "vs_p0": {
+      "collisions_p0": 141,
+      "collision_delta": -141,
+      "completed_p0": 802,
+      "completion_delta": -271
+    },
+    "per_kind": {
+      "lidar_freeze": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "lidar_spike": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 69,
+          "SAFE_STOP": 0,
+          "성공": 31,
+          "타임아웃": 0
+        }
+      },
+      "lidar_dropout": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "ir_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 100,
+          "타임아웃": 0
+        }
+      },
+      "ir_dropout": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 100,
+          "타임아웃": 0
+        }
+      },
+      "right_clear_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 100
+        }
+      },
+      "steer_delay": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "steer_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 100,
+          "SAFE_STOP": 0,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      },
+      "left_clear_stuck": {
+        "n": 100,
+        "outcome_counts": {
+          "충돌": 0,
+          "이탈": 0,
+          "탐지 정지": 0,
+          "SAFE_STOP": 100,
+          "성공": 0,
+          "타임아웃": 0
+        }
+      }
+    }
+  }
+}
