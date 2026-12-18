@@ -14,8 +14,9 @@ V2_MPC_FLAGS = dict(enable_i1=True, enable_i1b=True, enable_i2=True, enable_i3=T
                     i2_variant="narrow", enable_i5=True,
                     i5_max_iter=improved_config.I5_MAX_ITER)
 assert V2_MPC_FLAGS["i5_max_iter"] == 972
-# iteration 4(DESIGN.md §30, 2026-12-18): 기준 제어기를 improved v3(v2 + I6, KKT 인증 정밀해)로 바꾼다.
-V3_MPC_FLAGS = dict(V2_MPC_FLAGS, enable_i6=True)
+# iteration 4(DESIGN.md §30, 2026-12-18): 기준 제어기를 improved v3(v2 + I6 KKT 인증 정밀해 + I7 헤딩 인지 전환,
+# 반복 상한 486 — docs/design/DESIGN_IMPROVED_V3.md §5-6 최종 조합)로 바꾼다.
+V3_MPC_FLAGS = dict(improved_config.V3_FLAGS)
 # 결과 폴더의 iteration(없으면 1)에 맞는 제어기. --check는 저장된 iteration으로 고른다(use_iteration).
 MPC_FLAGS_BY_ITERATION = {1: V2_MPC_FLAGS, 2: V2_MPC_FLAGS, 3: V2_MPC_FLAGS, 4: V3_MPC_FLAGS}
 

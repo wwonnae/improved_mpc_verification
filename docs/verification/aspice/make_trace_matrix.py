@@ -37,7 +37,7 @@ SPEC = "docs/design/SPEC.md"
 DECISION = "docs/design/SETTINGS_DECISION.md"
 DESIGN_DOCS = [DECISION, "docs/design/DESIGN_BASELINE.md"]
 TRACE_TABLE = "lanechange/tests/TRACEABILITY.md"
-CODE_DIRS = ["lanechange/baseline", "lanechange/improved", "lanechange/anomaly"]
+CODE_DIRS = ["lanechange/baseline", "lanechange/improved", "lanechange/anomaly", "lanechange/eval_metrics.py"]
 TEST_DIRS = ["lanechange/tests", "lanechange/anomaly/tests"]
 EVAL_DOCS = ["docs/design/MEASURE_PLAN.md", "docs/design/ROBUSTNESS_PLAN.md", "docs/design/RESULT_BASELINE.md",
              "docs/design/RESULT_ROBUSTNESS.md", "docs/design/RESULT_IMPROVED.md"]
@@ -164,7 +164,8 @@ class DefIndex:
 def py_files(dirs, exclude_tests):
     out = []
     for d in dirs:
-        for p in sorted((ROOT / d).rglob("*.py")):
+        base = ROOT / d
+        for p in ([base] if base.is_file() else sorted(base.rglob("*.py"))):
             parts = p.relative_to(ROOT).parts
             if exclude_tests and "tests" in parts:
                 continue

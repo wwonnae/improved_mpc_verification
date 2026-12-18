@@ -23,13 +23,14 @@ from lanechange.anomaly import config as an_config
 # ---------------- config: iteration별 제어기 선택(DESIGN.md §30) ----------------
 
 def test_use_iteration_selects_controller_flags():
-    """iteration 1~3 결과는 v2 제어기로, iteration 4는 v3(I6)로 다시 계산해야 한다. 기본값은 현재 iteration."""
+    """iteration 1~3 결과는 v2 제어기로, iteration 4는 v3(I6+I7, 상한 486)로 다시 계산해야 한다."""
     saved = dict(an_config.MPC_FLAGS)
     try:
-        for it, expect_i6 in ((None, False), (1, False), (3, False), (4, True)):
+        for it, expect_v3 in ((None, False), (1, False), (3, False), (4, True)):
             an_config.use_iteration(it)
-            assert an_config.MPC_FLAGS.get("enable_i6", False) is expect_i6
-            assert an_config.MPC_FLAGS["i5_max_iter"] == 972
+            assert an_config.MPC_FLAGS.get("enable_i6", False) is expect_v3
+            assert an_config.MPC_FLAGS.get("enable_i7", False) is expect_v3
+            assert an_config.MPC_FLAGS["i5_max_iter"] == (486 if expect_v3 else 972)
     finally:
         an_config.MPC_FLAGS = saved
     assert an_config.MPC_FLAGS == an_config.MPC_FLAGS_BY_ITERATION[an_config.ITERATION]
@@ -120,6 +121,7 @@ def _empty(y0=0.0):
 
 class _FakeMPC:
     enable_i1 = True
+    enable_i7 = False  # I7 꺼짐(REQ-LAT 그대로)
 
     def solve(self, **kw):
         return MPCResult(delta_deg=0.0, solver_status="solved", ok=True, fallback_used=False,

@@ -10,7 +10,8 @@
   "code_dirs": [
    "lanechange/baseline",
    "lanechange/improved",
-   "lanechange/anomaly"
+   "lanechange/anomaly",
+   "lanechange/eval_metrics.py"
   ],
   "test_dirs": [
    "lanechange/tests",
@@ -28,21 +29,20 @@
   "req_total": 54,
   "req_by_status": {
    "SETTINGS_DECISION 정의(SPEC 표 없음)": 1,
-   "SPEC 정의": 52,
-   "정의 없음": 1
+   "SPEC 정의": 53
   },
-  "req_with_tests": 41,
-  "req_without_tests": 13,
-  "req_without_code": 3,
-  "test_functions": 219,
-  "test_items_with_params": 335,
-  "tests_with_req": 66,
-  "tests_without_req": 153,
+  "req_with_tests": 54,
+  "req_without_tests": 0,
+  "req_without_code": 0,
+  "test_functions": 296,
+  "test_items_with_params": 462,
+  "tests_with_req": 91,
+  "tests_without_req": 205,
   "tests_without_req_by_category": {
-   "이상탐지(REQ 체계 밖)": 81,
-   "improved(SPEC에 REQ 없음)": 33,
+   "이상탐지(REQ 체계 밖)": 90,
+   "improved(SPEC에 REQ 없음)": 64,
    "인프라·도구(요구사항 수준 아님)": 34,
-   "기타": 5
+   "기타": 17
   },
   "unresolved_trace_tokens": 0,
   "nonreq_trace_rows": 8
@@ -66,31 +66,45 @@
   },
   "REQ-EVAL-01": {
    "status": "SPEC 정의",
-   "where": "docs/design/SPEC.md:111",
+   "where": "docs/design/SPEC.md:112",
    "summary": "제어 성능 지표: 횡방향 오차, 헤딩각 오차, 조향각 변화율, 목표 추종 오차",
    "design": [],
-   "code": [],
-   "tests": [],
+   "code": [
+    "lanechange/eval_metrics.py:<module> (행 2, 주석·직접)",
+    "lanechange/eval_metrics.py:<module> (행 7, 주석·직접)",
+    "lanechange/eval_metrics.py:control_performance (행 39, 주석·직접)"
+   ],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_control_performance_metrics (테스트 내 인용)"
+   ],
    "evals": []
   },
   "REQ-EVAL-02": {
    "status": "SPEC 정의",
-   "where": "docs/design/SPEC.md:112",
+   "where": "docs/design/SPEC.md:113",
    "summary": "안전성 지표: 제약 만족률, 충돌 횟수, 최소 장애물 거리",
    "design": [],
-   "code": [],
-   "tests": [],
+   "code": [
+    "lanechange/eval_metrics.py:<module> (행 10, 주석·직접)",
+    "lanechange/eval_metrics.py:min_obstacle_distance (행 76, 주석·직접)",
+    "lanechange/eval_metrics.py:safety_summary (행 97, 주석·직접)"
+   ],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_polygon_and_min_obstacle_distance (테스트 내 인용)",
+    "lanechange/tests/test_req_gaps.py::test_safety_summary_on_real_episodes (테스트 내 인용)"
+   ],
    "evals": []
   },
   "REQ-EVAL-03": {
    "status": "SPEC 정의",
-   "where": "docs/design/SPEC.md:113",
+   "where": "docs/design/SPEC.md:114",
    "summary": "계산 효율성 지표: 평균 계산시간, 최대 계산시간, 계산시간 표준편차, 백분위수",
    "design": [
     "DESIGN_BASELINE.md §4 (행 133, 본문 인용)"
    ],
    "code": [
-    "lanechange/baseline/summary.py:_step_time_stats (행 100, 주석·직접)"
+    "lanechange/baseline/summary.py:_step_time_stats (행 100, 주석·직접)",
+    "lanechange/eval_metrics.py:<module> (행 5, 주석·직접)"
    ],
    "tests": [
     "lanechange/tests/test_mutation_gaps_mpc.py::test_compute_time_ms_is_elapsed_perf_counter_in_milliseconds (테스트 내 인용)"
@@ -99,14 +113,19 @@
   },
   "REQ-EVAL-04": {
    "status": "SPEC 정의",
-   "where": "docs/design/SPEC.md:114",
+   "where": "docs/design/SPEC.md:115",
    "summary": "회피 성공률",
    "design": [
     "SETTINGS_DECISION.md §10 (행 186, 절 제목)",
     "SETTINGS_DECISION.md §6 (행 68, 본문 인용)"
    ],
-   "code": [],
-   "tests": [],
+   "code": [
+    "lanechange/eval_metrics.py:<module> (행 12, 주석·직접)",
+    "lanechange/eval_metrics.py:avoidance_success (행 88, 주석·직접)"
+   ],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_avoidance_success_definition (테스트 내 인용)"
+   ],
    "evals": [
     "RESULT_BASELINE.md:45"
    ]
@@ -125,7 +144,8 @@
     "lanechange/baseline/fsm.py:FSMState (추적표 14행)"
    ],
    "tests": [
-    "lanechange/tests/test_fsm.py::test_initial_fsm_cooldown_pre_expired (추적표·함수 명시)"
+    "lanechange/tests/test_fsm.py::test_initial_fsm_cooldown_pre_expired (추적표·함수 명시)",
+    "lanechange/tests/test_fsm.py::test_unknown_state_is_left_unchanged (테스트 내 인용)"
    ],
    "evals": []
   },
@@ -257,7 +277,7 @@
     "lanechange/baseline/fsm.py:step (추적표 19행)",
     "lanechange/baseline/fsm.py:step (행 46, 주석·범위(`~`))",
     "lanechange/baseline/fsm.py:step (행 67, 주석·직접)",
-    "lanechange/improved/config.py:<module> (행 59, 주석·직접)"
+    "lanechange/improved/config.py:<module> (행 63, 주석·직접)"
    ],
    "tests": [
     "lanechange/tests/test_fsm.py::test_return_to_keep_l2_negative_psi_too_large (추적표·함수 명시)",
@@ -461,6 +481,7 @@
     "lanechange/baseline/metrics.py:y_within_tolerance (행 45, 주석·직접)",
     "lanechange/baseline/runner.py:run_episode (행 146, 주석·직접)",
     "lanechange/baseline/summary.py:build_summary (행 240, 주석·직접)",
+    "lanechange/eval_metrics.py:<module> (행 9, 주석·직접)",
     "lanechange/improved/lateral.py:<module> (행 2, 주석·범위(`~`))"
    ],
    "tests": [
@@ -511,7 +532,7 @@
     "lanechange/baseline/mpc.py:<module> (행 3, 주석·범위(`~`))",
     "lanechange/baseline/mpc.py:OSQPMPC._build_P (행 80, 주석·직접)",
     "lanechange/baseline/mpc.py:_build_P (추적표 24행)",
-    "lanechange/improved/mpc.py:ImprovedMPC._build_P (행 207, 주석·직접)"
+    "lanechange/improved/mpc.py:ImprovedMPC._build_P (행 224, 주석·직접)"
    ],
    "tests": [
     "lanechange/tests/test_mpc.py::test_hessian_has_offdiagonal_rddelta_terms (추적표·함수 명시)",
@@ -559,7 +580,7 @@
     "lanechange/baseline/mpc.py:<module> (행 3, 주석·직접)",
     "lanechange/baseline/mpc.py:OSQPMPC._build_P (행 80, 주석·연속(/))",
     "lanechange/baseline/mpc.py:_build_P (추적표 26행)",
-    "lanechange/improved/mpc.py:ImprovedMPC._build_P (행 207, 주석·연속(/))"
+    "lanechange/improved/mpc.py:ImprovedMPC._build_P (행 224, 주석·연속(/))"
    ],
    "tests": [
     "lanechange/tests/test_mpc.py::test_hessian_has_offdiagonal_rddelta_terms (추적표·함수 명시)",
@@ -593,7 +614,8 @@
     "lanechange/baseline/mpc.py:OSQPMPC._build_A_template (행 152, 주석·직접)",
     "lanechange/baseline/mpc.py:_build_A_template (추적표 27행)",
     "lanechange/baseline/runner.py:run_episode (행 172, 주석·직접)",
-    "lanechange/improved/config.py:<module> (행 53, 주석·직접)",
+    "lanechange/eval_metrics.py:<module> (행 10, 주석·직접)",
+    "lanechange/improved/config.py:<module> (행 57, 주석·직접)",
     "lanechange/improved/runner.py:run_episode (행 263, 주석·직접)",
     "lanechange/improved/runner.py:run_episode (행 282, 주석·직접)"
    ],
@@ -601,7 +623,10 @@
     "lanechange/tests/test_mpc.py::test_heading_and_steering_bound_constants (추적표·함수 명시)",
     "lanechange/tests/test_mpc.py::test_heading_and_steering_bound_constants (테스트 내 인용)",
     "lanechange/tests/test_mutation_gaps_mpc.py::test_delta0_matches_independent_spec_qp (테스트 내 인용)",
-    "lanechange/tests/test_mutation_gaps_mpc.py::test_heading_constraint_binds_when_optimum_would_exceed_limit (테스트 내 인용)"
+    "lanechange/tests/test_mutation_gaps_mpc.py::test_heading_constraint_binds_when_optimum_would_exceed_limit (테스트 내 인용)",
+    "lanechange/tests/test_runner_paths.py::test_clip_numerical_classified (테스트 내 인용)",
+    "lanechange/tests/test_runner_paths.py::test_mpc_failure_fallback_and_constraint_counters (테스트 내 인용)",
+    "lanechange/tests/test_runner_paths.py::test_psi_and_y_violation_counters (테스트 내 인용)"
    ],
    "evals": [
     "MEASURE_PLAN.md:95,166,170,171,176,180,183",
@@ -670,7 +695,9 @@
     "lanechange/baseline/mpc.py:<module> (행 7, 주석·직접)",
     "lanechange/baseline/mpc.py:OSQPMPC.__init__ (추적표 30행)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_mpc_qp_formulation_osqp_warm_start_and_no_speed_variable (테스트 내 인용)"
+   ],
    "evals": [
     "RESULT_BASELINE.md:65",
     "RESULT_ROBUSTNESS.md:76"
@@ -697,7 +724,8 @@
    "tests": [
     "lanechange/tests/test_mpc.py::test_fallback_unit_is_rad_per_meter (추적표·함수 명시)",
     "lanechange/tests/test_mpc.py::test_fallback_unit_is_rad_per_meter (테스트 내 인용)",
-    "lanechange/tests/test_mutation_gaps_mpc.py::test_compute_time_ms_is_elapsed_perf_counter_in_milliseconds (테스트 내 인용)"
+    "lanechange/tests/test_mutation_gaps_mpc.py::test_compute_time_ms_is_elapsed_perf_counter_in_milliseconds (테스트 내 인용)",
+    "lanechange/tests/test_runner_paths.py::test_mpc_failure_fallback_and_constraint_counters (테스트 내 인용)"
    ],
    "evals": [
     "RESULT_BASELINE.md:66",
@@ -759,7 +787,9 @@
     "lanechange/baseline/mpc.py (추적표 33행)",
     "lanechange/baseline/mpc.py:<module> (행 3, 주석·범위(`~`))"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_mpc_qp_formulation_osqp_warm_start_and_no_speed_variable (테스트 내 인용)"
+   ],
    "evals": [
     "RESULT_BASELINE.md:90"
    ]
@@ -788,6 +818,7 @@
    ],
    "tests": [
     "lanechange/anomaly/tests/test_mutation_gaps_detector_a.py::test_corridor_is_vehicle_width_around_y (테스트 내 인용)",
+    "lanechange/tests/test_improved_runner_paths.py::test_front_obstacle_info_keeps_nearest_when_farther_comes_later (테스트 내 인용)",
     "lanechange/tests/test_improved_sensors.py::test_front_obstacle_info_excludes_passed_obstacle (테스트 내 인용)",
     "lanechange/tests/test_sensors.py::test_front_gap_obstacle_in_corridor (추적표·함수 명시)",
     "lanechange/tests/test_sensors.py::test_front_gap_obstacle_outside_corridor_ignored (추적표·함수 명시)",
@@ -844,6 +875,7 @@
     "lanechange/baseline/sensors.py:ir_pattern (행 72, 주석·직접)"
    ],
    "tests": [
+    "lanechange/tests/test_baseline_paths.py::test_ir_pattern_explicit_lines_and_tie_keeps_first (테스트 내 인용)",
     "lanechange/tests/test_sensors.py::test_ir_pattern_to_ey_line (추적표·함수 명시)"
    ],
    "evals": [
@@ -911,7 +943,9 @@
     "lanechange/baseline/world.py:generate_scenario (추적표 49행)",
     "lanechange/baseline/world.py:generate_scenario (행 59, 주석·직접)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_baseline_paths.py::test_paper_scenarios_follow_req_sim_02_and_03 (테스트 내 인용)"
+   ],
    "evals": [
     "MEASURE_PLAN.md:89",
     "ROBUSTNESS_PLAN.md:6,34,121"
@@ -931,7 +965,9 @@
     "lanechange/baseline/world.py:generate_front_rear_scenario (행 103, 주석·직접)",
     "lanechange/baseline/world.py:generate_scenario (추적표 49행)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_baseline_paths.py::test_paper_scenarios_follow_req_sim_02_and_03 (테스트 내 인용)"
+   ],
    "evals": [
     "MEASURE_PLAN.md:89",
     "ROBUSTNESS_PLAN.md:6"
@@ -952,9 +988,13 @@
     "lanechange/baseline/world.py:<module> (행 3, 주석·직접)",
     "lanechange/baseline/world.py:_sample_truncated_y0 (추적표 50행)",
     "lanechange/baseline/world.py:_sample_truncated_y0 (행 49, 주석·직접)",
-    "lanechange/baseline/world.py:generate_scenario (행 60, 주석·직접)"
+    "lanechange/baseline/world.py:generate_scenario (행 60, 주석·직접)",
+    "lanechange/improved/run_eval_v3.py:<module> (행 32, 주석·직접)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_baseline_paths.py::test_paper_scenarios_follow_req_sim_02_and_03 (테스트 내 인용)",
+    "lanechange/tests/test_baseline_paths.py::test_truncated_y0_rejects_until_in_range_and_falls_back (테스트 내 인용)"
+   ],
    "evals": [
     "MEASURE_PLAN.md:89",
     "RESULT_BASELINE.md:61",
@@ -976,7 +1016,12 @@
     "lanechange/baseline/runner.py:<module> (행 4, 주석·직접)",
     "lanechange/baseline/runner.py:run_episode (추적표 51행)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_improved_runner_paths.py::test_timeout_and_loop_guard (테스트 내 인용)",
+    "lanechange/tests/test_req_gaps.py::test_episode_bounded_and_paper_left_clear_always_true (테스트 내 인용)",
+    "lanechange/tests/test_runner_paths.py::test_loop_guard_ends_as_timeout (테스트 내 인용)",
+    "lanechange/tests/test_runner_paths.py::test_timeout_when_no_obstacle (테스트 내 인용)"
+   ],
    "evals": [
     "MEASURE_PLAN.md:89",
     "ROBUSTNESS_PLAN.md:6"
@@ -993,10 +1038,17 @@
    "code": [
     "lanechange/baseline/config.py:<module> (행 52, 주석·연속(/))",
     "lanechange/baseline/runner.py:<module> (행 4, 주석·연속(/))",
-    "lanechange/baseline/runner.py:run_episode (추적표 52행)"
+    "lanechange/baseline/runner.py:run_episode (추적표 52행)",
+    "lanechange/eval_metrics.py:<module> (행 12, 주석·직접)",
+    "lanechange/eval_metrics.py:avoidance_success (행 88, 주석·직접)"
    ],
    "tests": [
-    "lanechange/tests/test_runner.py::test_seed_reproducibility (추적표·함수 명시)"
+    "lanechange/anomaly/tests/test_paths_coverage.py::test_observation_departure_settle_and_offroad (테스트 내 인용)",
+    "lanechange/tests/test_improved_runner_paths.py::test_observation_departure_settle_and_success (테스트 내 인용)",
+    "lanechange/tests/test_req_gaps.py::test_avoidance_success_definition (테스트 내 인용)",
+    "lanechange/tests/test_runner.py::test_seed_reproducibility (추적표·함수 명시)",
+    "lanechange/tests/test_runner_paths.py::test_settle_violation_during_observation (테스트 내 인용)",
+    "lanechange/tests/test_runner_paths.py::test_transition_during_observation_is_departure (테스트 내 인용)"
    ],
    "evals": [
     "MEASURE_PLAN.md:89",
@@ -1004,14 +1056,16 @@
    ]
   },
   "REQ-SIM-07": {
-   "status": "정의 없음",
-   "where": "SPEC.md·SETTINGS_DECISION.md에 정의 행 없음",
-   "summary": "",
+   "status": "SPEC 정의",
+   "where": "docs/design/SPEC.md:105",
+   "summary": "기준 시나리오(`paper`)의 좌측 차로(L1)에는 장애물이 없다 — 따라서 left_clear는 항상 참이고 SAFE_ST…",
    "design": [],
    "code": [
     "lanechange/baseline/summary.py:<module> (행 40, 주석·직접)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_episode_bounded_and_paper_left_clear_always_true (테스트 내 인용)"
+   ],
    "evals": [
     "MEASURE_PLAN.md:89,99",
     "ROBUSTNESS_PLAN.md:6"
@@ -1019,7 +1073,7 @@
   },
   "REQ-SIM-08": {
    "status": "SPEC 정의",
-   "where": "docs/design/SPEC.md:105",
+   "where": "docs/design/SPEC.md:106",
    "summary": "충돌(collision) 판정: 실거리 기반 기하 판정 — front_gap(종방향)만으로는 차선변경 중 옆면·모서리 접촉을 …",
    "design": [
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
@@ -1032,13 +1086,16 @@
     "lanechange/baseline/collision.py:<module> (행 3, 주석·직접)",
     "lanechange/baseline/collision.py:check_collision (추적표 53행)",
     "lanechange/baseline/config.py:<module> (행 49, 주석·직접)",
-    "lanechange/baseline/world.py:<module> (행 4, 주석·직접)"
+    "lanechange/baseline/world.py:<module> (행 4, 주석·직접)",
+    "lanechange/eval_metrics.py:polygon_distance (행 63, 주석·직접)"
    ],
    "tests": [
+    "lanechange/tests/test_baseline_paths.py::test_sat_overlap_skips_degenerate_edge (테스트 내 인용)",
     "lanechange/tests/test_collision.py::test_full_overlap_same_footprint (추적표·파일 단위)",
     "lanechange/tests/test_collision.py::test_no_overlap_far_obstacle (추적표·파일 단위)",
     "lanechange/tests/test_collision.py::test_partial_overlap (추적표·파일 단위)",
-    "lanechange/tests/test_collision.py::test_rotated_vehicle_corner_pokes_into_obstacle (추적표·파일 단위)"
+    "lanechange/tests/test_collision.py::test_rotated_vehicle_corner_pokes_into_obstacle (추적표·파일 단위)",
+    "lanechange/tests/test_improved_runner_paths.py::test_collision_has_priority_over_safe_stop (테스트 내 인용)"
    ],
    "evals": [
     "MEASURE_PLAN.md:89,98",
@@ -1141,7 +1198,9 @@
     "lanechange/baseline/longitudinal.py:<module> (행 3, 주석·범위(`~`))",
     "lanechange/baseline/longitudinal.py:compute_v_cmd (추적표 47행)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_speed_depends_only_on_fsm_state (테스트 내 인용)"
+   ],
    "evals": []
   },
   "REQ-VEH-01": {
@@ -1160,7 +1219,9 @@
     "lanechange/baseline/vehicle.py:step (추적표 9행)",
     "lanechange/baseline/vehicle.py:step (행 21, 주석·직접)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_vehicle_step_is_euler_kinematic_bicycle (테스트 내 인용)"
+   ],
    "evals": []
   },
   "REQ-VEH-02": {
@@ -1183,7 +1244,8 @@
     "lanechange/baseline/config.py:<module> (행 56, 주석·직접)"
    ],
    "tests": [
-    "lanechange/tests/test_config.py::test_fixed_params_match_claude_md (추적표·함수 명시)"
+    "lanechange/tests/test_config.py::test_fixed_params_match_claude_md (추적표·함수 명시)",
+    "lanechange/tests/test_runner_paths.py::test_mpc_failure_fallback_and_constraint_counters (테스트 내 인용)"
    ],
    "evals": [
     "MEASURE_PLAN.md:172"
@@ -1206,7 +1268,8 @@
    ],
    "tests": [
     "lanechange/tests/test_postprocess.py::test_rate_limit_boundary_exact_not_active (추적표·함수 명시)",
-    "lanechange/tests/test_postprocess.py::test_rate_limit_boundary_just_over_active (추적표·함수 명시)"
+    "lanechange/tests/test_postprocess.py::test_rate_limit_boundary_just_over_active (추적표·함수 명시)",
+    "lanechange/tests/test_runner_paths.py::test_mpc_failure_fallback_and_constraint_counters (테스트 내 인용)"
    ],
    "evals": [
     "MEASURE_PLAN.md:172"
@@ -1222,7 +1285,9 @@
     "lanechange/baseline/vehicle.py:step (추적표 12행)",
     "lanechange/baseline/vehicle.py:step (행 22, 주석·직접)"
    ],
-   "tests": [],
+   "tests": [
+    "lanechange/tests/test_req_gaps.py::test_vehicle_step_is_euler_kinematic_bicycle (테스트 내 인용)"
+   ],
    "evals": []
   },
   "REQ-VEH-05": {
@@ -1246,26 +1311,8 @@
    "evals": []
   }
  },
- "orphan_reqs": [
-  "REQ-EVAL-01",
-  "REQ-EVAL-02",
-  "REQ-EVAL-04",
-  "REQ-MPC-06",
-  "REQ-MPC-08",
-  "REQ-SIM-02",
-  "REQ-SIM-02a",
-  "REQ-SIM-03",
-  "REQ-SIM-04",
-  "REQ-SIM-07",
-  "REQ-SPD-05",
-  "REQ-VEH-01",
-  "REQ-VEH-04"
- ],
- "reqs_without_code": [
-  "REQ-EVAL-01",
-  "REQ-EVAL-02",
-  "REQ-EVAL-04"
- ],
+ "orphan_reqs": [],
+ "reqs_without_code": [],
  "tests": [
   {
    "test": "lanechange/anomaly/tests/test_closed_loop.py::test_check_match_removes_tmp_and_ignores_diag",
@@ -1860,6 +1907,181 @@
    "nonreq_rows": []
   },
   {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_git_info_success_failure_and_exception",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_injector_rejects_unknown_kinds",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_new_out_dir_and_csv_roundtrip",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_normal_runs_and_scenario_names",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_observation_departure_settle_and_offroad",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-05"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_shift_obstacle_info_none_and_out_of_range",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_timeout_and_loop_guard",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_use_iteration_selects_controller_flags",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_vehicle_off_road_modes",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_write_env_records_packages_git_and_extra",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_ac_status_via_fake_windll",
+   "variants": 4,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_ir_pattern_explicit_lines_and_tie_keeps_first",
+   "variants": 1,
+   "reqs": [
+    "REQ-SEN-03"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_logger_has_all_fields_when_empty",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_measurement_status_labels",
+   "variants": 5,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_overlay_friendly_from_default_tree_or_guid",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_overlay_friendly_name_mui_fallback",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_overlay_missing_value",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_overlay_registry_failure",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_paper_scenarios_follow_req_sim_02_and_03",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-02",
+    "REQ-SIM-02a",
+    "REQ-SIM-03"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_power_plan_name_exception",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_power_plan_name_parsing",
+   "variants": 3,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_robustness_scenario_generators",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_sat_overlap_skips_degenerate_edge",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-08"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_baseline_paths.py::test_truncated_y0_rejects_until_in_range_and_falls_back",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-03"
+   ],
+   "nonreq_rows": []
+  },
+  {
    "test": "lanechange/tests/test_check_golden.py::test_matches_golden",
    "variants": 6,
    "reqs": [],
@@ -2097,6 +2319,14 @@
    "nonreq_rows": []
   },
   {
+   "test": "lanechange/tests/test_fsm.py::test_unknown_state_is_left_unchanged",
+   "variants": 1,
+   "reqs": [
+    "REQ-FSM-01"
+   ],
+   "nonreq_rows": []
+  },
+  {
    "test": "lanechange/tests/test_fsm_mcdc.py::test_mcdc_d1_front_gap_lt_g_trig",
    "variants": 1,
    "reqs": [
@@ -2233,6 +2463,55 @@
    "category": "improved(SPEC에 REQ 없음)"
   },
   {
+   "test": "lanechange/tests/test_improved_i6.py::test_i2_wide_variant_and_cap_hit_without_i1",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i6.py::test_i6_default_off_and_v2_path_unchanged",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i6.py::test_i6_deterministic_bitwise",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i6.py::test_i6_every_solve_certified_and_matches_reference",
+   "variants": 3,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i6.py::test_i6_row_groups_merge_only_constant_rows",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i6.py::test_i6_same_optimum_when_osqp_cut_by_time_limit",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i6.py::test_i6_uncertified_falls_back_to_v2_path",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
    "test": "lanechange/tests/test_improved_mpc.py::test_i1_off_allows_immediate_large_jump",
    "variants": 1,
    "reqs": [],
@@ -2329,6 +2608,80 @@
    "reqs": [],
    "nonreq_rows": [],
    "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_clip_kinds",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_collision_has_priority_over_safe_stop",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-08"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_front_obstacle_info_keeps_nearest_when_farther_comes_later",
+   "variants": 1,
+   "reqs": [
+    "REQ-SEN-01"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_heading_lane_and_i2_deficits",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_noise_profile_path_reproducible",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_observation_departure_settle_and_success",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-05"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_rate_check_skipped_when_i1_off",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_record_ignores_non_positive_and_keeps_states_unique",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_solver_counters_and_breakdown",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_runner_paths.py::test_timeout_and_loop_guard",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-04"
+   ],
+   "nonreq_rows": []
   },
   {
    "test": "lanechange/tests/test_improved_sensors.py::test_front_obstacle_info_excludes_passed_obstacle",
@@ -2678,6 +3031,200 @@
    "nonreq_rows": []
   },
   {
+   "test": "lanechange/tests/test_qp_refine.py::test_active_set_max_iter_reported",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_duplicate_active_rows_do_not_make_kkt_singular",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_exact_start_certifies_without_updates",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_kkt_check_failure_after_converged_active_set",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_kkt_violation_detects_each_condition",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_linear_algebra_failure_reported_as_singular",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_merge_identical_rows_tightens_bounds_and_keeps_order",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_nonfinite_kkt_solution_reported",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_nonfinite_start_goes_to_clarabel",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_refine_accepts_certified_clarabel_without_second_refine",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_refine_from_zero_start_still_certified",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_refine_is_deterministic",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_refine_matches_independent_solution_on_random_qps",
+   "variants": 40,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_refine_rejects_uncertifiable_clarabel_solution",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_refine_reports_failure_when_clarabel_fails",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_scatter_duals_prefers_row_at_bound",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_singular_working_set_reported",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_qp_refine.py::test_symmetric_from_upper",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_req_gaps.py::test_avoidance_success_definition",
+   "variants": 1,
+   "reqs": [
+    "REQ-EVAL-04",
+    "REQ-SIM-05"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_req_gaps.py::test_control_performance_metrics",
+   "variants": 1,
+   "reqs": [
+    "REQ-EVAL-01"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_req_gaps.py::test_episode_bounded_and_paper_left_clear_always_true",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-04",
+    "REQ-SIM-07"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_req_gaps.py::test_mpc_qp_formulation_osqp_warm_start_and_no_speed_variable",
+   "variants": 1,
+   "reqs": [
+    "REQ-MPC-06",
+    "REQ-MPC-08"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_req_gaps.py::test_polygon_and_min_obstacle_distance",
+   "variants": 1,
+   "reqs": [
+    "REQ-EVAL-02"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_req_gaps.py::test_safety_summary_on_real_episodes",
+   "variants": 1,
+   "reqs": [
+    "REQ-EVAL-02"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_req_gaps.py::test_speed_depends_only_on_fsm_state",
+   "variants": 1,
+   "reqs": [
+    "REQ-SPD-05"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_req_gaps.py::test_vehicle_step_is_euler_kinematic_bicycle",
+   "variants": 1,
+   "reqs": [
+    "REQ-VEH-01",
+    "REQ-VEH-04"
+   ],
+   "nonreq_rows": []
+  },
+  {
    "test": "lanechange/tests/test_run_cli.py::test_power_mode_confirmed_flag_reaches_env_json",
    "variants": 1,
    "reqs": [],
@@ -2725,6 +3272,79 @@
    "variants": 1,
    "reqs": [
     "REQ-CTRL-01",
+    "REQ-SIM-05"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_clip_numerical_classified",
+   "variants": 1,
+   "reqs": [
+    "REQ-MPC-04"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_clip_without_kind_counts_only_clip",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_loop_guard_ends_as_timeout",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-04"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_mpc_failure_fallback_and_constraint_counters",
+   "variants": 1,
+   "reqs": [
+    "REQ-MPC-04",
+    "REQ-MPC-07",
+    "REQ-VEH-02",
+    "REQ-VEH-03"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_noise_profile_path_runs_and_is_seed_reproducible",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_psi_and_y_violation_counters",
+   "variants": 1,
+   "reqs": [
+    "REQ-MPC-04"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_settle_violation_during_observation",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-05"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_timeout_when_no_obstacle",
+   "variants": 1,
+   "reqs": [
+    "REQ-SIM-04"
+   ],
+   "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_runner_paths.py::test_transition_during_observation_is_departure",
+   "variants": 1,
+   "reqs": [
     "REQ-SIM-05"
    ],
    "nonreq_rows": []
@@ -3228,9 +3848,7 @@
     "REQ-FSM-02b",
     "REQ-SIM-07"
    ],
-   "undefined": [
-    "REQ-SIM-07"
-   ]
+   "undefined": []
   },
   {
    "location": "lanechange/baseline/summary.py:_step_time_stats",
@@ -3308,6 +3926,55 @@
    "undefined": []
   },
   {
+   "location": "lanechange/eval_metrics.py:<module>",
+   "reqs": [
+    "REQ-EVAL-01",
+    "REQ-EVAL-02",
+    "REQ-EVAL-03",
+    "REQ-EVAL-04",
+    "REQ-LAT-05",
+    "REQ-MPC-04",
+    "REQ-SIM-05"
+   ],
+   "undefined": []
+  },
+  {
+   "location": "lanechange/eval_metrics.py:avoidance_success",
+   "reqs": [
+    "REQ-EVAL-04",
+    "REQ-SIM-05"
+   ],
+   "undefined": []
+  },
+  {
+   "location": "lanechange/eval_metrics.py:control_performance",
+   "reqs": [
+    "REQ-EVAL-01"
+   ],
+   "undefined": []
+  },
+  {
+   "location": "lanechange/eval_metrics.py:min_obstacle_distance",
+   "reqs": [
+    "REQ-EVAL-02"
+   ],
+   "undefined": []
+  },
+  {
+   "location": "lanechange/eval_metrics.py:polygon_distance",
+   "reqs": [
+    "REQ-SIM-08"
+   ],
+   "undefined": []
+  },
+  {
+   "location": "lanechange/eval_metrics.py:safety_summary",
+   "reqs": [
+    "REQ-EVAL-02"
+   ],
+   "undefined": []
+  },
+  {
    "location": "lanechange/improved/config.py:<module>",
    "reqs": [
     "REQ-FSM-02e",
@@ -3331,6 +3998,13 @@
    "reqs": [
     "REQ-MPC-02",
     "REQ-MPC-03a"
+   ],
+   "undefined": []
+  },
+  {
+   "location": "lanechange/improved/run_eval_v3.py:<module>",
+   "reqs": [
+    "REQ-SIM-03"
    ],
    "undefined": []
   },
