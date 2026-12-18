@@ -12,8 +12,11 @@ ubuntu·windows × Python 3.9로 같은 테스트를 실행합니다(`docs/verif
     Python 3.9.12, `lanechange/requirements-py39.txt`
   - **SSAFY PC**(참고): Python 3.12.9, `lanechange/requirements-py312.txt`
 - CI는 ubuntu·windows에서 Python 3.9 + `requirements-py39.txt`로 같은 테스트를 돌립니다.
-- 그 밖의 버전은 Linux Python 3.13.18로 이상탐지 폐루프 결과 재계산을 한 번 해 본 것뿐입니다
-  (`lanechange/anomaly/DESIGN.md` §28). 3.10, 3.11은 시도하지 않았습니다.
+- 그 밖의 버전은 Linux Python 3.13.18로 이상탐지 폐루프 결과 재계산(`lanechange/anomaly/DESIGN.md` §28)과
+  커버리지 공식 측정(`docs/verification/COVERAGE.md`)을 했습니다. 3.10, 3.11은 시도하지 않았습니다.
+- v3(I6)부터 `clarabel` 0.11.1을 씁니다(KKT 인증이 안 될 때의 내점법 풀이, `docs/design/DESIGN_IMPROVED_V3.md`).
+  `requirements-py39.txt`에는 고정돼 있고 CI·이 저장소의 v3 실행은 모두 이 버전입니다. `requirements-py312.txt`에도 넣었지만
+  그 조합(SSAFY PC)에서는 v3를 실행해 보지 않았습니다.
 
 ## 설치
 
