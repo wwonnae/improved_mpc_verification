@@ -66,16 +66,18 @@ ubuntu만 실패하면 OS·수치 라이브러리 차이, 두 OS 모두 실패�
 저장된 이상탐지 결과 폴더를 그 결과를 만든 스크립트의 `--check`로 다시 계산해 바이트 단위로 대조한다(허용오차 없음).
 실행 시간이 길어 `tests-and-golden`과 분리했다. 대상 목록과 실행은 `docs/verification/ci/check_results.py`.
 
-| OS | 대조 대상 |
-|---|---|
-| windows-2025 | 원본 11개(결과를 만든 OS와 같음) |
-| ubuntu-24.04 | Linux 기준 재계산본 10개(`lanechange/results/anomaly/linux_reference/`) + 원본 폐루프 eval |
+같은 코드·같은 입력이라도 실수값 끝자리가 실행 환경에 따라 달라지는 원인이 셋 있었고, 각각 다음처럼 다룬다.
 
-- Linux에서는 원본 10개가 계산값 끝자리 차이와 그로 인한 1 step 차이로 일치하지 않는다(`lanechange/anomaly/DESIGN.md` §28-1·§28-2).
-  그래서 같은 코드·같은 입력으로 만든 재계산본을 기준값으로 둔다. 보고 수치는 원본 기준이다.
+| 원인 | 영향 | 처리 |
+|---|---|---|
+| 벽시계 기준 안전망(OSQP `time_limit`, 45 ms)이 느린 러너에서 발동 | 같은 러너에서도 실행마다 결과가 바뀜(windows 러너에서 최대 solve 127 ms, 발동 수십 회 관찰) | `--check` 재계산은 안전망을 끄고 한다(`lanechange/anomaly/config.py` `use_iteration`). 일치하면 원본에서도 발동이 없었다는 뜻이다 |
+| OpenBLAS가 CPU마다 다른 계산 커널을 고름(v3 I6의 LU 분해·행렬 곱) | 같은 OS라도 CPU가 다르면 v3 결과 끝자리가 다름 | 패키지가 커널(Haswell)·스레드 수(1)를 고정(`lanechange/__init__.py`, `docs/design/DESIGN_IMPROVED_V3.md` §6) |
+| OS 수학 라이브러리(cos·sin·tan 등) 차이 | Windows와 Linux의 탐지 점수 끝자리가 다름 | 원본은 그대로 두고 OS별 기준 재계산본을 대조: `linux_reference/`(Linux에서 만듦), `windows_reference/`(Windows CI 로그에서 만듦, `analysis/anomaly/make_windows_reference.py`) |
+
+- 대조 대상: `<os>_reference/<폴더>`가 있으면 그것, 없으면 원본.
+- 재계산본과 원본의 차이는 어느 열이 다른지까지 기록한다(각 reference 폴더의 README). 결과 분류·경보 step 같은 판정 값이 다른지 따로 확인한다.
 - 지금 코드로 재현되지 않는 것이 맞는 4개(버그 수정 전 임계값, ir_miss 채널 추가 전 dev 점검)는 대조하지 않는다.
-- windows가 불일치하면 결과를 만든 PC와 러너의 CPU·라이브러리 차이 또는 코드 변경을 의심한다.
-  ubuntu만 불일치하면 러너 이미지(glibc 등)가 재계산본 환경과 달라졌는지 먼저 본다.
+- 보고 수치는 원본 기준이다.
 
 ## 로컬 확인 (확인됨, 실행, 2026-12-18)
 

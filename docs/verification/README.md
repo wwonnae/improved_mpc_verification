@@ -11,7 +11,7 @@
 | [mutation/README.md](mutation/README.md) | 직접 만든 AST 변이기로 mutation testing(fsm·detector_a·closed_loop 경보/정책·baseline MPC, 변이 600개), LLM 보조 테스트 보강 | 확인됨(실행·파일): 원점수 78.5% → 88.5%, 등가 제외 83.1% → 93.7%, 보강 대상 60개 모두 잡음. 결과: [mutation/RESULTS.md](mutation/RESULTS.md) |
 | [CI.md](CI.md) | GitHub Actions(ubuntu·windows × Python 3.9), time_limit 기록, 대조 단계 실패 시 절차 | 워크플로: `.github/workflows/ci.yml` |
 | [ci/TIME_LIMIT.md](ci/TIME_LIMIT.md) | OSQP time_limit 절단으로 결정론 테스트가 가끔 실패했던 문제의 원인·대응 | 확인됨(실행) |
-| [CI.md](CI.md) "결과 재현 대조" | 저장된 이상탐지 결과 폴더를 `--check`로 다시 계산해 바이트 대조(windows: 원본, ubuntu: iteration 3은 Linux 기준 재계산본, iteration 4는 원본). 워크플로: `.github/workflows/results-check.yml` | 확인됨(실행, Linux 로컬 19/19 일치) |
+| [CI.md](CI.md) "결과 재현 대조" | 저장된 이상탐지 결과 폴더를 `--check`로 다시 계산해 바이트 대조(각 OS에서 기준 재계산본(`linux_reference/`·`windows_reference/`)이 있으면 그것, 없으면 원본). 워크플로: `.github/workflows/results-check.yml` | 확인됨(실행, Linux 로컬 19/19 일치) |
 
 ## 숫자 요약 (확인됨, 실행 — Linux, Python 3.9.25, CI와 같은 고정 패키지)
 

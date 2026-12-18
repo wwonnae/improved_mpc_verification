@@ -1017,3 +1017,20 @@ episodes CSV에는 FSM 경로·센서 값이 기록되지 않으므로 **5011 �
 `python docs/verification/ci/check_results.py --os linux --only it4`: 8/8 일치(임계값 3, dev 점검, 오프라인 dev·평가, 폐루프 dev·평가).
 iteration 4 폴더는 Linux에서 만들었으므로 CI의 windows 대조는 같은 원본을 Windows에서 다시 계산한다. v3는 인증된 최적해를 써서 계산값
 끝자리에 덜 민감하다는 것이 기대지만, Windows에서 그대로 재현되는지는 CI 결과로 확인한다(아직 확인 안 함).
+
+### 31-4. 다른 환경에서의 재현 (2026-12-18, CI)
+
+§31-3의 대조는 결과를 만든 Linux 작업 환경에서 한 것이다. GitHub Actions의 두 러너에서 `--check`를 돌리자 원인이 다른 차이 세 가지가 나왔고,
+각각 원인을 확인한 뒤 고쳤다(`docs/verification/CI.md` "결과 재현 대조").
+
+1. **같은 Windows 러너에서도 실행마다 결과가 바뀜**: 러너에서 MPC solve가 최대 127–286 ms까지 걸려 OSQP `time_limit`(45 ms, 벽시계 안전망)이
+   발동했다. iteration 3 오프라인 결과가 어떤 실행에서는 일치하고 어떤 실행에서는 total_steps까지 달랐다. 원본은 발동 없이 만들어졌으므로
+   `--check` 재계산은 안전망을 끄고 한다(`config.use_iteration`). 그 뒤 iteration 3 폴더 11개가 windows 러너에서 모두 원본과 일치했다.
+2. **같은 OS라도 CPU에 따라 v3 결과 끝자리가 다름**: v3의 I6가 쓰는 OpenBLAS가 CPU마다 다른 커널을 고른다. 패키지에서 커널·스레드 수를 고정했다
+   (`docs/design/DESIGN_IMPROVED_V3.md` §6). 그 뒤 ubuntu 러너에서 19/19 일치했다(이전에는 iteration 4 오프라인류 6개 불일치).
+3. **Windows와 Linux의 탐지 점수 끝자리가 다름**(수학 라이브러리 차이): iteration 4 오프라인류 6개 폴더는 Windows에서 최대 점수 끝자리가 다르다.
+   결과 분류·step·탐지 여부·첫 경보·채널은 모든 행에서 같다. 서로 다른 CPU의 windows 러너 두 번에서 재계산 파일이 바이트 단위로 같아
+   Windows 안에서는 결정론적이다. Linux와 같은 방식으로 Windows 기준 재계산본을 두었다
+   (`lanechange/results/anomaly/windows_reference/README.md`). iteration 1·2 임계값 2개도 탐지기 채널 추가로 열이 하나 늘어 같은 방식으로 다룬다.
+
+보고 수치(§31-1·§31-2)는 원본 기준이며 위 수정과 무관하다(제어·탐지 계산 방법을 바꾸지 않았다).

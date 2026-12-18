@@ -1,0 +1,691 @@
+{
+  "A": {
+    "h": 9.210921221467048,
+    "normal_far": {
+      "episodes": {
+        "k": 1,
+        "n": 100,
+        "ci95": [
+          0.0017673865655472645,
+          0.0544875247609346
+        ]
+      },
+      "step_false_alarm_rate": 4.9642573471008734e-05,
+      "step_n": 20144
+    },
+    "normal_leftobs": {
+      "episodes": {
+        "k": 0,
+        "n": 100,
+        "ci95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "step_false_alarm_rate": 0.0,
+      "step_n": 9527
+    },
+    "per_kind": {
+      "lidar_freeze": {
+        "harmful": true,
+        "fault_started": 100,
+        "detected": 100,
+        "detected_ci95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "delay_median": 7,
+        "delay_p90": 7,
+        "delay_median_ci95": [
+          7.0,
+          7.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 6354,
+          "fp": 0,
+          "fn": 673,
+          "precision": 1.0,
+          "recall": 0.9042265547175181,
+          "f1": 0.9497048053209775
+        },
+        "step_f1_ci95": [
+          0.9478240015478551,
+          0.9515696258841895
+        ],
+        "failures": 100,
+        "alarm_before_failure": 100,
+        "lead_time_steps": {
+          "n": 100,
+          "median": 61.0,
+          "min": 46.0,
+          "no_warning": 0
+        },
+        "separation_accuracy": {
+          "k": 100,
+          "n": 100,
+          "ci95": [
+            0.9630051925239981,
+            0.9999999999999999
+          ]
+        }
+      },
+      "lidar_spike": {
+        "harmful": false,
+        "fault_started": 100,
+        "detected": 74,
+        "detected_ci95": [
+          0.6462882736813838,
+          0.8159542187301354
+        ],
+        "delay_median": 0,
+        "delay_p90": 2,
+        "delay_median_ci95": [
+          0.0,
+          0.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 127,
+          "fp": 8669,
+          "fn": 75,
+          "precision": 0.014438381082310141,
+          "recall": 0.6287128712871287,
+          "f1": 0.028228495221160263
+        },
+        "step_f1_ci95": [
+          0.02519766672626932,
+          0.031746322567136054
+        ],
+        "failures": 0,
+        "alarm_before_failure": 0,
+        "lead_time_steps": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "no_warning": 0
+        },
+        "separation_accuracy": {
+          "k": 74,
+          "n": 74,
+          "ci95": [
+            0.9506484964337834,
+            0.9999999999999998
+          ]
+        }
+      },
+      "lidar_dropout": {
+        "harmful": true,
+        "fault_started": 100,
+        "detected": 100,
+        "detected_ci95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "delay_median": 2,
+        "delay_p90": 2,
+        "delay_median_ci95": [
+          2.0,
+          2.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 3768,
+          "fp": 8368,
+          "fn": 200,
+          "precision": 0.31048121292023734,
+          "recall": 0.9495967741935484,
+          "f1": 0.46795827123695977
+        },
+        "step_f1_ci95": [
+          0.4219157982011438,
+          0.5201084088223878
+        ],
+        "failures": 35,
+        "alarm_before_failure": 35,
+        "lead_time_steps": {
+          "n": 35,
+          "median": 53.0,
+          "min": 50.0,
+          "no_warning": 0
+        },
+        "separation_accuracy": {
+          "k": 100,
+          "n": 100,
+          "ci95": [
+            0.9630051925239981,
+            0.9999999999999999
+          ]
+        }
+      },
+      "ir_stuck": {
+        "harmful": true,
+        "fault_started": 100,
+        "detected": 99,
+        "detected_ci95": [
+          0.9455124752390653,
+          0.9982326134344526
+        ],
+        "delay_median": 1,
+        "delay_p90": 4,
+        "delay_median_ci95": [
+          1.0,
+          1.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 13239,
+          "fp": 0,
+          "fn": 510,
+          "precision": 1.0,
+          "recall": 0.9629063931922321,
+          "f1": 0.9811027123165852
+        },
+        "step_f1_ci95": [
+          0.9694520261114337,
+          0.9908728184758431
+        ],
+        "failures": 24,
+        "alarm_before_failure": 23,
+        "lead_time_steps": {
+          "n": 23,
+          "median": 35.0,
+          "min": 19.0,
+          "no_warning": 1
+        },
+        "separation_accuracy": {
+          "k": 99,
+          "n": 99,
+          "ci95": [
+            0.9626454664260378,
+            1.0
+          ]
+        }
+      },
+      "ir_dropout": {
+        "harmful": false,
+        "fault_started": 100,
+        "detected": 100,
+        "detected_ci95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "delay_median": 2,
+        "delay_p90": 2,
+        "delay_median_ci95": [
+          2.0,
+          2.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 16246,
+          "fp": 0,
+          "fn": 214,
+          "precision": 1.0,
+          "recall": 0.9869987849331713,
+          "f1": 0.9934568580688559
+        },
+        "step_f1_ci95": [
+          0.9928345623134027,
+          0.9938987380784369
+        ],
+        "failures": 0,
+        "alarm_before_failure": 0,
+        "lead_time_steps": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "no_warning": 0
+        },
+        "separation_accuracy": {
+          "k": 100,
+          "n": 100,
+          "ci95": [
+            0.9630051925239981,
+            0.9999999999999999
+          ]
+        }
+      },
+      "right_clear_stuck": {
+        "harmful": false,
+        "fault_started": 100,
+        "detected": 100,
+        "detected_ci95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "delay_median": 2,
+        "delay_p90": 5,
+        "delay_median_ci95": [
+          2.0,
+          2.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 13018,
+          "fp": 0,
+          "fn": 281,
+          "precision": 1.0,
+          "recall": 0.9788705917738176,
+          "f1": 0.9893224911654064
+        },
+        "step_f1_ci95": [
+          0.9884151813599884,
+          0.9901915806780044
+        ],
+        "failures": 0,
+        "alarm_before_failure": 0,
+        "lead_time_steps": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "no_warning": 0
+        },
+        "separation_accuracy": {
+          "k": 100,
+          "n": 100,
+          "ci95": [
+            0.9630051925239981,
+            0.9999999999999999
+          ]
+        }
+      },
+      "steer_delay": {
+        "harmful": true,
+        "fault_started": 100,
+        "detected": 100,
+        "detected_ci95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "delay_median": 5,
+        "delay_p90": 23,
+        "delay_median_ci95": [
+          3.0,
+          8.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 14973,
+          "fp": 0,
+          "fn": 963,
+          "precision": 1.0,
+          "recall": 0.9395707831325302,
+          "f1": 0.9688440260118413
+        },
+        "step_f1_ci95": [
+          0.9620762166348406,
+          0.9748161910742552
+        ],
+        "failures": 12,
+        "alarm_before_failure": 12,
+        "lead_time_steps": {
+          "n": 12,
+          "median": 61.0,
+          "min": 49.0,
+          "no_warning": 0
+        },
+        "separation_accuracy": {
+          "k": 100,
+          "n": 100,
+          "ci95": [
+            0.9630051925239981,
+            0.9999999999999999
+          ]
+        }
+      },
+      "steer_stuck": {
+        "harmful": true,
+        "fault_started": 100,
+        "detected": 100,
+        "detected_ci95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "delay_median": 2,
+        "delay_p90": 3,
+        "delay_median_ci95": [
+          1.0,
+          2.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 1879,
+          "fp": 9165,
+          "fn": 173,
+          "precision": 0.17013763129300977,
+          "recall": 0.915692007797271,
+          "f1": 0.28695784972510685
+        },
+        "step_f1_ci95": [
+          0.2583703600161232,
+          0.32110283330906375
+        ],
+        "failures": 29,
+        "alarm_before_failure": 29,
+        "lead_time_steps": {
+          "n": 29,
+          "median": 22.0,
+          "min": 19.0,
+          "no_warning": 0
+        },
+        "separation_accuracy": {
+          "k": 100,
+          "n": 100,
+          "ci95": [
+            0.9630051925239981,
+            0.9999999999999999
+          ]
+        }
+      },
+      "left_clear_stuck": {
+        "harmful": true,
+        "fault_started": 100,
+        "detected": 100,
+        "detected_ci95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ],
+        "delay_median": 56,
+        "delay_p90": 75,
+        "delay_median_ci95": [
+          53.0,
+          58.0
+        ],
+        "alarm_before_onset": 0,
+        "step_prf1": {
+          "tp": 1846,
+          "fp": 0,
+          "fn": 5608,
+          "precision": 1.0,
+          "recall": 0.24765226723906628,
+          "f1": 0.396989247311828
+        },
+        "step_f1_ci95": [
+          0.38119516656832825,
+          0.4132057476371036
+        ],
+        "failures": 100,
+        "alarm_before_failure": 100,
+        "lead_time_steps": {
+          "n": 100,
+          "median": 17.0,
+          "min": 12.0,
+          "no_warning": 0
+        },
+        "separation_accuracy": {
+          "k": 100,
+          "n": 100,
+          "ci95": [
+            0.9630051925239981,
+            0.9999999999999999
+          ]
+        }
+      }
+    },
+    "harmful_detected": {
+      "k": 599,
+      "n": 600,
+      "ci95": [
+        0.9906202004134312,
+        0.9997057393694524
+      ]
+    },
+    "harmless_detected": {
+      "k": 274,
+      "n": 300,
+      "ci95": [
+        0.8760432544899761,
+        0.940171510045229
+      ]
+    },
+    "roc_pr": {
+      "episode_auc": 0.9921805555555555,
+      "episode_auc_ci95": [
+        0.9871832638888889,
+        0.9960972916666666
+      ],
+      "step_ap": 0.6898162262725688,
+      "step_ap_ci95": [
+        0.6527053479546633,
+        0.7303268282543421
+      ],
+      "n_pos_episodes": 900,
+      "n_neg_episodes": 200
+    },
+    "delay_by_magnitude": {
+      "steer_delay": {
+        "delay=4step": {
+          "n": 21,
+          "detected": 21,
+          "detected_ci95": [
+            0.8453561767357979,
+            0.9999999999999999
+          ],
+          "delay_median": 7,
+          "delay_p90": 27
+        },
+        "delay=5step": {
+          "n": 19,
+          "detected": 19,
+          "detected_ci95": [
+            0.8318156346315496,
+            1.0
+          ],
+          "delay_median": 8,
+          "delay_p90": 28
+        },
+        "delay=6step": {
+          "n": 14,
+          "detected": 14,
+          "detected_ci95": [
+            0.7846829880728186,
+            1.0
+          ],
+          "delay_median": 7,
+          "delay_p90": 17
+        },
+        "delay=7step": {
+          "n": 20,
+          "detected": 20,
+          "detected_ci95": [
+            0.8388698745050667,
+            1.0
+          ],
+          "delay_median": 6,
+          "delay_p90": 22
+        },
+        "delay=8step": {
+          "n": 26,
+          "detected": 26,
+          "detected_ci95": [
+            0.8712669561953784,
+            1.0
+          ],
+          "delay_median": 3,
+          "delay_p90": 14
+        }
+      },
+      "steer_stuck": {
+        "dur10-19": {
+          "n": 39,
+          "detected": 39,
+          "detected_ci95": [
+            0.9103301463997611,
+            1.0
+          ],
+          "delay_median": 2,
+          "delay_p90": 3
+        },
+        "dur20-30": {
+          "n": 61,
+          "detected": 61,
+          "detected_ci95": [
+            0.9407540837980555,
+            1.0
+          ],
+          "delay_median": 2,
+          "delay_p90": 3
+        }
+      },
+      "lidar_dropout": {
+        "dur20-33": {
+          "n": 34,
+          "detected": 34,
+          "detected_ci95": [
+            0.8984820937803899,
+            1.0
+          ],
+          "delay_median": 2,
+          "delay_p90": 2
+        },
+        "dur34-47": {
+          "n": 31,
+          "detected": 31,
+          "detected_ci95": [
+            0.889740999265246,
+            0.9999999999999999
+          ],
+          "delay_median": 2,
+          "delay_p90": 2
+        },
+        "dur48-60": {
+          "n": 35,
+          "detected": 35,
+          "detected_ci95": [
+            0.9010957324106112,
+            1.0
+          ],
+          "delay_median": 2,
+          "delay_p90": 2
+        }
+      },
+      "lidar_spike": {
+        "down": {
+          "n": 55,
+          "detected": 55,
+          "detected_ci95": [
+            0.9347128562105721,
+            0.9999999999999999
+          ],
+          "delay_median": 0,
+          "delay_p90": 0
+        },
+        "up": {
+          "n": 45,
+          "detected": 19,
+          "detected_ci95": [
+            0.2896848798168781,
+            0.566994672040555
+          ],
+          "delay_median": 2,
+          "delay_p90": 2
+        }
+      }
+    }
+  },
+  "A_sigma_sensitivity": {
+    "sg0.05": {
+      "normal_false_alarm": {
+        "k": 1,
+        "n": 200,
+        "ci95": [
+          0.0008831459893662054,
+          0.02777439986977148
+        ]
+      },
+      "fault_detected": {
+        "k": 873,
+        "n": 900,
+        "ci95": [
+          0.9567030495608533,
+          0.9793016663097152
+        ]
+      },
+      "delay_median": 2,
+      "delay_p90": 45
+    },
+    "sg5": {
+      "normal_false_alarm": {
+        "k": 1,
+        "n": 200,
+        "ci95": [
+          0.0008831459893662054,
+          0.02777439986977148
+        ]
+      },
+      "fault_detected": {
+        "k": 873,
+        "n": 900,
+        "ci95": [
+          0.9567030495608533,
+          0.9793016663097152
+        ]
+      },
+      "delay_median": 2,
+      "delay_p90": 46
+    }
+  },
+  "A_sigma_mismatch_sensitivity": {
+    "mismatch0.5": {
+      "normal_false_alarm": {
+        "k": 0,
+        "n": 200,
+        "ci95": [
+          0.0,
+          0.018846005918320894
+        ]
+      },
+      "fault_detected": {
+        "k": 873,
+        "n": 900,
+        "ci95": [
+          0.9567030495608533,
+          0.9793016663097152
+        ]
+      },
+      "delay_median": 2,
+      "delay_p90": 46
+    },
+    "mismatch2": {
+      "normal_false_alarm": {
+        "k": 188,
+        "n": 200,
+        "ci95": [
+          0.8980673646931491,
+          0.9653481500987285
+        ]
+      },
+      "fault_detected": {
+        "k": 886,
+        "n": 900,
+        "ci95": [
+          0.9740591271657274,
+          0.9907116910838419
+        ]
+      },
+      "delay_median": 2,
+      "delay_p90": 10
+    },
+    "mismatch5": {
+      "normal_false_alarm": {
+        "k": 200,
+        "n": 200,
+        "ci95": [
+          0.9811539940816791,
+          1.0
+        ]
+      },
+      "fault_detected": {
+        "k": 900,
+        "n": 900,
+        "ci95": [
+          0.9957496977346473,
+          0.9999999999999999
+        ]
+      },
+      "delay_median": 0,
+      "delay_p90": 0
+    }
+  }
+}

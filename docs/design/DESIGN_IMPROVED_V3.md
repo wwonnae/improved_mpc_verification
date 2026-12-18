@@ -192,6 +192,9 @@ v2(I5)까지의 경로는 BLAS를 쓰지 않아(OSQP·Clarabel은 자체 선형�
 
 **조치**: `lanechange/__init__.py`가 numpy를 불러오기 전에 `OPENBLAS_CORETYPE=Haswell`, `OPENBLAS_NUM_THREADS=1`을 정한다(이미 정해져 있으면
 그 값을 따른다). 계산 방법은 바꾸지 않았으므로 저장된 v3 결과는 그대로다(작업 환경의 기본 커널 결과가 Haswell 커널 결과와 같음을 위에서 확인).
+**확인(CI)**: 고정 뒤 ubuntu 러너에서 저장 결과 19/19 일치. windows 러너에서는 서로 다른 CPU(AMD·Intel) 두 번의 재계산이 바이트 단위로 같았다.
+Windows와 Linux 사이에 남는 탐지 점수 끝자리 차이는 BLAS가 아니라 OS 수학 라이브러리 차이라 OS별 기준 재계산본으로 다룬다
+(`lanechange/anomaly/DESIGN.md` §31-4).
 BLAS를 쓰지 않는 결정론적 LU를 직접 구현하는 방법도 검토했지만, 같은 크기에서 15–25배 느려(약 2.7–4.2 ms) 계산 시간 기준(p99 ≤ 5 ms)을
 지키기 어려워 택하지 않았다. 전제: x86-64, AVX2 이상(Haswell 커널).
 

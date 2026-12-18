@@ -27,4 +27,5 @@
   - `20261001_233623_…_stage2_dev_detect_a`, `20261002_001154_…_it2_dev_detect_a`: iteration 3에서 ir_miss 채널을 넣기 전 코드의 dev 점검(DESIGN.md §18).
     지금 코드로 다시 계산하면 ir_dropout이 탐지되어 달라지는 것이 맞다.
 - **보고서 수치는 원본 기준이다.** 재계산본은 Linux에서 재현 검사를 하기 위한 기준값이다.
-- CI `results-check` 워크플로가 ubuntu에서는 이 재계산본을, windows에서는 원본을 대조한다(`docs/verification/ci/check_results.py`).
+- CI `results-check` 워크플로가 ubuntu에서는 이 재계산본을, windows에서는 원본(또는 `windows_reference/`)을 대조한다(`docs/verification/ci/check_results.py`).
+- 2026-12-18부터 `--check`는 time_limit 안전망을 끄고 다시 계산하고, 패키지가 OpenBLAS 커널을 고정한다. 이 재계산본은 그 조건에서도 그대로 일치한다(CI ubuntu 확인).
