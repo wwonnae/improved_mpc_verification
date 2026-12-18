@@ -38,8 +38,8 @@ OUT_JSON = OUT_DIR / "safety_numbers.json"
 REGEN_CMD = ("python docs/verification/safety/make_safety_tables.py && git diff -- "
              "docs/verification/safety/SAFETY_TABLES.md docs/verification/safety/safety_numbers.json")
 
-CL_DIR = "lanechange/results/anomaly/20261012_142758_3층PC109_it3_closed_loop_eval"
-OFF_DIR = "lanechange/results/anomaly/20261002_145638_3층PC108_it3_eval_offline_eval"
+CL_DIR = "lanechange/results/anomaly/20261218_130639_vm_it4_closed_loop_eval"  # iteration 4(기준 제어기 v3). iteration 3: 20261012_142758_3층PC109_it3_closed_loop_eval
+OFF_DIR = "lanechange/results/anomaly/20261218_125835_vm_it4_eval_offline_eval"  # iteration 3: 20261002_145638_3층PC108_it3_eval_offline_eval
 CONFIG_PY = "lanechange/baseline/config.py"
 CLOSED_LOOP_PY = "lanechange/anomaly/closed_loop.py"
 COMBOS = ["P0", "P1_A", "P2_A"]

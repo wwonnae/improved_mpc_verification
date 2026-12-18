@@ -15,18 +15,19 @@
 
 ## 핵심 수치 (자동 생성 결과, `TRACE_MATRIX.md` 요약)
 
-- REQ 대상 **54개**: SPEC 정의 52, SETTINGS_DECISION에만 정의 1(REQ-FSM-03b), **정의 없음 1(REQ-SIM-07)**.
-- **테스트 없는 REQ 13개**, 코드 연결 없는 REQ 3개.
-- 테스트 함수 219개(파라미터 변형 포함 335개 수집 항목) 중 REQ가 연결된 것은 66개, **REQ 없는 것은 153개**.
-  - 범주: 이상탐지(REQ 체계 밖) 81(mutation 보강 테스트 포함 — DESIGN 절을 근거로 들고 REQ는 없음), improved(SPEC에 REQ 없음) 33, 인프라·도구 34, 기타 5
+- REQ 대상 **54개**: SPEC 정의 53, SETTINGS_DECISION에만 정의 1(REQ-FSM-03b).
+- **테스트 없는 REQ 0개**, 코드 연결 없는 REQ 0개(요구사항 커버리지 100%).
+- 테스트 함수 301개(파라미터 변형 포함 476개 수집 항목) 중 REQ가 연결된 것은 91개, **REQ 없는 것은 210개**.
+  - 범주: 이상탐지(REQ 체계 밖) 90(mutation 보강 테스트 포함 — DESIGN 절을 근거로 들고 REQ는 없음), improved(SPEC에 REQ 없음) 69, 인프라·도구 34, 기타 17
   - 0으로 만들려고 연결을 만들지 않았다.
 - `TRACEABILITY.md`에서 해석하지 못한 표기 0건, 비-REQ 행 8개(스텝 순서, 로거 스키마, golden 등).
 
-## REQ-SIM-07
+## 이전 측정에서 비어 있던 REQ (2026-12-18 정리)
 
-- 코드 주석(`baseline/summary.py`)과 `MEASURE_PLAN.md`·`ROBUSTNESS_PLAN.md`·`IMPROVEMENT_BACKLOG.md`에서 인용되지만 `SPEC.md` 표에는 정의 행이 없다.
-  매트릭스는 이를 "정의 없음"으로 그대로 센다.
-- REQ-SIM-06·REQ-SIM-09는 SPEC 표에 없고 lanechange 코드·테스트에서도 인용되지 않아 대상 규칙(SPEC 표 행 ∪ 코드·테스트 직접 인용)에 들지 않는다.
+- 이전 측정은 테스트 없는 REQ 13개, 코드 연결 없는 REQ 3개, 정의 없는 REQ 1개(REQ-SIM-07)였다.
+- REQ-SIM-07은 코드·계획 문서에서 인용되던 동작을 `SPEC.md` 표에 정의 행으로 올렸다. 나머지는 해당 REQ를 직접 확인하는 테스트
+  (`lanechange/tests/test_req_gaps.py` 등)와, 평가 지표 계산을 모은 `lanechange/eval_metrics.py`(REQ-EVAL-01·02·04)로 채웠다.
+- REQ 없는 테스트(210개)는 0으로 만들려고 연결을 만들지 않았다. improved·이상탐지는 SPEC 체계 밖이라 설계 문서 절을 근거로 든다.
 
 ## 실행 (저장소 루트, 테스트 의존성 설치 환경)
 

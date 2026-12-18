@@ -1,15 +1,15 @@
 {
  "sources": {
-  "closed_loop": "lanechange/results/anomaly/20261012_142758_3층PC109_it3_closed_loop_eval",
-  "offline": "lanechange/results/anomaly/20261002_145638_3층PC108_it3_eval_offline_eval",
+  "closed_loop": "lanechange/results/anomaly/20261218_130639_vm_it4_closed_loop_eval",
+  "offline": "lanechange/results/anomaly/20261218_125835_vm_it4_eval_offline_eval",
   "dt": "lanechange/baseline/config.py:9",
   "failure_outcomes": "lanechange/anomaly/closed_loop.py:295",
   "harmful_kinds": "lanechange/anomaly/closed_loop.py:296",
   "harmless_kinds": "lanechange/anomaly/closed_loop.py:297",
   "backlog_13": "docs/design/IMPROVEMENT_BACKLOG.md:108",
   "seeds": [
-   5000,
-   5099
+   9000,
+   9099
   ],
   "thresholds": {
    "A": 9.210921221467048
@@ -75,8 +75,8 @@
  ],
  "premise": {
   "P1_A": {
-   "no_alarm_rows": 232,
-   "match": 232,
+   "no_alarm_rows": 227,
+   "match": 227,
    "mismatch": []
   }
  },
@@ -84,35 +84,35 @@
   "ir_stuck": {
    "n": 100,
    "outcome_counts": {
-    "성공": 75,
-    "이탈": 25
+    "성공": 68,
+    "이탈": 32
    },
    "collision": 0,
-   "departure": 25,
-   "not_completed": 25,
+   "departure": 32,
+   "not_completed": 32,
    "worst_severity": 3,
    "severity_hist": {
     "4": 0,
-    "3": 25,
+    "3": 32,
     "2": 0,
     "1": 0,
-    "0": 75
+    "0": 68
    },
    "hazard_seeds": null
   },
   "left_clear_stuck": {
    "n": 100,
    "outcome_counts": {
-    "이탈": 86,
-    "충돌": 14
+    "이탈": 98,
+    "충돌": 2
    },
-   "collision": 14,
-   "departure": 86,
+   "collision": 2,
+   "departure": 98,
    "not_completed": 100,
    "worst_severity": 4,
    "severity_hist": {
-    "4": 14,
-    "3": 86,
+    "4": 2,
+    "3": 98,
     "2": 0,
     "1": 0,
     "0": 0
@@ -122,21 +122,20 @@
   "lidar_dropout": {
    "n": 100,
    "outcome_counts": {
-    "SAFE_STOP": 1,
-    "성공": 55,
-    "이탈": 10,
+    "SAFE_STOP": 2,
+    "성공": 64,
     "충돌": 34
    },
    "collision": 34,
-   "departure": 10,
-   "not_completed": 45,
+   "departure": 0,
+   "not_completed": 36,
    "worst_severity": 4,
    "severity_hist": {
     "4": 34,
-    "3": 10,
+    "3": 0,
     "2": 0,
-    "1": 1,
-    "0": 55
+    "1": 2,
+    "0": 64
    },
    "hazard_seeds": null
   },
@@ -162,41 +161,40 @@
    "n": 100,
    "outcome_counts": {
     "SAFE_STOP": 1,
-    "미정착": 1,
-    "성공": 77,
-    "이탈": 10,
-    "충돌": 11
+    "미정착": 2,
+    "성공": 83,
+    "이탈": 1,
+    "충돌": 13
    },
-   "collision": 11,
-   "departure": 10,
-   "not_completed": 23,
+   "collision": 13,
+   "departure": 1,
+   "not_completed": 17,
    "worst_severity": 4,
    "severity_hist": {
-    "4": 11,
-    "3": 10,
-    "2": 1,
+    "4": 13,
+    "3": 1,
+    "2": 2,
     "1": 1,
-    "0": 77
+    "0": 83
    },
    "hazard_seeds": null
   },
   "steer_stuck": {
    "n": 100,
    "outcome_counts": {
-    "SAFE_STOP": 1,
-    "성공": 61,
-    "이탈": 38
+    "성공": 71,
+    "이탈": 29
    },
    "collision": 0,
-   "departure": 38,
-   "not_completed": 39,
+   "departure": 29,
+   "not_completed": 29,
    "worst_severity": 3,
    "severity_hist": {
     "4": 0,
-    "3": 38,
+    "3": 29,
     "2": 0,
-    "1": 1,
-    "0": 61
+    "1": 0,
+    "0": 71
    },
    "hazard_seeds": null
   },
@@ -290,7 +288,7 @@
     "0": 99
    },
    "hazard_seeds": [
-    5011
+    9032
    ]
   }
  },
@@ -307,7 +305,7 @@
      "n": 100,
      "min": 2,
      "p50": 2.0,
-     "max": 16
+     "max": 9
     },
     "alarm_before_onset": 0,
     "failures": 0,
@@ -315,19 +313,19 @@
    },
    "ir_stuck": {
     "started": 100,
-    "detected": 100,
+    "detected": 99,
     "ci95": [
-     96.3,
-     100.0
+     94.6,
+     99.8
     ],
     "delay_steps": {
-     "n": 100,
+     "n": 99,
      "min": 0,
-     "p50": 1.0,
-     "max": 79
+     "p50": 1,
+     "max": 78
     },
     "alarm_before_onset": 0,
-    "failures": 23,
+    "failures": 24,
     "alarm_before_failure": 23
    },
    "left_clear_stuck": {
@@ -339,9 +337,9 @@
     ],
     "delay_steps": {
      "n": 100,
-     "min": 32,
+     "min": 34,
      "p50": 55.5,
-     "max": 90
+     "max": 85
     },
     "alarm_before_onset": 0,
     "failures": 100,
@@ -361,8 +359,8 @@
      "max": 2
     },
     "alarm_before_onset": 0,
-    "failures": 52,
-    "alarm_before_failure": 52
+    "failures": 35,
+    "alarm_before_failure": 35
    },
    "lidar_freeze": {
     "started": 100,
@@ -383,15 +381,15 @@
    },
    "lidar_spike": {
     "started": 100,
-    "detected": 69,
+    "detected": 74,
     "ci95": [
-     59.4,
-     77.2
+     64.6,
+     81.6
     ],
     "delay_steps": {
-     "n": 69,
+     "n": 74,
      "min": 0,
-     "p50": 0,
+     "p50": 0.0,
      "max": 2
     },
     "alarm_before_onset": 0,
@@ -409,7 +407,7 @@
      "n": 100,
      "min": 1,
      "p50": 2.0,
-     "max": 5
+     "max": 6
     },
     "alarm_before_onset": 0,
     "failures": 0,
@@ -426,11 +424,11 @@
      "n": 100,
      "min": 1,
      "p50": 5.0,
-     "max": 53
+     "max": 52
     },
     "alarm_before_onset": 0,
-    "failures": 16,
-    "alarm_before_failure": 16
+    "failures": 12,
+    "alarm_before_failure": 12
    },
    "steer_stuck": {
     "started": 100,
@@ -443,18 +441,18 @@
      "n": 100,
      "min": 1,
      "p50": 2.0,
-     "max": 4
+     "max": 5
     },
     "alarm_before_onset": 0,
-    "failures": 37,
-    "alarm_before_failure": 37
+    "failures": 29,
+    "alarm_before_failure": 29
    },
    "none": {
     "n": 100,
-    "false_alarm_episodes": 0,
+    "false_alarm_episodes": 1,
     "ci95": [
-     0.0,
-     3.7
+     0.2,
+     5.4
     ]
    },
    "none_leftobs": {
@@ -470,9 +468,9 @@
  "closed": {
   "A": {
    "ir_stuck": {
-    "p0_hazard": 25,
+    "p0_hazard": 32,
     "p1_hazard": 0,
-    "prevented": 25,
+    "prevented": 32,
     "new_hazard": 0,
     "detect_stop": 100,
     "unnecessary_stop": 0
@@ -483,15 +481,15 @@
     "prevented": 100,
     "new_hazard": 0,
     "detect_stop": 100,
-    "unnecessary_stop": 1
+    "unnecessary_stop": 0
    },
    "lidar_dropout": {
-    "p0_hazard": 44,
+    "p0_hazard": 34,
     "p1_hazard": 0,
-    "prevented": 44,
+    "prevented": 34,
     "new_hazard": 0,
     "detect_stop": 100,
-    "unnecessary_stop": 1
+    "unnecessary_stop": 0
    },
    "lidar_freeze": {
     "p0_hazard": 100,
@@ -499,23 +497,23 @@
     "prevented": 100,
     "new_hazard": 0,
     "detect_stop": 100,
-    "unnecessary_stop": 1
+    "unnecessary_stop": 0
    },
    "steer_delay": {
-    "p0_hazard": 21,
+    "p0_hazard": 14,
     "p1_hazard": 0,
-    "prevented": 21,
+    "prevented": 14,
     "new_hazard": 0,
     "detect_stop": 100,
     "unnecessary_stop": 0
    },
    "steer_stuck": {
-    "p0_hazard": 38,
+    "p0_hazard": 29,
     "p1_hazard": 0,
-    "prevented": 38,
+    "prevented": 29,
     "new_hazard": 0,
     "detect_stop": 100,
-    "unnecessary_stop": 1
+    "unnecessary_stop": 0
    },
    "ir_dropout": {
     "p0_hazard": 0,
@@ -530,8 +528,8 @@
     "p1_hazard": 0,
     "prevented": 0,
     "new_hazard": 0,
-    "detect_stop": 66,
-    "unnecessary_stop": 66
+    "detect_stop": 70,
+    "unnecessary_stop": 70
    },
    "right_clear_stuck": {
     "p0_hazard": 0,
@@ -546,52 +544,52 @@
     "p1_hazard": 0,
     "prevented": 0,
     "new_hazard": 0,
-    "detect_stop": 1,
-    "unnecessary_stop": 1
+    "detect_stop": 3,
+    "unnecessary_stop": 3
    },
    "none_leftobs": {
     "p0_hazard": 1,
     "p1_hazard": 1,
     "prevented": 0,
     "new_hazard": 0,
-    "detect_stop": 1,
-    "unnecessary_stop": 1
+    "detect_stop": 0,
+    "unnecessary_stop": 0
    }
   }
  },
  "ftti": {
   "ir_stuck": {
-   "p0_hazard": 25,
+   "p0_hazard": 32,
    "hazard_before_onset": 0,
    "steps": {
-    "n": 25,
-    "min": 15,
-    "p50": 59,
-    "max": 111
+    "n": 32,
+    "min": 17,
+    "p50": 57.5,
+    "max": 115
    },
-   "first_hazard": 5093
+   "first_hazard": 9092
   },
   "left_clear_stuck": {
    "p0_hazard": 100,
    "hazard_before_onset": 0,
    "steps": {
     "n": 100,
-    "min": 54,
-    "p50": 73.0,
-    "max": 108
+    "min": 56,
+    "p50": 74.5,
+    "max": 103
    },
-   "first_hazard": 5078
+   "first_hazard": 9049
   },
   "lidar_dropout": {
-   "p0_hazard": 44,
+   "p0_hazard": 34,
    "hazard_before_onset": 0,
    "steps": {
-    "n": 44,
-    "min": 53,
-    "p50": 56.0,
-    "max": 77
+    "n": 34,
+    "min": 52,
+    "p50": 55.5,
+    "max": 59
    },
-   "first_hazard": 5035
+   "first_hazard": 9000
   },
   "lidar_freeze": {
    "p0_hazard": 100,
@@ -599,32 +597,32 @@
    "steps": {
     "n": 100,
     "min": 53,
-    "p50": 67.0,
-    "max": 102
-   },
-   "first_hazard": 5000
-  },
-  "steer_delay": {
-   "p0_hazard": 21,
-   "hazard_before_onset": 0,
-   "steps": {
-    "n": 21,
-    "min": 56,
-    "p50": 76,
+    "p50": 67.5,
     "max": 99
    },
-   "first_hazard": 5039
+   "first_hazard": 9026
   },
-  "steer_stuck": {
-   "p0_hazard": 38,
+  "steer_delay": {
+   "p0_hazard": 14,
    "hazard_before_onset": 0,
    "steps": {
-    "n": 38,
-    "min": 20,
-    "p50": 25.0,
-    "max": 68
+    "n": 14,
+    "min": 57,
+    "p50": 70.0,
+    "max": 88
    },
-   "first_hazard": 5071
+   "first_hazard": 9018
+  },
+  "steer_stuck": {
+   "p0_hazard": 29,
+   "hazard_before_onset": 0,
+   "steps": {
+    "n": 29,
+    "min": 21,
+    "p50": 23,
+    "max": 31
+   },
+   "first_hazard": 9041
   },
   "ir_dropout": {
    "p0_hazard": 0,
@@ -655,7 +653,7 @@
      "n": 100,
      "min": 0,
      "p50": 1.0,
-     "max": 78
+     "max": 73
     },
     "frti": {
      "stop": {
@@ -679,50 +677,39 @@
      "n": 100,
      "min": 0,
      "p50": 1.0,
-     "max": 78
+     "max": 73
     },
     "frti": {
      "override_ey": {
-      "n": 99,
+      "n": 100,
       "stopped": 0,
       "steps": null,
       "other_outcomes": {
-       "성공": 99
+       "성공": 100
       }
-     },
-     "stop": {
-      "n": 1,
-      "stopped": 1,
-      "steps": {
-       "n": 1,
-       "min": 0,
-       "p50": 0,
-       "max": 0
-      },
-      "other_outcomes": {}
      }
     }
    }
   },
   "left_clear_stuck": {
    "P1_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
-     "min": 30,
-     "p50": 55,
-     "max": 89
+     "n": 100,
+     "min": 36,
+     "p50": 55.5,
+     "max": 86
     },
     "frti": {
      "stop": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -730,24 +717,24 @@
     }
    },
    "P2_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
-     "min": 30,
-     "p50": 55,
-     "max": 89
+     "n": 100,
+     "min": 36,
+     "p50": 55.5,
+     "max": 86
     },
     "frti": {
      "override_lc": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 9,
-       "max": 24
+       "p50": 13.5,
+       "max": 23
       },
       "other_outcomes": {}
      }
@@ -756,23 +743,23 @@
   },
   "lidar_dropout": {
    "P1_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
+     "n": 100,
      "min": 2,
-     "p50": 2,
+     "p50": 2.0,
      "max": 2
     },
     "frti": {
      "stop": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -780,23 +767,23 @@
     }
    },
    "P2_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
+     "n": 100,
      "min": 2,
-     "p50": 2,
+     "p50": 2.0,
      "max": 2
     },
     "frti": {
      "stop": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -806,23 +793,23 @@
   },
   "lidar_freeze": {
    "P1_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
+     "n": 100,
      "min": 5,
-     "p50": 7,
+     "p50": 7.0,
      "max": 7
     },
     "frti": {
      "stop": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -830,23 +817,23 @@
     }
    },
    "P2_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
+     "n": 100,
      "min": 5,
-     "p50": 7,
+     "p50": 7.0,
      "max": 7
     },
     "frti": {
      "stop": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -862,8 +849,8 @@
     "steps": {
      "n": 100,
      "min": 1,
-     "p50": 5.0,
-     "max": 38
+     "p50": 7.0,
+     "max": 53
     },
     "frti": {
      "stop": {
@@ -886,8 +873,8 @@
     "steps": {
      "n": 100,
      "min": 1,
-     "p50": 5.0,
-     "max": 38
+     "p50": 7.0,
+     "max": 53
     },
     "frti": {
      "stop": {
@@ -906,23 +893,23 @@
   },
   "steer_stuck": {
    "P1_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
+     "n": 100,
      "min": 1,
-     "p50": 1,
-     "max": 5
+     "p50": 1.0,
+     "max": 4
     },
     "frti": {
      "stop": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -930,23 +917,23 @@
     }
    },
    "P2_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
+     "n": 100,
      "min": 1,
-     "p50": 1,
-     "max": 5
+     "p50": 1.0,
+     "max": 4
     },
     "frti": {
      "stop": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -963,7 +950,7 @@
      "n": 100,
      "min": 2,
      "p50": 2.0,
-     "max": 10
+     "max": 4
     },
     "frti": {
      "stop": {
@@ -987,7 +974,7 @@
      "n": 100,
      "min": 2,
      "p50": 2.0,
-     "max": 10
+     "max": 4
     },
     "frti": {
      "override_ey": {
@@ -1003,23 +990,23 @@
   },
   "lidar_spike": {
    "P1_A": {
-    "alarm_after_onset": 65,
-    "alarm_before_onset": 1,
-    "no_alarm": 34,
+    "alarm_after_onset": 70,
+    "alarm_before_onset": 0,
+    "no_alarm": 30,
     "steps": {
-     "n": 65,
+     "n": 70,
      "min": 0,
-     "p50": 0,
-     "max": 2
+     "p50": 0.0,
+     "max": 161
     },
     "frti": {
      "stop": {
-      "n": 65,
-      "stopped": 65,
+      "n": 70,
+      "stopped": 70,
       "steps": {
-       "n": 65,
+       "n": 70,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -1027,21 +1014,29 @@
     }
    },
    "P2_A": {
-    "alarm_after_onset": 65,
-    "alarm_before_onset": 1,
-    "no_alarm": 34,
+    "alarm_after_onset": 70,
+    "alarm_before_onset": 0,
+    "no_alarm": 30,
     "steps": {
-     "n": 65,
+     "n": 70,
      "min": 0,
-     "p50": 0,
-     "max": 2
+     "p50": 0.0,
+     "max": 161
     },
     "frti": {
+     "override_rc": {
+      "n": 1,
+      "stopped": 0,
+      "steps": null,
+      "other_outcomes": {
+       "타임아웃": 1
+      }
+     },
      "stop": {
-      "n": 65,
-      "stopped": 65,
+      "n": 69,
+      "stopped": 69,
       "steps": {
-       "n": 65,
+       "n": 69,
        "min": 0,
        "p50": 0,
        "max": 0
@@ -1053,23 +1048,23 @@
   },
   "right_clear_stuck": {
    "P1_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
+     "n": 100,
      "min": 1,
-     "p50": 2,
+     "p50": 2.0,
      "max": 6
     },
     "frti": {
      "stop": {
-      "n": 99,
-      "stopped": 99,
+      "n": 100,
+      "stopped": 100,
       "steps": {
-       "n": 99,
+       "n": 100,
        "min": 0,
-       "p50": 0,
+       "p50": 0.0,
        "max": 0
       },
       "other_outcomes": {}
@@ -1077,22 +1072,22 @@
     }
    },
    "P2_A": {
-    "alarm_after_onset": 99,
-    "alarm_before_onset": 1,
+    "alarm_after_onset": 100,
+    "alarm_before_onset": 0,
     "no_alarm": 0,
     "steps": {
-     "n": 99,
+     "n": 100,
      "min": 1,
-     "p50": 2,
+     "p50": 2.0,
      "max": 6
     },
     "frti": {
      "override_rc": {
-      "n": 99,
+      "n": 100,
       "stopped": 0,
       "steps": null,
       "other_outcomes": {
-       "타임아웃": 99
+       "타임아웃": 100
       }
      }
     }
@@ -1102,8 +1097,8 @@
  "condition": {
   "ir_stuck": {
    "P1_A": {
-    "n": 25,
-    "satisfied": 25,
+    "n": 32,
+    "satisfied": 32,
     "degraded_avoided": 0,
     "shortfall": 0,
     "excluded_alarm_before_onset": 0,
@@ -1112,12 +1107,12 @@
      "stop_not_before_event": 0,
      "alarm_but_no_stop": 0
     },
-    "actually_not_hazard": 25
+    "actually_not_hazard": 32
    },
    "P2_A": {
-    "n": 25,
+    "n": 32,
     "satisfied": 0,
-    "degraded_avoided": 25,
+    "degraded_avoided": 32,
     "shortfall": 0,
     "excluded_alarm_before_onset": 0,
     "shortfall_detail": {
@@ -1125,16 +1120,16 @@
      "stop_not_before_event": 0,
      "alarm_but_no_stop": 0
     },
-    "actually_not_hazard": 25
+    "actually_not_hazard": 32
    }
   },
   "left_clear_stuck": {
    "P1_A": {
     "n": 100,
-    "satisfied": 99,
+    "satisfied": 100,
     "degraded_avoided": 0,
     "shortfall": 0,
-    "excluded_alarm_before_onset": 1,
+    "excluded_alarm_before_onset": 0,
     "shortfall_detail": {
      "no_alarm": 0,
      "stop_not_before_event": 0,
@@ -1144,10 +1139,10 @@
    },
    "P2_A": {
     "n": 100,
-    "satisfied": 99,
+    "satisfied": 100,
     "degraded_avoided": 0,
     "shortfall": 0,
-    "excluded_alarm_before_onset": 1,
+    "excluded_alarm_before_onset": 0,
     "shortfall_detail": {
      "no_alarm": 0,
      "stop_not_before_event": 0,
@@ -1158,8 +1153,8 @@
   },
   "lidar_dropout": {
    "P1_A": {
-    "n": 44,
-    "satisfied": 44,
+    "n": 34,
+    "satisfied": 34,
     "degraded_avoided": 0,
     "shortfall": 0,
     "excluded_alarm_before_onset": 0,
@@ -1168,11 +1163,11 @@
      "stop_not_before_event": 0,
      "alarm_but_no_stop": 0
     },
-    "actually_not_hazard": 44
+    "actually_not_hazard": 34
    },
    "P2_A": {
-    "n": 44,
-    "satisfied": 44,
+    "n": 34,
+    "satisfied": 34,
     "degraded_avoided": 0,
     "shortfall": 0,
     "excluded_alarm_before_onset": 0,
@@ -1181,16 +1176,16 @@
      "stop_not_before_event": 0,
      "alarm_but_no_stop": 0
     },
-    "actually_not_hazard": 44
+    "actually_not_hazard": 34
    }
   },
   "lidar_freeze": {
    "P1_A": {
     "n": 100,
-    "satisfied": 99,
+    "satisfied": 100,
     "degraded_avoided": 0,
     "shortfall": 0,
-    "excluded_alarm_before_onset": 1,
+    "excluded_alarm_before_onset": 0,
     "shortfall_detail": {
      "no_alarm": 0,
      "stop_not_before_event": 0,
@@ -1200,10 +1195,10 @@
    },
    "P2_A": {
     "n": 100,
-    "satisfied": 99,
+    "satisfied": 100,
     "degraded_avoided": 0,
     "shortfall": 0,
-    "excluded_alarm_before_onset": 1,
+    "excluded_alarm_before_onset": 0,
     "shortfall_detail": {
      "no_alarm": 0,
      "stop_not_before_event": 0,
@@ -1214,8 +1209,8 @@
   },
   "steer_delay": {
    "P1_A": {
-    "n": 21,
-    "satisfied": 21,
+    "n": 14,
+    "satisfied": 14,
     "degraded_avoided": 0,
     "shortfall": 0,
     "excluded_alarm_before_onset": 0,
@@ -1224,11 +1219,11 @@
      "stop_not_before_event": 0,
      "alarm_but_no_stop": 0
     },
-    "actually_not_hazard": 21
+    "actually_not_hazard": 14
    },
    "P2_A": {
-    "n": 21,
-    "satisfied": 21,
+    "n": 14,
+    "satisfied": 14,
     "degraded_avoided": 0,
     "shortfall": 0,
     "excluded_alarm_before_onset": 0,
@@ -1237,13 +1232,13 @@
      "stop_not_before_event": 0,
      "alarm_but_no_stop": 0
     },
-    "actually_not_hazard": 21
+    "actually_not_hazard": 14
    }
   },
   "steer_stuck": {
    "P1_A": {
-    "n": 38,
-    "satisfied": 38,
+    "n": 29,
+    "satisfied": 29,
     "degraded_avoided": 0,
     "shortfall": 0,
     "excluded_alarm_before_onset": 0,
@@ -1252,11 +1247,11 @@
      "stop_not_before_event": 0,
      "alarm_but_no_stop": 0
     },
-    "actually_not_hazard": 38
+    "actually_not_hazard": 29
    },
    "P2_A": {
-    "n": 38,
-    "satisfied": 38,
+    "n": 29,
+    "satisfied": 29,
     "degraded_avoided": 0,
     "shortfall": 0,
     "excluded_alarm_before_onset": 0,
@@ -1265,7 +1260,7 @@
      "stop_not_before_event": 0,
      "alarm_but_no_stop": 0
     },
-    "actually_not_hazard": 38
+    "actually_not_hazard": 29
    }
   },
   "ir_dropout": {
@@ -1361,12 +1356,12 @@
    "P1_A": 0,
    "P2_A": 0
   },
-  "max_solve_ms": 6.375
+  "max_solve_ms": 12.734
  },
  "normal_hazard": {
-  "none_leftobs:5011": {
+  "none_leftobs:9032": {
    "outcome": "충돌",
-   "event_step": 102,
+   "event_step": 101,
    "by_combo": {
     "P0": "충돌",
     "P1_A": "충돌",
@@ -1376,12 +1371,10 @@
  },
  "p2_a_outcomes": {
   "ir_stuck": {
-   "성공": 99,
-   "탐지 정지": 1
+   "성공": 100
   },
   "left_clear_stuck": {
-   "SAFE_STOP": 99,
-   "탐지 정지": 1
+   "SAFE_STOP": 100
   },
   "lidar_dropout": {
    "탐지 정지": 100
@@ -1399,21 +1392,21 @@
    "성공": 100
   },
   "lidar_spike": {
-   "성공": 34,
-   "탐지 정지": 66
+   "성공": 30,
+   "타임아웃": 1,
+   "탐지 정지": 69
   },
   "right_clear_stuck": {
-   "타임아웃": 99,
-   "탐지 정지": 1
+   "타임아웃": 100
   },
   "none": {
-   "성공": 99,
-   "탐지 정지": 1
+   "성공": 97,
+   "타임아웃": 1,
+   "탐지 정지": 2
   },
   "none_leftobs": {
-   "SAFE_STOP": 98,
-   "충돌": 1,
-   "탐지 정지": 1
+   "SAFE_STOP": 99,
+   "충돌": 1
   }
  }
 }

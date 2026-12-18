@@ -24,7 +24,7 @@ AIAG-VDA의 1–10 D 등급으로는 환산하지 않는다. 그 등급표는 �
 **RPN·Action Priority**: **계산하지 않는다.** RPN(S×O×D)은 O가 없어 만들 수 없다. AIAG-VDA FMEA는 곱 대신 S·O·D 조합표로 Action Priority(H/M/L)를 정하며 S를 우선한다는 점이 RPN과 다르다.
 그러나 AP도 O를 입력으로 쓰므로 적용하지 않는다(표준 원문은 대조하지 않았다).
 
-**영향의 기준**: P0(탐지기 없음) 폐루프 평가, run별 100회(seed 5000–5099)다. 같은 seed를 run끼리 공유하므로 run 간 결과는 서로 독립이 아니다.
+**영향의 기준**: P0(탐지기 없음) 폐루프 평가, run별 100회(이상탐지 iteration 4, 기준 제어기 v3, seed 9000–9099)다. 같은 seed를 run끼리 공유하므로 run 간 결과는 서로 독립이 아니다.
 
 ## 2. FMEA 표
 
@@ -39,21 +39,21 @@ AIAG-VDA의 1–10 D 등급으로는 환산하지 않는다. 그 등급표는 �
 | 7 | `left_clear_stuck` 좌측 비어 있음 판정 고착(좌측 장애물 시나리오) | `faults.py:133-134` left_clear 고정 | 막힌 좌측 차선을 비었다고 보고 회피 진입 → 충돌·이탈 | T2 `left_clear_stuck` 행 | T2 최댓값 열 | 해당 없음 | T3·T4·T8. P2_A는 lc를 막힘으로 덮어써 FSM SAFE_STOP으로 감(FRTI는 T7 — 쿨다운 경로를 거침) | **후보 13**(`docs/design/IMPROVEMENT_BACKLOG.md` 후보 13, 쿨다운이 SAFE_STOP을 늦춤)과 같은 FSM 경로 |
 | 8 | `steer_delay` 조향 지연 | `faults.py:144-147` 최종 조향을 d 스텝 늦게 반영 | 진동·과회전 → 충돌·이탈 | T2 `steer_delay` 행 | T2 최댓값 열 | 해당 없음 | T3·T4·T8 `steer_delay` 행 | 기존 backlog 항목 없음 |
 | 9 | `steer_stuck` 조향 고착 | `faults.py:148-152` 직전 조향각으로 고정(지속 구간) | 원하는 조향을 못 해 이탈 | T2 `steer_stuck` 행 | T2 최댓값 열 | 해당 없음 | T3·T4·T8 `steer_stuck` 행 | 기존 backlog 항목 없음 |
-| 10 | **가설 고장 모드: MPC time_limit 발동**(비주입) | improved v2 MPC의 OSQP `time_limit`(`lanechange/improved/config.py:41`, `improved/mpc.py:184`). 벽시계 기준이라 CPU 부하에서 발동할 수 있음 | 발동하면 해가 달라져 결과가 바뀔 수 있음. 노트북 dev `--check` 불일치의 유력한 원인 **가설**(DESIGN §24-1, 확정 못 함 — CI에서 같은 기전이 확인됨, `docs/verification/ci/TIME_LIMIT.md`) | **데이터 없음** — 가설 고장 모드(평가 발동 0/3,300)(T9, `diag_timing.csv`의 time_limit_hits. 이 숫자는 `make_safety_tables.py`가 재계산 값과 대조) | 데이터 없음(영향이 관찰되지 않음) | 해당 없음 | 탐지기 대상 아님. MPC 결과의 `time_limit_hit` 기록과 CI `time_limit_monitor`(`docs/verification/CI.md`)로 감시 | CI에서 발동 여부를 테스트별로 기록(이미 적용) |
-| 11 | **비주입 이상: 정상 좌측 장애물 seed 5011 충돌** | 고장 없음(`none_leftobs`) | 원인은 **추정**: left_clear 노이즈 오판정 → 회피 진입 → SAFE_STOP이 쿨다운에 막힘. 같은 경로는 비평가 seed 3173 재현으로 확인했고, 5011 자체의 경로는 기록이 없다(DESIGN §25-1) | T2 `none_leftobs` 행, T9 | T2 최댓값 열 | 해당 없음 | 고장이 아니라 탐지 대상이 아님. 모든 조합에서 같은 결과(T9) | **후보 13**(`docs/design/IMPROVEMENT_BACKLOG.md` 후보 13) |
+| 10 | **가설 고장 모드: MPC time_limit 발동**(비주입) | improved MPC(v2·v3)의 OSQP `time_limit`(`lanechange/improved/config.py:41`, `improved/mpc.py:201`). 벽시계 기준이라 CPU 부하에서 발동할 수 있음 | 발동하면 해가 달라져 결과가 바뀔 수 있음. 노트북 dev `--check` 불일치의 유력한 원인 **가설**(DESIGN §24-1, 확정 못 함 — CI에서 같은 기전이 확인됨, `docs/verification/ci/TIME_LIMIT.md`) | **데이터 없음** — 가설 고장 모드(평가 발동 0/3,300)(T9, `diag_timing.csv`의 time_limit_hits. 이 숫자는 `make_safety_tables.py`가 재계산 값과 대조) | 데이터 없음(영향이 관찰되지 않음) | 해당 없음 | 탐지기 대상 아님. MPC 결과의 `time_limit_hit` 기록과 CI `time_limit_monitor`(`docs/verification/CI.md`)로 감시 | CI에서 발동 여부를 테스트별로 기록(이미 적용) |
+| 11 | **비주입 이상: 정상 좌측 장애물 충돌**(iteration 3 seed 5011, iteration 4 seed 9032) | 고장 없음(`none_leftobs`) | 원인은 **추정**: left_clear 노이즈 오판정 → 회피 진입 → SAFE_STOP이 쿨다운에 막힘. 같은 경로는 비평가 seed 3173 재현으로 확인했고, 평가 seed(5011, 9032) 자체의 경로는 기록이 없다(DESIGN §25-1, §31-2) | T2 `none_leftobs` 행, T9 | T2 최댓값 열 | 해당 없음 | 고장이 아니라 탐지 대상이 아님. 모든 조합에서 같은 결과(T9) | **후보 13**(`docs/design/IMPROVEMENT_BACKLOG.md` 후보 13) |
 
 - "T2 최댓값 열"은 P0 100회에서 관찰된 가장 나쁜 결과 심각도다. 같은 표에 수준별 횟수 분포도 있다.
 - 무해/유해 구분은 설계 단계의 정의를 따른다(`lanechange/anomaly/closed_loop.py:296-297`, DESIGN §19-2). 결과로 다시 분류하지 않았다.
 - 검출도의 근거 표:
-  - T3: 오프라인 seed 4000–4099. 고장 시작된 에피소드 중 탐지된 비율과, 정상 run의 오경보.
-  - T4: 폐루프 seed 5000–5099. P1에서 위험 사건이 몇 번 났는지, 막았는지, 새로 생겼는지, 불필요 정지가 몇 번인지.
+  - T3: 오프라인 seed 8000–8099. 고장 시작된 에피소드 중 탐지된 비율과, 정상 run의 오경보.
+  - T4: 폐루프 seed 9000–9099. P1에서 위험 사건이 몇 번 났는지, 막았는지, 새로 생겼는지, 불필요 정지가 몇 번인지.
   - T8: FDTI + FRTI < FTTI 판정(만족 / 저하 운행으로 회피 / 미달 / 판정 제외 — 고장 전 오경보).
 
 ## 3. 출처 파일·열
 
-- 폐루프: `lanechange/results/anomaly/20261012_142758_3층PC109_it3_closed_loop_eval/episodes_{P0,P1_A,P2_A}.csv`
+- 폐루프: `lanechange/results/anomaly/20261218_130639_vm_it4_closed_loop_eval/episodes_{P0,P1_A,P2_A}.csv`
   - 열: run, seed, outcome, total_steps, finish_step, onset, first_alarm_step, policy_action, unnecessary_stop
   - 같은 폴더의 `diag_timing.csv`(time_limit_hits, max_solve_ms), `meta.json`(seed 범위, 임계값)
-- 오프라인: `lanechange/results/anomaly/20261002_145638_3층PC108_it3_eval_offline_eval/episodes_A.csv`
+- 오프라인: `lanechange/results/anomaly/20261218_125835_vm_it4_eval_offline_eval/episodes_A.csv`
   - 열: run, onset, total_steps, detected, delay_steps, alarm_before_onset, alarm_before_failure, first_alarm
 - 교차 대조: 두 폴더의 `summary.json`. 폐루프 run별 outcome 수와, 오프라인 detected/fault_started가 CSV 재계산과 같지 않으면 생성기가 중단한다.

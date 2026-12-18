@@ -75,7 +75,7 @@ sequenceDiagram
         L->>M: fsm_step() · anomaly/closed_loop.py:219
         M-->>L: 새 FSM 상태
         L->>C: compute_lateral() · anomaly/closed_loop.py:229
-        C->>Q: mpc.solve() · improved/lateral.py:37
+        C->>Q: mpc.solve() · improved/lateral.py:41
         Q-->>C: 조향 원출력, solver 상태
         C-->>L: delta_desired
         L->>L: longitudinal.compute_v_cmd() · anomaly/closed_loop.py:232
@@ -87,7 +87,7 @@ sequenceDiagram
     end
 ```
 
-- 횡방향은 상태와 라인 감지 여부에 따라 라인추종 또는 MPC를 쓴다(REQ-LAT-01–05, `improved/lateral.py`). 그림의 `mpc.solve()`는 MPC 경로다. 라인추종 경로는 생략했다.
+- 횡방향은 상태와 라인 감지 여부에 따라 라인추종 또는 MPC를 쓴다(REQ-LAT-01–05, `improved/lateral.py`). v3(I7)에서는 KEEP 상태라도 헤딩이 30°를 넘으면 MPC를 쓴다. 그림의 `mpc.solve()`는 MPC 경로다. 라인추종 경로는 생략했다.
 - 이탈 판정(`vehicle_off_road`, 240행)과 종료 판정(243-279행)은 시뮬레이션 쪽이라 생략했다.
 - **자동 대조**(`check_uml.py`):
   - `호출() · 파일:행` 표기마다 그 행에 호출 이름이 실제로 있는지

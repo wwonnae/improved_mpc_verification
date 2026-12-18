@@ -34,13 +34,13 @@
   "req_with_tests": 54,
   "req_without_tests": 0,
   "req_without_code": 0,
-  "test_functions": 296,
-  "test_items_with_params": 462,
+  "test_functions": 301,
+  "test_items_with_params": 476,
   "tests_with_req": 91,
-  "tests_without_req": 205,
+  "tests_without_req": 210,
   "tests_without_req_by_category": {
    "이상탐지(REQ 체계 밖)": 90,
-   "improved(SPEC에 REQ 없음)": 64,
+   "improved(SPEC에 REQ 없음)": 69,
    "인프라·도구(요구사항 수준 아님)": 34,
    "기타": 17
   },
@@ -277,7 +277,7 @@
     "lanechange/baseline/fsm.py:step (추적표 19행)",
     "lanechange/baseline/fsm.py:step (행 46, 주석·범위(`~`))",
     "lanechange/baseline/fsm.py:step (행 67, 주석·직접)",
-    "lanechange/improved/config.py:<module> (행 63, 주석·직접)"
+    "lanechange/improved/config.py:<module> (행 80, 주석·직접)"
    ],
    "tests": [
     "lanechange/tests/test_fsm.py::test_return_to_keep_l2_negative_psi_too_large (추적표·함수 명시)",
@@ -392,7 +392,9 @@
     "lanechange/baseline/lateral.py:<module> (행 3, 주석·직접)",
     "lanechange/baseline/lateral.py:compute_lateral (추적표 38행)",
     "lanechange/baseline/lateral.py:compute_lateral (행 47, 주석·직접)",
-    "lanechange/improved/lateral.py:<module> (행 2, 주석·직접)"
+    "lanechange/improved/config.py:<module> (행 49, 주석·직접)",
+    "lanechange/improved/lateral.py:<module> (행 2, 주석·직접)",
+    "lanechange/improved/lateral.py:compute_lateral (행 34, 주석·직접)"
    ],
    "tests": [
     "lanechange/tests/test_lateral.py::test_keep_state_line_follow_when_detected (추적표·함수 명시)"
@@ -413,6 +415,7 @@
     "lanechange/baseline/lateral.py:<module> (행 4, 주석·직접)",
     "lanechange/baseline/lateral.py:compute_lateral (추적표 39행)",
     "lanechange/baseline/lateral.py:compute_lateral (행 53, 주석·직접)",
+    "lanechange/improved/config.py:<module> (행 49, 주석·범위(`~`))",
     "lanechange/improved/lateral.py:<module> (행 2, 주석·범위(`~`))"
    ],
    "tests": [
@@ -437,6 +440,7 @@
     "lanechange/baseline/lateral.py:compute_lateral (추적표 40행)",
     "lanechange/baseline/lateral.py:compute_lateral (행 53, 주석·연속(/))",
     "lanechange/baseline/sensors.py:ey_line (행 94, 주석·직접)",
+    "lanechange/improved/config.py:<module> (행 49, 주석·범위(`~`))",
     "lanechange/improved/lateral.py:<module> (행 2, 주석·범위(`~`))"
    ],
    "tests": [
@@ -458,7 +462,9 @@
     "lanechange/baseline/lateral.py:<module> (행 3, 주석·범위(`~`))",
     "lanechange/baseline/lateral.py:compute_lateral (추적표 41행)",
     "lanechange/baseline/lateral.py:compute_lateral (행 53, 주석·연속(/))",
-    "lanechange/improved/lateral.py:<module> (행 2, 주석·범위(`~`))"
+    "lanechange/improved/config.py:<module> (행 49, 주석·범위(`~`))",
+    "lanechange/improved/lateral.py:<module> (행 2, 주석·범위(`~`))",
+    "lanechange/improved/lateral.py:compute_lateral (행 34, 주석·연속(/))"
    ],
    "tests": [
     "lanechange/tests/test_lateral.py::test_keep_state_line_follow_when_detected (추적표·함수 명시)",
@@ -482,6 +488,7 @@
     "lanechange/baseline/runner.py:run_episode (행 146, 주석·직접)",
     "lanechange/baseline/summary.py:build_summary (행 240, 주석·직접)",
     "lanechange/eval_metrics.py:<module> (행 9, 주석·직접)",
+    "lanechange/improved/config.py:<module> (행 49, 주석·범위(`~`))",
     "lanechange/improved/lateral.py:<module> (행 2, 주석·범위(`~`))"
    ],
    "tests": [
@@ -532,7 +539,7 @@
     "lanechange/baseline/mpc.py:<module> (행 3, 주석·범위(`~`))",
     "lanechange/baseline/mpc.py:OSQPMPC._build_P (행 80, 주석·직접)",
     "lanechange/baseline/mpc.py:_build_P (추적표 24행)",
-    "lanechange/improved/mpc.py:ImprovedMPC._build_P (행 224, 주석·직접)"
+    "lanechange/improved/mpc.py:ImprovedMPC._build_P (행 232, 주석·직접)"
    ],
    "tests": [
     "lanechange/tests/test_mpc.py::test_hessian_has_offdiagonal_rddelta_terms (추적표·함수 명시)",
@@ -580,7 +587,7 @@
     "lanechange/baseline/mpc.py:<module> (행 3, 주석·직접)",
     "lanechange/baseline/mpc.py:OSQPMPC._build_P (행 80, 주석·연속(/))",
     "lanechange/baseline/mpc.py:_build_P (추적표 26행)",
-    "lanechange/improved/mpc.py:ImprovedMPC._build_P (행 224, 주석·연속(/))"
+    "lanechange/improved/mpc.py:ImprovedMPC._build_P (행 232, 주석·연속(/))"
    ],
    "tests": [
     "lanechange/tests/test_mpc.py::test_hessian_has_offdiagonal_rddelta_terms (추적표·함수 명시)",
@@ -615,7 +622,7 @@
     "lanechange/baseline/mpc.py:_build_A_template (추적표 27행)",
     "lanechange/baseline/runner.py:run_episode (행 172, 주석·직접)",
     "lanechange/eval_metrics.py:<module> (행 10, 주석·직접)",
-    "lanechange/improved/config.py:<module> (행 57, 주석·직접)",
+    "lanechange/improved/config.py:<module> (행 74, 주석·직접)",
     "lanechange/improved/runner.py:run_episode (행 263, 주석·직접)",
     "lanechange/improved/runner.py:run_episode (행 282, 주석·직접)"
    ],
@@ -989,7 +996,7 @@
     "lanechange/baseline/world.py:_sample_truncated_y0 (추적표 50행)",
     "lanechange/baseline/world.py:_sample_truncated_y0 (행 49, 주석·직접)",
     "lanechange/baseline/world.py:generate_scenario (행 60, 주석·직접)",
-    "lanechange/improved/run_eval_v3.py:<module> (행 32, 주석·직접)"
+    "lanechange/improved/run_eval_v3.py:<module> (행 34, 주석·직접)"
    ],
    "tests": [
     "lanechange/tests/test_baseline_paths.py::test_paper_scenarios_follow_req_sim_02_and_03 (테스트 내 인용)",
@@ -2512,6 +2519,41 @@
    "category": "improved(SPEC에 REQ 없음)"
   },
   {
+   "test": "lanechange/tests/test_improved_i7.py::test_i7_does_not_change_lane_change_states",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i7.py::test_i7_no_line_still_uses_mpc",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i7.py::test_i7_off_keeps_line_follow_at_large_heading",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i7.py::test_i7_requires_positive_threshold",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_improved_i7.py::test_i7_switches_to_mpc_only_above_threshold",
+   "variants": 10,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
    "test": "lanechange/tests/test_improved_mpc.py::test_i1_off_allows_immediate_large_jump",
    "variants": 1,
    "reqs": [],
@@ -3978,6 +4020,11 @@
    "location": "lanechange/improved/config.py:<module>",
    "reqs": [
     "REQ-FSM-02e",
+    "REQ-LAT-01",
+    "REQ-LAT-02",
+    "REQ-LAT-03",
+    "REQ-LAT-04",
+    "REQ-LAT-05",
     "REQ-MPC-04"
    ],
    "undefined": []
@@ -3990,6 +4037,14 @@
     "REQ-LAT-03",
     "REQ-LAT-04",
     "REQ-LAT-05"
+   ],
+   "undefined": []
+  },
+  {
+   "location": "lanechange/improved/lateral.py:compute_lateral",
+   "reqs": [
+    "REQ-LAT-01",
+    "REQ-LAT-04"
    ],
    "undefined": []
   },

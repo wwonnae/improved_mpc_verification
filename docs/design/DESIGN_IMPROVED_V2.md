@@ -219,7 +219,7 @@ DESKTOP-MDCKRJS가 3층PC104보다 반복당 약 15% 빠르므로, 같은 반복
 
 ### 1-2. 시간 초과 시 처리 (기존 I3 하드체크 구조 재사용, 반복 상한·시간 상한 공통)
 
-`lanechange/improved/mpc.py:379~394`(1회차, 동결)의 `"maximum iterations reached"`
+`lanechange/improved/mpc.py:404~419`(1회차, 동결)의 `"maximum iterations reached"`
 분기를 그대로 재사용하되, `"run time limit reached"`(안전망 발동 시)도 **같은
 분기**로 묶습니다(새 상태 문자열을 튜플에 추가하는 것 외 로직 변경 없음):
 

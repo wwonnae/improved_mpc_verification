@@ -11,15 +11,17 @@
 | [mutation/README.md](mutation/README.md) | 직접 만든 AST 변이기로 mutation testing(fsm·detector_a·closed_loop 경보/정책·baseline MPC, 변이 600개), LLM 보조 테스트 보강 | 확인됨(실행·파일): 원점수 78.5% → 88.5%, 등가 제외 83.1% → 93.7%, 보강 대상 60개 모두 잡음. 결과: [mutation/RESULTS.md](mutation/RESULTS.md) |
 | [CI.md](CI.md) | GitHub Actions(ubuntu·windows × Python 3.9), time_limit 기록, 대조 단계 실패 시 절차 | 워크플로: `.github/workflows/ci.yml` |
 | [ci/TIME_LIMIT.md](ci/TIME_LIMIT.md) | OSQP time_limit 절단으로 결정론 테스트가 가끔 실패했던 문제의 원인·대응 | 확인됨(실행) |
-| [CI.md](CI.md) "결과 재현 대조" | 저장된 이상탐지 결과 폴더를 `--check`로 다시 계산해 바이트 대조(windows: 원본, ubuntu: Linux 기준 재계산본). 워크플로: `.github/workflows/results-check.yml` | 확인됨(실행, Linux 로컬 11/11 일치) |
+| [CI.md](CI.md) "결과 재현 대조" | 저장된 이상탐지 결과 폴더를 `--check`로 다시 계산해 바이트 대조(windows: 원본, ubuntu: iteration 3은 Linux 기준 재계산본, iteration 4는 원본). 워크플로: `.github/workflows/results-check.yml` | 확인됨(실행, Linux 로컬 19/19 일치) |
 
 ## 숫자 요약 (확인됨, 실행 — Linux, Python 3.9.25, CI와 같은 고정 패키지)
 
-- 테스트 **335 passed**, 0 skipped. golden **6/6 PASS**(조향각 최대 차이 0 rad).
-- 커버리지(라이브러리 모듈 27개): 구문 **92.6%**, 분기 **84.1%**. `fsm.py`·`baseline/mpc.py`·`detector_a.py`는 구문·분기 모두 100%.
+- 테스트 **476 passed**, 0 skipped. golden **6/6 PASS**(조향각 최대 차이 0 rad).
+- 커버리지(라이브러리 모듈 29개, Python 3.13 측정): 구문 **100%**(2430/2430), 분기 **100%**(634/634). Python 3.9에서는 루프 끝 `continue` 3줄이
+  측정되지 않는다(`COVERAGE.md`).
+- 요구사항 54개 전부 테스트·코드와 연결(추적 매트릭스, 테스트 없는 REQ 0).
 - MC/DC(`fsm.py`): `fsm.py`는 이미 분기 100%였지만 MC/DC 쌍은 11/14였다. 테스트 3개를 추가해 14/14가 됐다.
   D3의 `cooldown_ok`는 도달 가능한 상태에서 다른 조건과 결합되어 있어(관찰), 독립 영향을 보일 수 없다.
-- improved MPC의 time_limit: 기본 설정에서 발동 0회 / solve 11,148회.
+- improved MPC의 time_limit: 기본 설정에서 발동 0회 / solve 12,649회.
 
 ## 현업 검증 개념과의 대응 (개념 대응만 — 표준 준수 주장 아님)
 
