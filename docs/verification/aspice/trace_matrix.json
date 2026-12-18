@@ -34,15 +34,15 @@
   "req_with_tests": 54,
   "req_without_tests": 0,
   "req_without_code": 0,
-  "test_functions": 301,
-  "test_items_with_params": 476,
+  "test_functions": 304,
+  "test_items_with_params": 479,
   "tests_with_req": 91,
-  "tests_without_req": 210,
+  "tests_without_req": 213,
   "tests_without_req_by_category": {
    "이상탐지(REQ 체계 밖)": 90,
    "improved(SPEC에 REQ 없음)": 69,
    "인프라·도구(요구사항 수준 아님)": 34,
-   "기타": 17
+   "기타": 20
   },
   "unresolved_trace_tokens": 0,
   "nonreq_trace_rows": 8
@@ -2087,6 +2087,27 @@
     "REQ-SIM-03"
    ],
    "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_blas_pin.py::test_existing_setting_is_respected",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_blas_pin.py::test_package_pins_openblas_before_numpy",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
+  },
+  {
+   "test": "lanechange/tests/test_blas_pin.py::test_pin_applies_in_fresh_process",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "기타"
   },
   {
    "test": "lanechange/tests/test_check_golden.py::test_matches_golden",
