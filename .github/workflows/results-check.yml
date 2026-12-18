@@ -58,6 +58,8 @@ jobs:
           python -m pip freeze | tee -a ci-out/env.txt
 
       - name: Results --check
+        env:
+          CHECK_KEEP_DIR: ci-out/check_outputs   # 불일치한 폴더의 재계산본(_check_*)을 아티팩트로 남긴다
         run: python docs/verification/ci/check_results.py --os ${{ matrix.target }} 2>&1 | tee ci-out/results_check.txt; exit ${PIPESTATUS[0]}
 
       - uses: actions/upload-artifact@v4

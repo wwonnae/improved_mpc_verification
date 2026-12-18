@@ -13,6 +13,8 @@ iteration 1~3 저장 결과는 Windows PC에서 만들었다. Linux에서는 계
 사용(저장소 루트): python docs/verification/ci/check_results.py --os {windows,linux} [--only 이름 일부]
 """
 import argparse
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -76,7 +78,12 @@ def main() -> None:
         print(proc.stdout, end="")
         if proc.returncode != 0 and proc.stderr:
             print(proc.stderr, end="")
-        for leftover in (ROOT / folder).glob("_check_*"):  # 진단·불일치 재계산본은 결과 폴더에 남기지 않는다(출력에 이미 있음)
+        keep = os.environ.get("CHECK_KEEP_DIR")  # CI: 불일치 재계산본을 아티팩트로 남겨 원본과 직접 비교할 수 있게 한다
+        for leftover in (ROOT / folder).glob("_check_*"):  # 결과 폴더에는 남기지 않는다(출력에 이미 있음)
+            if keep and proc.returncode != 0:
+                dst = Path(keep) / name
+                dst.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(leftover, dst / leftover.name)
             leftover.unlink()
         results.append((folder, proc.returncode == 0, dt))
 
