@@ -183,3 +183,20 @@ def test_timeout_and_loop_guard(monkeypatch):
     monkeypatch.setattr(runner, "config", _Grow())
     r = runner.run_episode(_empty(), mpc=_FakeMPC(), max_steps=5)
     assert r.outcome == "타임아웃" and r.total_steps == 5 + 2 + 5
+
+
+def test_check_tmp_kept_only_on_mismatch_with_env(tmp_path, monkeypatch):
+    from lanechange.anomaly import common
+    for keep, same, exists in (("1", False, True), ("1", True, False), ("", False, False)):
+        monkeypatch.setenv("ANOMALY_CHECK_KEEP", keep)
+        p = tmp_path / "_check_x.csv"
+        p.write_text("a", encoding="utf-8")
+        common.discard_check_tmp(p, same)
+        assert p.exists() is exists
+        if p.exists():
+            p.unlink()
+        q = tmp_path / "_check_summary.json"
+        common.keep_check_text(q, "{}", same)
+        assert q.exists() is exists
+        if q.exists():
+            q.unlink()

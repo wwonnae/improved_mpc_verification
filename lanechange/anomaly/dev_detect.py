@@ -17,7 +17,7 @@ from pathlib import Path
 from lanechange.baseline.summary import wilson_ci
 
 from . import config as an_config
-from .common import run_anomaly_episode, new_out_dir, write_env, write_csv, read_csv_text
+from .common import discard_check_tmp, run_anomaly_episode, new_out_dir, write_env, write_csv, read_csv_text
 from .detector_a import DetectorA
 
 KINDS = ["lidar_freeze", "lidar_spike", "lidar_dropout", "ir_stuck", "ir_dropout", "right_clear_stuck",
@@ -121,7 +121,7 @@ def main():
         tmp = d / "_check_episodes.csv"
         write_csv(tmp, HEADER, rows)
         same = read_csv_text(tmp) == read_csv_text(d / "episodes.csv")
-        tmp.unlink()
+        discard_check_tmp(tmp, same)
         print(f"--check {d}: episodes.csv {'일치' if same else '불일치'}")
         sys.exit(0 if same else 1)
 

@@ -34,12 +34,12 @@
   "req_with_tests": 54,
   "req_without_tests": 0,
   "req_without_code": 0,
-  "test_functions": 304,
-  "test_items_with_params": 479,
+  "test_functions": 305,
+  "test_items_with_params": 480,
   "tests_with_req": 91,
-  "tests_without_req": 213,
+  "tests_without_req": 214,
   "tests_without_req_by_category": {
-   "이상탐지(REQ 체계 밖)": 90,
+   "이상탐지(REQ 체계 밖)": 91,
    "improved(SPEC에 REQ 없음)": 69,
    "인프라·도구(요구사항 수준 아님)": 34,
    "기타": 20
@@ -1912,6 +1912,13 @@
     "REQ-SEN-04"
    ],
    "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_check_tmp_kept_only_on_mismatch_with_env",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "이상탐지(REQ 체계 밖)"
   },
   {
    "test": "lanechange/anomaly/tests/test_paths_coverage.py::test_git_info_success_failure_and_exception",

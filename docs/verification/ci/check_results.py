@@ -1,20 +1,23 @@
 """저장된 이상탐지 결과 폴더를 각 스크립트의 `--check`로 다시 계산해 대조한다(CI `results-check` 워크플로).
 
-iteration 1~3 저장 결과는 Windows PC에서 만들었다. Linux에서는 계산값 끝자리 차이로 일부 값이 달라지므로
-(`lanechange/anomaly/DESIGN.md` §28-1) OS마다 대조 대상을 나눈다. iteration 4(기준 제어기 v3, DESIGN.md §30)는 Linux에서 만들었고
-두 OS 모두 원본을 대조한다(v3는 인증된 최적해를 써서 계산값 끝자리에 덜 민감하다 — 그것을 CI가 두 OS에서 확인한다).
+같은 코드·같은 입력이라도 OS(수학 라이브러리)와 BLAS 커널에 따라 탐지 점수 같은 실수값의 끝자리가 달라질 수 있다
+(`lanechange/anomaly/DESIGN.md` §28-1, `docs/design/DESIGN_IMPROVED_V3.md` §6). 그래서 원본은 그대로 두고, 원본을 만든 것과
+다른 환경에서는 그 환경에서 같은 코드·같은 입력으로 만든 기준 재계산본을 대조한다.
 
-- windows: 원본 폴더를 대조한다.
-- linux: 원본이 Linux에서도 그대로 재현되는 폴더는 원본을, 아니면 `linux_reference/`의 재계산본을 대조한다
-  (재계산본은 `analysis/anomaly/make_linux_reference.py`로 같은 코드·같은 입력에서 만든 것).
+- 대조 대상: `<os>_reference/<폴더>`가 있으면 그것, 없으면 원본 폴더.
+  - `linux_reference/`: `analysis/anomaly/make_linux_reference.py`로 Linux에서 만든 재계산본(iteration 1~3, Windows 원본).
+  - `windows_reference/`: `analysis/anomaly/make_windows_reference.py`가 Windows CI 로그에 남은 재계산본으로 만든 것.
+- 불일치하면 어느 열·값이 다른지 요약을 출력한다. `CHECK_DUMP_B64=1`이면 재계산본 전체를 로그에 남긴다(기준본 작성용).
 
 지금 코드로 재현되지 않는 것이 맞는 폴더 4개(버그 수정 전 임계값 2개, ir_miss 채널 추가 전 dev 점검 2개)는 대조하지 않는다(EXCLUDED).
 
 사용(저장소 루트): python docs/verification/ci/check_results.py --os {windows,linux} [--only 이름 일부]
 """
 import argparse
+import base64
+import gzip
+import hashlib
 import os
-import shutil
 import subprocess
 import sys
 import time
@@ -23,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 RES = "lanechange/results/anomaly"
 
-# (폴더, 모듈, Linux에서 원본이 그대로 재현되는지)
+# (폴더, 모듈). 마지막 값(옛 형식: Linux에서 원본이 재현되는지)은 이제 쓰지 않고 *_reference/ 폴더가 있는지로 정한다.
 TARGETS = [
     ("20261001_233358_DESKTOP-MDCKRJS_stage2_threshold_a", "calibrate_a", False),
     ("20261002_001000_DESKTOP-MDCKRJS_it2_threshold_a", "calibrate_a", False),
@@ -98,10 +101,19 @@ def describe_diff(orig: Path, recomputed: Path, limit: int = 5) -> list:
     return out
 
 
-def folder_for(name: str, os_name: str, same_on_linux: bool) -> str:
-    if os_name == "windows" or same_on_linux:  # iteration 4는 Linux 원본이라 두 OS 모두 여기
-        return f"{RES}/{name}"
-    return f"{RES}/linux_reference/{name}"
+def folder_for(name: str, os_name: str) -> str:
+    ref = f"{RES}/{os_name}_reference/{name}"
+    return ref if (ROOT / ref).is_dir() else f"{RES}/{name}"
+
+
+def dump(name: str, path: Path) -> None:
+    """재계산본을 로그에 남긴다(아티팩트를 받을 수 없는 환경에서 기준본을 만들기 위함). gzip + base64, 4000자씩."""
+    raw = path.read_bytes()
+    blob = base64.b64encode(gzip.compress(raw, mtime=0)).decode("ascii")
+    print(f"[DUMP-BEGIN] {name}/{path.name} sha256={hashlib.sha256(raw).hexdigest()} len={len(blob)}")
+    for i in range(0, len(blob), 4000):
+        print(f"[DUMP] {blob[i:i + 4000]}")
+    print(f"[DUMP-END] {name}/{path.name}")
 
 
 def main() -> None:
@@ -111,13 +123,14 @@ def main() -> None:
     args = ap.parse_args()
 
     results = []
-    for name, module, same_on_linux in TARGETS:
+    env = dict(os.environ, ANOMALY_CHECK_KEEP="1")  # 불일치한 재계산본을 남기게 한다(아래에서 진단 후 지운다)
+    for name, module, *_ in TARGETS:
         if args.only and args.only not in name:
             continue
-        folder = folder_for(name, args.os, same_on_linux)
+        folder = folder_for(name, args.os)
         t0 = time.time()
         proc = subprocess.run([sys.executable, "-u", "-m", f"lanechange.anomaly.{module}", "--check", folder],
-                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                              cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         dt = time.time() - t0
         print(proc.stdout, end="")
         if proc.returncode != 0 and proc.stderr:
@@ -128,12 +141,10 @@ def main() -> None:
                 if orig.exists():
                     print(f"  [진단] {folder}/{orig.name}")
                     print("\n".join(describe_diff(orig, leftover)))
-        keep = os.environ.get("CHECK_KEEP_DIR")  # CI: 불일치 재계산본을 아티팩트로 남겨 원본과 직접 비교할 수 있게 한다
-        for leftover in (ROOT / folder).glob("_check_*"):  # 결과 폴더에는 남기지 않는다(출력에 이미 있음)
-            if keep and proc.returncode != 0:
-                dst = Path(keep) / name
-                dst.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(leftover, dst / leftover.name)
+        for leftover in sorted((ROOT / folder).glob("_check_*")):  # 결과 폴더에는 남기지 않는다
+            # diag_timing은 벽시계 시간이라 대조 대상이 아니다(closed_loop.py) — 기준본에도 넣지 않는다
+            if proc.returncode != 0 and os.environ.get("CHECK_DUMP_B64") == "1" and "diag_timing" not in leftover.name:
+                dump(name, leftover)
             leftover.unlink()
         results.append((folder, proc.returncode == 0, dt))
 

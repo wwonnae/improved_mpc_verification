@@ -51,12 +51,12 @@ analysis/           사전 계산(feasibility)과 결과 분석 스크립트(읽
 
 검증(`docs/verification/README.md`)
 
-- 단위 테스트 476개 통과, golden 폐루프 회귀 6/6.
+- 단위 테스트 480개 통과, golden 폐루프 회귀 6/6.
 - 요구사항 54개(REQ ID). 추적 매트릭스로 요구사항·설계·코드·테스트를 양방향으로 잇는다. 54개 모두 테스트와 코드가 연결돼 있다.
-- 커버리지(라이브러리 모듈 29개, Python 3.13 측정): 구문 100%, 분기 100%. FSM은 MC/DC 11/14 → 14/14.
+- 커버리지(라이브러리 모듈 30개, Python 3.13 측정): 구문 100%, 분기 100%. FSM은 MC/DC 11/14 → 14/14.
 - mutation testing(변이 600개, 2026-10 측정): 점수 78.5% → 88.5%.
 - GitHub Actions: ubuntu·windows × Python 3.9에서 테스트, golden, 각종 수치표 대조.
-- 저장된 고장 탐지 결과는 결과를 만든 스크립트의 `--check`로 다시 계산해 바이트 단위로 대조한다. v2로 만든 이전 결과는 Linux에서 계산값 끝자리 차이로 일부 에피소드가 1 step 달라져서(원인 분석: `lanechange/anomaly/DESIGN.md` §28-1), 원본은 그대로 두고 Linux 기준 재계산본을 따로 둔다. 이 원인이 v3의 출발점이 됐다.
+- 저장된 고장 탐지 결과는 결과를 만든 스크립트의 `--check`로 다시 계산해 바이트 단위로 대조한다. v2로 만든 이전 결과는 Linux에서 계산값 끝자리 차이로 일부 에피소드가 1 step 달라져서(원인 분석: `lanechange/anomaly/DESIGN.md` §28-1), 원본은 그대로 두고 Linux 기준 재계산본을 따로 둔다. 이 원인이 v3의 출발점이 됐다. v3는 정밀화에 BLAS를 쓰는데, CPU마다 OpenBLAS가 다른 계산 커널을 골라 끝자리가 달라지는 것을 CI에서 찾았다. 패키지가 커널과 스레드 수를 고정하도록 고쳤다(`docs/design/DESIGN_IMPROVED_V3.md` §6).
 
 ## 실행
 

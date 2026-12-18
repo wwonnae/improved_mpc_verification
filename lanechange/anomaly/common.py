@@ -6,6 +6,7 @@
 """
 import csv
 import json
+import os
 import socket
 import subprocess
 from datetime import datetime
@@ -122,3 +123,21 @@ def is_leftobs(scenario: str) -> bool:
 def normal_runs(seeds, scenarios):
     """정상 데이터 실행 목록 [(scenario, seed)] — 시나리오 순서대로, 각 시나리오 안에서 seed 순."""
     return [(sc, s) for sc in scenarios for s in seeds]
+
+
+def check_keep_enabled() -> bool:
+    """`ANOMALY_CHECK_KEEP=1`이면 --check가 불일치한 재계산본(_check_*)을 지우지 않는다(CI에서 원본과 직접 비교·OS별 기준본 작성용)."""
+    return os.environ.get("ANOMALY_CHECK_KEEP") == "1"
+
+
+def discard_check_tmp(tmp: Path, same: bool) -> None:
+    """--check 재계산 임시 파일 정리: 일치하거나 보관 설정이 없으면 지운다."""
+    if same or not check_keep_enabled():
+        tmp.unlink()
+
+
+def keep_check_text(tmp: Path, text: str, same: bool) -> None:
+    """파일로 쓰지 않고 비교한 재계산 결과(summary.json 등)를, 불일치이고 보관 설정이 있을 때만 _check_ 파일로 남긴다."""
+    if not same and check_keep_enabled():
+        tmp.write_text(text, encoding="utf-8")
+

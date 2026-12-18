@@ -26,7 +26,8 @@ import numpy as np
 from lanechange.baseline.summary import wilson_ci
 
 from . import config as an_config
-from .common import run_anomaly_episode, new_out_dir, write_env, write_csv, read_csv_text, git_info
+from .common import (discard_check_tmp, keep_check_text, run_anomaly_episode, new_out_dir, write_env, write_csv,
+                     read_csv_text, git_info)
 from .detector_a import DetectorA, CHANNELS as A_CHANNELS
 from .dev_detect import KINDS, LEFTOBS_KINDS, RUNS, GRACE_STEPS, FAILURE_OUTCOMES
 from .runner import DetectorObs, DetectorOutput
@@ -535,24 +536,26 @@ def _check(path: Path) -> None:
         tmp = path / f"_check_episodes_{det}.csv"
         write_csv(tmp, HEADER, bundle["rows"][det])
         same = read_csv_text(tmp) == read_csv_text(path / f"episodes_{det}.csv")
-        tmp.unlink()
+        discard_check_tmp(tmp, same)
         print(f"  episodes_{det}.csv: {'일치' if same else '불일치'}")
         ok = ok and same
     for tag, rs in bundle["sens_rows"].items():
         tmp = path / f"_check_episodes_A_{tag}.csv"
         write_csv(tmp, HEADER, rs)
         same = read_csv_text(tmp) == read_csv_text(path / f"episodes_A_{tag}.csv")
-        tmp.unlink()
+        discard_check_tmp(tmp, same)
         print(f"  episodes_A_{tag}.csv: {'일치' if same else '불일치'}")
         ok = ok and same
     for tag, rs in bundle["mismatch_rows"].items():
         tmp = path / f"_check_episodes_A_{tag}.csv"
         write_csv(tmp, HEADER, rs)
         same = read_csv_text(tmp) == read_csv_text(path / f"episodes_A_{tag}.csv")
-        tmp.unlink()
+        discard_check_tmp(tmp, same)
         print(f"  episodes_A_{tag}.csv: {'일치' if same else '불일치'}")
         ok = ok and same
-    same_summary = json.dumps(summary, ensure_ascii=False, indent=2) == (path / "summary.json").read_text(encoding="utf-8")
+    summary_text = json.dumps(summary, ensure_ascii=False, indent=2)
+    same_summary = summary_text == (path / "summary.json").read_text(encoding="utf-8")
+    keep_check_text(path / "_check_summary.json", summary_text, same_summary)
     print(f"  summary.json: {'일치' if same_summary else '불일치'}")
     ok = ok and same_summary
     print(f"--check {path}: {'전체 일치' if ok else '불일치 있음'}")

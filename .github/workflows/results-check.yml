@@ -1,8 +1,7 @@
 # 저장된 이상탐지 결과 재현 대조 — docs/verification/CI.md "결과 재현 대조"
 # - 각 결과 폴더를 그 결과를 만든 스크립트의 --check로 다시 계산해 바이트 단위로 대조한다(허용오차 없음).
-# - windows: Windows에서 만든 원본 폴더를 대조한다.
-# - ubuntu: 원본이 Linux에서도 그대로 재현되는 폴더는 원본을, 아니면 linux_reference/ 재계산본을 대조한다
-#   (계산값 끝자리 차이 때문, lanechange/anomaly/DESIGN.md §28-1). 대상 목록은 docs/verification/ci/check_results.py.
+# - 각 OS에서 <os>_reference/ 재계산본이 있으면 그것을, 없으면 원본을 대조한다(실수값 끝자리가 OS·BLAS 커널에 따라 다르기 때문,
+#   lanechange/anomaly/DESIGN.md §28-1, docs/design/DESIGN_IMPROVED_V3.md §6). 대상 목록은 docs/verification/ci/check_results.py.
 # - 실행 시간이 길어(약 30–60분) tests-and-golden과 분리했다.
 name: results-check
 
@@ -59,7 +58,7 @@ jobs:
 
       - name: Results --check
         env:
-          CHECK_KEEP_DIR: ci-out/check_outputs   # 불일치한 폴더의 재계산본(_check_*)을 아티팩트로 남긴다
+          CHECK_DUMP_B64: "1"   # 불일치하면 재계산본을 로그에 남긴다(windows_reference 작성용, check_results.py)
         run: python docs/verification/ci/check_results.py --os ${{ matrix.target }} 2>&1 | tee ci-out/results_check.txt; exit ${PIPESTATUS[0]}
 
       - uses: actions/upload-artifact@v4

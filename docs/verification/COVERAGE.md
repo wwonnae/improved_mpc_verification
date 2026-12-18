@@ -8,9 +8,9 @@ pytest 9.1.1)로 했다. CI 고정 조합(Python 3.9.25, coverage 7.10.7)으로�
 
 | 범위 | 구문 | 분기 |
 |---|---|---|
-| 라이브러리 모듈 합계(29개 — 제어기·시뮬레이터·탐지기 본체) | 2430/2430 = **100%** | 634/634 = **100%** |
-| 실행 스크립트 합계(13개 — 평가·벤치마크 CLI) | 892/2146 = 41.6% | 236/562 = 42.0% |
-| 전체(42개) | 3322/4576 = 72.6% | 870/1196 = 72.7% |
+| 라이브러리 모듈 합계(30개 — 제어기·시뮬레이터·탐지기 본체) | 2442/2442 = **100%** | 638/638 = **100%** |
+| 실행 스크립트 합계(13개 — 평가·벤치마크 CLI) | 892/2148 = 41.5% | 236/562 = 42.0% |
+| 전체(43개) | 3334/4590 = 72.6% | 874/1200 = 72.8% |
 | `baseline/fsm.py` | 48/48 = 100% | 24/24 = 100% |
 | `baseline/mpc.py` | 170/170 = 100% | 36/36 = 100% |
 | `improved/mpc.py` | 363/363 = 100% | 96/96 = 100% |
@@ -18,8 +18,8 @@ pytest 9.1.1)로 했다. CI 고정 조합(Python 3.9.25, coverage 7.10.7)으로�
 | `improved/lateral.py` (I7) | 24/24 = 100% | 4/4 = 100% |
 | `anomaly/detector_a.py` | 142/142 = 100% | 48/48 = 100% |
 
-- 테스트: `lanechange/tests` + `lanechange/anomaly/tests` = **476 passed**, 0 skipped(두 Python 모두). 저장소 전체(`docs/verification`
-  아래 도구 테스트 포함)는 505 passed.
+- 테스트: `lanechange/tests` + `lanechange/anomaly/tests` = **480 passed**, 0 skipped(두 Python 모두). 저장소 전체(`docs/verification`
+  아래 도구 테스트 포함)는 509 passed.
 - 라이브러리 100%는 이번에 목표로 정하고 맞춘 값이다. 이전 측정(구문 92.6%, 분기 84.1%)에서 비어 있던 경로는 대부분 정상 주행에서 일어나지 않는
   이상·방어 경로와 환경 의존 경로였고, 이를 결함 주입·가짜 객체 테스트로 채웠다(`test_runner_paths.py`, `test_improved_runner_paths.py`,
   `test_baseline_paths.py`, `test_req_gaps.py`, `anomaly/tests/test_paths_coverage.py`). 이 과정에서 제어 동작을 바꾸지 않는 정리 2곳을 고쳤다
@@ -31,7 +31,7 @@ pytest 9.1.1)로 했다. CI 고정 조합(Python 3.9.25, coverage 7.10.7)으로�
 
 ## Python 3.9 측정과의 차이 (확인됨)
 
-CI 고정 조합(Python 3.9)에서는 라이브러리가 구문 2426/2429, 분기 629/632로 나온다. 빠진 3줄은 모두 루프 끝의 `continue` 한 줄이다
+CI 고정 조합(Python 3.9)에서는 라이브러리가 구문 2438/2441, 분기 633/636으로 나온다(버전마다 구문 수를 세는 방식이 조금 달라 전체 수도 다르다). 빠진 3줄은 모두 루프 끝의 `continue` 한 줄이다
 (`anomaly/runner.py:253`, `baseline/runner.py:221`, `improved/runner.py:341`). 같은 테스트가 그 줄을 지나는 것은 Python 3.13 측정으로
 확인된다. Python 3.9는 바이트코드 최적화로 이런 `continue`를 앞 줄의 점프로 합쳐 줄 번호 이벤트를 내지 않고, Python 3.10부터는
 줄 번호 추적 규칙(PEP 626)이 바뀌어 실행된 줄을 정확히 보고한다. 그래서 공식 수치는 Python 3.13 측정으로 한다.

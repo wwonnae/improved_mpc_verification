@@ -15,10 +15,10 @@
 | 테스트가 1개 이상 연결된 REQ | 54 |
 | **테스트 없는 REQ(고아)** | **0** |
 | 코드 연결 없는 REQ | 0 |
-| 테스트 함수(파라미터 변형 포함 수집 항목) | 304 (479) |
+| 테스트 함수(파라미터 변형 포함 수집 항목) | 305 (480) |
 | REQ가 연결된 테스트 함수 | 91 |
-| **REQ 없는 테스트 함수(고아)** | **213** |
-| — 이상탐지(REQ 체계 밖) | 90 |
+| **REQ 없는 테스트 함수(고아)** | **214** |
+| — 이상탐지(REQ 체계 밖) | 91 |
 | — improved(SPEC에 REQ 없음) | 69 |
 | — 인프라·도구(요구사항 수준 아님) | 34 |
 | — 기타 | 20 |
@@ -178,6 +178,7 @@
 | `lanechange/anomaly/tests/test_mutation_gaps_detector_a.py::test_psi_residual_masked_when_previous_speed_is_zero` | 1 | — | — | 이상탐지(REQ 체계 밖) |
 | `lanechange/anomaly/tests/test_mutation_gaps_detector_a.py::test_track_position_is_mean_of_accepted_measurements` | 1 | — | — | 이상탐지(REQ 체계 밖) |
 | `lanechange/anomaly/tests/test_mutation_gaps_detector_a.py::test_window_extends_g_safe_min_behind_rear_axle` | 1 | REQ-SEN-04 | — |  |
+| `lanechange/anomaly/tests/test_paths_coverage.py::test_check_tmp_kept_only_on_mismatch_with_env` | 1 | — | — | 이상탐지(REQ 체계 밖) |
 | `lanechange/anomaly/tests/test_paths_coverage.py::test_git_info_success_failure_and_exception` | 1 | — | — | 이상탐지(REQ 체계 밖) |
 | `lanechange/anomaly/tests/test_paths_coverage.py::test_injector_rejects_unknown_kinds` | 1 | — | — | 이상탐지(REQ 체계 밖) |
 | `lanechange/anomaly/tests/test_paths_coverage.py::test_new_out_dir_and_csv_roundtrip` | 1 | — | — | 이상탐지(REQ 체계 밖) |

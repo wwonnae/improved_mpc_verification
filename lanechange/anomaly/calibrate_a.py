@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from . import config as an_config
-from .common import (run_anomaly_episode, threshold_from_episode_max, new_out_dir, write_env, write_csv,
+from .common import (discard_check_tmp, run_anomaly_episode, threshold_from_episode_max, new_out_dir, write_env, write_csv,
                      read_csv_text, is_leftobs, normal_runs)
 from .detector_a import DetectorA, CHANNELS
 
@@ -82,7 +82,7 @@ def main():
         tmp = d / "_check_episodes.csv"
         write_csv(tmp, header_for(scenarios), rows)
         same_csv = read_csv_text(tmp) == read_csv_text(d / "episodes.csv")
-        tmp.unlink()
+        discard_check_tmp(tmp, same_csv)
         same_h = thr["h"] == old["h"]
         print(f"--check {d}: episodes.csv {'일치' if same_csv else '불일치'}, h {'일치' if same_h else '불일치'}"
               f" ({old['h']!r} vs {thr['h']!r})")
