@@ -80,7 +80,7 @@ THRESHOLD_QUANTILE = 1.0 - TARGET_EPISODE_FAR  # 0.98, np.quantile(method="highe
 # 임계값(SEEDS_NORMAL_TRAIN) 정상 주행에 쓰는 시나리오. "far"=원거리, "leftobs"=좌측 장애물.
 # iteration 1 결과 파일에는 이 필드가 없으며 ("far",)로 간주한다(--check 호환).
 # iteration 3(DESIGN.md §18, 2026-10-02): A에 ir_miss 채널 추가, A 임계값 재계산.
-# iteration 4(DESIGN.md §30, 2026-12-18): 기준 제어기 v3(I6). 탐지기·고장·정책은 iteration 3과 같다.
+# iteration 4(DESIGN.md §30, 2026-12-18): 기준 제어기 v3(I6+I7, 반복 상한 486). 탐지기·고장·정책은 iteration 3과 같다.
 ITERATION = 4
 MPC_FLAGS = dict(MPC_FLAGS_BY_ITERATION[ITERATION])
 
