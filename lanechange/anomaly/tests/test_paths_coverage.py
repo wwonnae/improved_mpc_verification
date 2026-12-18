@@ -31,6 +31,8 @@ def test_use_iteration_selects_controller_flags():
             assert an_config.MPC_FLAGS.get("enable_i6", False) is expect_v3
             assert an_config.MPC_FLAGS.get("enable_i7", False) is expect_v3
             assert an_config.MPC_FLAGS["i5_max_iter"] == (486 if expect_v3 else 972)
+            from lanechange.improved import config as improved_config
+            assert improved_config.I5_TIME_LIMIT_SEC == an_config.CHECK_TIME_LIMIT_SEC  # --check는 안전망을 끈다
     finally:
         an_config.MPC_FLAGS = saved
     assert an_config.MPC_FLAGS == an_config.MPC_FLAGS_BY_ITERATION[an_config.ITERATION]

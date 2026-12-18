@@ -85,9 +85,17 @@ ITERATION = 4
 MPC_FLAGS = dict(MPC_FLAGS_BY_ITERATION[ITERATION])
 
 
+# --check 재계산에서 쓰는 time_limit 값(사실상 끔). improved MPC의 time_limit은 벽시계 기준 안전망이라, 느린 실행 환경에서는
+# 발동해 같은 입력의 결과를 바꾼다(docs/verification/ci/TIME_LIMIT.md). 원본에서 발동하지 않았다면 재계산은 반복 상한 경로만 지나므로
+# 끄고 계산해도 같은 결과가 나와야 하고, 일치하면 원본에서도 발동이 없었다는 확인이 된다(DESIGN.md §31-4).
+CHECK_TIME_LIMIT_SEC = 1e10
+
+
 def use_iteration(iteration) -> None:
-    """--check 전용: 저장된 결과의 iteration(없으면 1)에 맞는 제어기 플래그로 바꾼다."""
+    """--check 전용: 저장된 결과의 iteration(없으면 1)에 맞는 제어기 플래그로 바꾸고, time_limit 안전망을 끈다."""
     global MPC_FLAGS
     MPC_FLAGS = dict(MPC_FLAGS_BY_ITERATION[iteration or 1])
+    improved_config.I5_TIME_LIMIT_SEC = CHECK_TIME_LIMIT_SEC
+
 NORMAL_SCENARIOS = ("far", "leftobs")
 NORMAL_SCENARIOS_IT1 = ("far",)
