@@ -1,7 +1,8 @@
 """저장된 이상탐지 결과 폴더를 각 스크립트의 `--check`로 다시 계산해 대조한다(CI `results-check` 워크플로).
 
-저장 결과는 Windows PC에서 만들었다. Linux에서는 계산값 끝자리 차이로 일부 값이 달라지므로
-(`lanechange/anomaly/DESIGN.md` §28-1) OS마다 대조 대상을 나눈다.
+iteration 1~3 저장 결과는 Windows PC에서 만들었다. Linux에서는 계산값 끝자리 차이로 일부 값이 달라지므로
+(`lanechange/anomaly/DESIGN.md` §28-1) OS마다 대조 대상을 나눈다. iteration 4(기준 제어기 v3, DESIGN.md §30)는 Linux에서 만들었고
+두 OS 모두 원본을 대조한다(v3는 인증된 최적해를 써서 계산값 끝자리에 덜 민감하다 — 그것을 CI가 두 OS에서 확인한다).
 
 - windows: 원본 폴더를 대조한다.
 - linux: 원본이 Linux에서도 그대로 재현되는 폴더는 원본을, 아니면 `linux_reference/`의 재계산본을 대조한다
@@ -33,6 +34,15 @@ TARGETS = [
     ("20261002_145638_3층PC108_it3_eval_offline_eval", "eval_offline", False),
     ("20261002_173407_3층PC108_it3_closed_loop_dev", "closed_loop", False),
     ("20261012_142758_3층PC109_it3_closed_loop_eval", "closed_loop", True),
+    # iteration 4 (Linux에서 생성, 두 OS 모두 원본 대조)
+    ("20261218_122526_vm_it4_threshold_a", "calibrate_a", True),
+    ("20261218_122602_vm_it4_threshold_a_sg0.05", "calibrate_a", True),
+    ("20261218_122638_vm_it4_threshold_a_sg5", "calibrate_a", True),
+    ("20261218_123125_vm_it4_dev_detect_a", "dev_detect", True),
+    ("20261218_124450_vm_it4_eval_offline_dev", "eval_offline", True),
+    ("20261218_125835_vm_it4_eval_offline_eval", "eval_offline", True),
+    ("20261218_130235_vm_it4_closed_loop_dev", "closed_loop", True),
+    ("20261218_130639_vm_it4_closed_loop_eval", "closed_loop", True),
 ]
 EXCLUDED = {  # 지금 코드로 재현되지 않는 것이 맞는 폴더(이유)
     "20261002_112515_3층PC108_it3_threshold_a_sg0.05": "버그 수정 전 임계값(DESIGN.md §22)",
@@ -43,7 +53,7 @@ EXCLUDED = {  # 지금 코드로 재현되지 않는 것이 맞는 폴더(이유
 
 
 def folder_for(name: str, os_name: str, same_on_linux: bool) -> str:
-    if os_name == "windows" or same_on_linux:
+    if os_name == "windows" or same_on_linux:  # iteration 4는 Linux 원본이라 두 OS 모두 여기
         return f"{RES}/{name}"
     return f"{RES}/linux_reference/{name}"
 
