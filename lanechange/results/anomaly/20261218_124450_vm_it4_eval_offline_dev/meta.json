@@ -1,0 +1,22 @@
+{
+  "purpose": "오프라인 평가(DESIGN.md §7·§13-5, 핵심+확장) — dev 대역 테스트, 보고서 수치 아님",
+  "seeds_mode": "dev",
+  "seeds": [
+    3200,
+    3299
+  ],
+  "iteration": 4,
+  "threshold_dirs": {
+    "A": "lanechange/results/anomaly/20261218_122526_vm_it4_threshold_a",
+    "A_sg0_05": "lanechange/results/anomaly/20261218_122602_vm_it4_threshold_a_sg0.05",
+    "A_sg5": "lanechange/results/anomaly/20261218_122638_vm_it4_threshold_a_sg5"
+  },
+  "model_dirs": {},
+  "h_by_detector": {
+    "A": 9.210921221467048,
+    "A_sg0.05": 9.210921221467206,
+    "A_sg5": 9.210921221467045
+  },
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 0
+}
