@@ -54,6 +54,50 @@ EXCLUDED = {  # 지금 코드로 재현되지 않는 것이 맞는 폴더(이유
 }
 
 
+def describe_diff(orig: Path, recomputed: Path, limit: int = 5) -> list:
+    """불일치 원인 진단용: 원본과 재계산본이 어디서 다른지 몇 줄로 요약한다(판정에는 쓰지 않음)."""
+    out = []
+    if orig.suffix == ".csv":
+        a = orig.read_text(encoding="utf-8").splitlines()
+        b = recomputed.read_text(encoding="utf-8").splitlines()
+        if len(a) != len(b):
+            out.append(f"    행 수 다름: {len(a)} vs {len(b)}")
+        head = a[0].split(",") if a else []
+        rows = [(i, x, y) for i, (x, y) in enumerate(zip(a, b)) if x != y]
+        cols = {}
+        for i, x, y in rows:
+            for h, u, v in zip(head, x.split(","), y.split(",")):
+                if u != v:
+                    cols.setdefault(h, []).append((i, u, v))
+        out.append(f"    다른 행 {len(rows)}/{max(len(a) - 1, 0)}, 다른 열: " +
+                   ", ".join(f"{h}({len(v)})" for h, v in cols.items()))
+        for h, v in cols.items():
+            for i, u, w in v[:2]:
+                rel = ""
+                try:
+                    fu, fw = float(u), float(w)
+                    rel = f" 상대차 {abs(fu - fw) / max(abs(fu), 1e-300):.2e}"
+                except ValueError:
+                    pass
+                out.append(f"      {h} 행{i}: {u!r} vs {w!r}{rel}")
+    elif orig.suffix == ".json":
+        import json
+        def walk(x, y, path):
+            if isinstance(x, dict) and isinstance(y, dict):
+                for k in sorted(set(x) | set(y)):
+                    yield from walk(x.get(k), y.get(k), f"{path}/{k}")
+            elif isinstance(x, list) and isinstance(y, list) and len(x) == len(y):
+                for i, (u, v) in enumerate(zip(x, y)):
+                    yield from walk(u, v, f"{path}[{i}]")
+            elif x != y:
+                yield path, x, y
+        diffs = list(walk(json.loads(orig.read_text(encoding="utf-8")), json.loads(recomputed.read_text(encoding="utf-8")), ""))
+        out.append(f"    다른 값 {len(diffs)}개")
+        for p, x, y in diffs[:limit]:
+            out.append(f"      {p}: {str(x)[:60]} vs {str(y)[:60]}")
+    return out
+
+
 def folder_for(name: str, os_name: str, same_on_linux: bool) -> str:
     if os_name == "windows" or same_on_linux:  # iteration 4는 Linux 원본이라 두 OS 모두 여기
         return f"{RES}/{name}"
@@ -78,6 +122,12 @@ def main() -> None:
         print(proc.stdout, end="")
         if proc.returncode != 0 and proc.stderr:
             print(proc.stderr, end="")
+        if proc.returncode != 0:  # 불일치 진단 요약(어느 열이 얼마나 다른지)
+            for leftover in sorted((ROOT / folder).glob("_check_*")):
+                orig = leftover.with_name(leftover.name[len("_check_"):])
+                if orig.exists():
+                    print(f"  [진단] {folder}/{orig.name}")
+                    print("\n".join(describe_diff(orig, leftover)))
         keep = os.environ.get("CHECK_KEEP_DIR")  # CI: 불일치 재계산본을 아티팩트로 남겨 원본과 직접 비교할 수 있게 한다
         for leftover in (ROOT / folder).glob("_check_*"):  # 결과 폴더에는 남기지 않는다(출력에 이미 있음)
             if keep and proc.returncode != 0:
