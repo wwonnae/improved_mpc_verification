@@ -71,5 +71,8 @@ v3를 이 프로젝트의 최종 제어기로 채택한다.
 ## 5. 남은 것
 
 - **공식 계산 시간 측정(노트북 AC + 최고 성능)**: 미실시. 위 시간은 클라우드 참고값이다.
+  측정 명령(노트북, 저장소 루트, AC 연결 + Windows 전원 모드 "최고 성능" 확인 후):
+  `python analysis/results/official_timing_benchmark_v3.py --version v3 --power-mode-confirmed --cooldown-before-sec 60 --out-root lanechange/results/timing_official_v3`
+  (v2 공식 측정과 같은 스크립트·같은 seed 0–99, `RESULT_IMPROVED.md` §12)
 - 이 결과가 바꾸는 다른 산출물: 이상탐지 iteration 4(기준 제어기 v3, `lanechange/anomaly/DESIGN.md` §30), 안전 분석 표,
   커버리지·추적표 수치.

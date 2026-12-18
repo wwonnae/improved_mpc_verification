@@ -1,6 +1,7 @@
 """
 노트북 공식 계산시간 일괄 측정(3단계 최종, DESIGN_IMPROVED_V2.md §5/§11 준비).
-대상: baseline v1.1 / improved v1(I5 없음) / improved v2(I5, i5_max_iter=972).
+대상: baseline v1.1 / improved v1(I5 없음) / improved v2(I5, i5_max_iter=972) / improved v3(v2+I6+I7, 상한 486 —
+`improved/config.py`의 V3_FLAGS, 2026-12-18 추가).
 시나리오: paper, left_obstacle, S6 psi0=-15deg(최악 조건, RESULT_IMPROVED.md §9).
 
 측정: MPC solve 시간 + "제어 1스텝 전체" 시간 각각 mean/p50/p95/p99/max/
@@ -58,6 +59,8 @@ BUDGET_MS = 50.0  # 20Hz
 
 COMBO_V1 = dict(enable_i1=True, enable_i1b=True, enable_i2=True, enable_i3=True, i2_variant="narrow")
 COMBO_V2 = dict(COMBO_V1, enable_i5=True, i5_max_iter=972)
+from lanechange.improved import config as _improved_config  # noqa: E402
+COMBO_V3 = dict(_improved_config.V3_FLAGS)
 
 SCENARIOS = {
     "paper": (generate_scenario, {}),
@@ -203,7 +206,7 @@ def run_improved_scenario(combo_flags, gen_fn, gen_kwargs, seeds):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", choices=["baseline", "v1", "v2"], required=True)
+    ap.add_argument("--version", choices=["baseline", "v1", "v2", "v3"], required=True)
     ap.add_argument("--n-episodes", type=int, default=100)
     ap.add_argument("--out-root", type=str, required=True)
     ap.add_argument("--power-mode-confirmed", action="store_true")
@@ -231,7 +234,7 @@ def main():
         if args.version == "baseline":
             mpc_ms, step_ms, iters = run_baseline_scenario(gen_fn, gen_kwargs, seeds)
         else:
-            combo = COMBO_V1 if args.version == "v1" else COMBO_V2
+            combo = {"v1": COMBO_V1, "v2": COMBO_V2, "v3": COMBO_V3}[args.version]
             mpc_ms, step_ms, iters = run_improved_scenario(combo, gen_fn, gen_kwargs, seeds)
         t1 = time.perf_counter()
 
