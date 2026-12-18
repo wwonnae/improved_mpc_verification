@@ -131,7 +131,8 @@ class ImprovedMPC:
     def __init__(self, enable_i1: Optional[bool] = None, enable_i1b: Optional[bool] = None,
                  enable_i2: Optional[bool] = None, enable_i3: Optional[bool] = None,
                  i2_variant: str = "wide", enable_i5: Optional[bool] = None,
-                 i5_max_iter: Optional[int] = None, enable_i6: Optional[bool] = None):
+                 i5_max_iter: Optional[int] = None, enable_i6: Optional[bool] = None,
+                 enable_i7: Optional[bool] = None, i7_psi_max_deg: Optional[float] = None):
         """플래그를 생략하면 improved/config.py의 현재 값을 사용한다(ablation 실행 시
         인스턴스별로 명시적으로 넘기는 것을 권장).
         i2_variant: "wide"(기존 I2, MARGIN_I2=0.272m, 헤딩 제약 추가 없음) 또는
@@ -140,7 +141,9 @@ class ImprovedMPC:
         enable_i5/i5_max_iter: DESIGN_IMPROVED_V2.md I5(반복 상한, 주 메커니즘) --
         enable_i5=False(기본)면 OSQP setup() kwargs가 I5 도입 이전(1회차)과 완전히
         동일하다(max_iter=20000, time_limit 미지정).
-        enable_i6: DESIGN_IMPROVED_V3.md I6(KKT 인증 정밀해). False(기본)면 v2와 동작이 같다."""
+        enable_i6: DESIGN_IMPROVED_V3.md I6(KKT 인증 정밀해). False(기본)면 v2와 동작이 같다.
+        enable_i7/i7_psi_max_deg: DESIGN_IMPROVED_V3.md §5 I7(헤딩 인지 라인추종 전환). QP에는 영향이 없고
+        lateral.compute_lateral이 이 값을 읽는다(조합 정의 하나로 모든 실행 경로에 같은 설정이 가도록 여기서 받는다)."""
         self.enable_i1 = improved_config.ENABLE_I1_RATE_AWARE_MPC if enable_i1 is None else enable_i1
         self.enable_i1b = improved_config.ENABLE_I1B_SOFT_CONSTRAINTS if enable_i1b is None else enable_i1b
         self.enable_i2 = improved_config.ENABLE_I2_OBSTACLE_AWARE_MPC if enable_i2 is None else enable_i2
@@ -150,6 +153,11 @@ class ImprovedMPC:
         self.enable_i5 = improved_config.ENABLE_I5_ITER_CAP_MPC if enable_i5 is None else enable_i5
         self.i5_max_iter = improved_config.I5_MAX_ITER if i5_max_iter is None else i5_max_iter
         self.enable_i6 = improved_config.ENABLE_I6_CERTIFIED_REFINE if enable_i6 is None else enable_i6
+        self.enable_i7 = improved_config.ENABLE_I7_HEADING_AWARE_HANDOFF if enable_i7 is None else enable_i7
+        self.i7_psi_max_deg = improved_config.I7_PSI_LINE_FOLLOW_MAX_DEG if i7_psi_max_deg is None else i7_psi_max_deg
+        if self.enable_i7:
+            assert self.i7_psi_max_deg is not None and self.i7_psi_max_deg > 0, \
+                "enable_i7=True면 i7_psi_max_deg(또는 improved_config.I7_PSI_LINE_FOLLOW_MAX_DEG)를 양수로 지정해야 함"
         if self.enable_i5:
             assert self.i5_max_iter is not None and self.i5_max_iter > 0, \
                 "enable_i5=True면 i5_max_iter(또는 improved_config.I5_MAX_ITER)를 양의 정수로 지정해야 함"

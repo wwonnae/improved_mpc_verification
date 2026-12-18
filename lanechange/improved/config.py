@@ -44,6 +44,12 @@ I5_TIME_LIMIT_SEC = 0.045
 # 기본 False면 v2와 동작이 같다. v3 조합은 ImprovedMPC(..., enable_i6=True)로 명시해서 쓴다.
 ENABLE_I6_CERTIFIED_REFINE = False
 
+# ===== I7(v3, DESIGN_IMPROVED_V3.md §5): 헤딩 인지 라인추종 전환 =====
+# 켜면 KEEP_L1·KEEP_L2에서 라인이 보여도 |psi|가 임계값을 넘으면 라인추종 대신 MPC를 쓴다.
+# 기본 False면 REQ-LAT-01~05 그대로(v3 I6까지와 동작이 같다). 임계값은 dev 후보(15/20/25/30도) 중에서 고른다.
+ENABLE_I7_HEADING_AWARE_HANDOFF = False
+I7_PSI_LINE_FOLLOW_MAX_DEG = None
+
 # ===== I1b: 위치제약 소프트화(y,psi) ell-1 벌점 가중치 =====
 # 해석적 도출(DESIGN_IMPROVED.md I1b, exact penalty 조건): 원 하드 문제 KKT 승수 상한을
 # y: 2*qy*0.75*N=2250, psi: 2*qpsi*80deg(rad)*N=1047 로 보수적으로 추정하고, 최댓값(2250)에
