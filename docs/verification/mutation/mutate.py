@@ -43,6 +43,14 @@ TARGETS = {
                         l1=["lanechange/anomaly/tests/test_closed_loop.py"], l3=False),
     "baseline_mpc": dict(path="lanechange/baseline/mpc.py", ranges=[(1, 264)],
                          l1=["lanechange/tests/test_mpc.py"], l3=True),
+    # 3차(v3 신규 코드, PREREGISTRATION_V3.md §2). improved 경로라 golden(L3) 해당 없음.
+    "qp_refine": dict(path="lanechange/improved/qp_refine.py", ranges=[(1, 215)],
+                      l1=["lanechange/tests/test_qp_refine.py", "lanechange/tests/test_improved_i6.py"], l3=False),
+    "improved_mpc_i6i7": dict(path="lanechange/improved/mpc.py", ranges=[(155, 160), (211, 218), (491, 510)],
+                              l1=["lanechange/tests/test_improved_i6.py", "lanechange/tests/test_improved_i7.py"],
+                              l3=False),
+    "improved_lateral_i7": dict(path="lanechange/improved/lateral.py", ranges=[(35, 36)],
+                                l1=["lanechange/tests/test_improved_i7.py"], l3=False),
 }
 L2_CMD = ["lanechange/tests", "lanechange/anomaly/tests", "--ignore=lanechange/tests/test_check_golden.py"]
 GOLDEN_TOL = 1e-3   # lanechange/tests/check_golden.py:21
