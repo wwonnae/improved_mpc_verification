@@ -15,13 +15,13 @@
 | 테스트가 1개 이상 연결된 REQ | 54 |
 | **테스트 없는 REQ(고아)** | **0** |
 | 코드 연결 없는 REQ | 0 |
-| 테스트 함수(파라미터 변형 포함 수집 항목) | 335 (518) |
+| 테스트 함수(파라미터 변형 포함 수집 항목) | 336 (519) |
 | REQ가 연결된 테스트 함수 | 91 |
-| **REQ 없는 테스트 함수(고아)** | **244** |
+| **REQ 없는 테스트 함수(고아)** | **245** |
 | — 이상탐지(REQ 체계 밖) | 91 |
 | — improved(SPEC에 REQ 없음) | 99 |
 | — 인프라·도구(요구사항 수준 아님) | 34 |
-| — 기타 | 20 |
+| — 기타 | 21 |
 | TRACEABILITY.md 비-REQ 행 | 8 |
 | TRACEABILITY.md에서 해석하지 못한 표기 | 0 |
 
@@ -204,6 +204,7 @@
 | `lanechange/tests/test_baseline_paths.py::test_sat_overlap_skips_degenerate_edge` | 1 | REQ-SIM-08 | — |  |
 | `lanechange/tests/test_baseline_paths.py::test_truncated_y0_rejects_until_in_range_and_falls_back` | 1 | REQ-SIM-03 | — |  |
 | `lanechange/tests/test_blas_pin.py::test_existing_setting_is_respected` | 1 | — | — | 기타 |
+| `lanechange/tests/test_blas_pin.py::test_kernel_pinned_only_on_x86_64` | 1 | — | — | 기타 |
 | `lanechange/tests/test_blas_pin.py::test_package_pins_openblas_before_numpy` | 1 | — | — | 기타 |
 | `lanechange/tests/test_blas_pin.py::test_pin_applies_in_fresh_process` | 1 | — | — | 기타 |
 | `lanechange/tests/test_check_golden.py::test_matches_golden` | 6 | — | (비-REQ 행) 교차 환경 재현성(golden) | 인프라·도구(요구사항 수준 아님) |

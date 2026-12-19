@@ -84,7 +84,7 @@ ubuntu만 실패하면 OS·수치 라이브러리 차이, 두 OS 모두 실패�
 ## 로컬 확인 (확인됨, 실행, 2026-12-18 · 테스트 수와 time_limit 집계는 2026-12-19 다시 실행)
 
 Linux, Python 3.9.25, numpy 2.0.2 / scipy 1.13.1 / osqp 1.1.1 / pytest 8.4.2(CI와 같은 고정 조합), CI와 같은 명령:
-- 단위 테스트 **518 passed**, 0 skipped. improved MPC solve 12,653회 중 기본 설정의 time_limit 발동 **0회**, 의도적 발동 103회(설정을 바꾼 테스트 3개, 모두 통과).
+- 단위 테스트 **519 passed**, 0 skipped. improved MPC solve 12,653회 중 기본 설정의 time_limit 발동 **0회**, 의도적 발동 103회(설정을 바꾼 테스트 3개, 모두 통과).
 - golden **6/6 PASS**(조향각 최대 차이 0.000000 rad).
 - 추적 매트릭스·UML·안전 수치표·mutation 수치표 대조 모두 일치, mutation 도구 자체 테스트 35 passed(2026-12-19, v3 대상 3개 추가 뒤).
 - 결과 재현 대조(`check_results.py --os linux`): 19/19 일치(iteration 3: 재계산본 10개 + 원본 폐루프 eval, iteration 4: 원본 8개). iteration 3 11개는 앞서 확인했고 iteration 4 8개는 `--only it4`로 확인했다.
