@@ -521,7 +521,7 @@ z가 20배 커지고, 이를 CUSUM이 여러 step 누적해 h=557까지 커졌�
 **해석(추정, 조정하지 않음)**: A의 ψ 채널은 "가정한 σ_gyro=1.0°/s"에 강하게 의존하는 설계다(z=노이즈/가정σ로
 정규화) — 실제 센서가 가정보다 **조용한 쪽**으로 틀리면 안전하지만, **시끄러운 쪽**으로 틀리면 매우 빠르게(2배에서 이미 대부분 오경보) 무너진다.
 §13-2의 한계("정상 변동이 전부 이 가정에서 나온다")를 수치로 보여주는 **비대칭적 취약성**이다. 완화책(실측 기반 σ 보정, 마진을 둔 보수적 σ 선택)은
-구현하지 않고 향후 과제로 남긴다.
+구현하지 않았다.
 
 ---
 
@@ -963,9 +963,9 @@ episodes CSV에는 FSM 경로·센서 값이 기록되지 않으므로 **5011 �
 | 임계값 σ 1.0 / 0.05 / 5.0 | `20261218_122526_vm_it4_threshold_a`, `…122602…_sg0.05`, `…122638…_sg5` | 동결 전 |
 | dev 점검 | `20261218_123125_vm_it4_dev_detect_a` | 동결 전 |
 | 오프라인 dev | `20261218_124450_vm_it4_eval_offline_dev` | 동결 전 |
-| 오프라인 평가(seed 8000–8099, 1회) | `20261218_125835_vm_it4_eval_offline_eval` | dirty false, tag `anomaly-it4-eval-freeze` |
+| 오프라인 평가(seed 8000–8099, 1회) | `20261218_125835_vm_it4_eval_offline_eval` | dirty false, 동결 커밋 `214a554`(태그 이름 `anomaly-it4-eval-freeze`) |
 | 폐루프 dev | `20261218_130235_vm_it4_closed_loop_dev` | `anomaly-it4-eval-freeze` 이후 |
-| 폐루프 평가(seed 9000–9099, 1회) | `20261218_130639_vm_it4_closed_loop_eval` | dirty false, tag `anomaly-it4-cl-freeze` |
+| 폐루프 평가(seed 9000–9099, 1회) | `20261218_130639_vm_it4_closed_loop_eval` | dirty false, 동결 커밋 `35a85db`(태그 이름 `anomaly-it4-cl-freeze`) |
 
 - 임계값: σ 1.0에서 h = 9.210921221467048로 iteration 3과 같은 값이 나왔다. 임계값은 정상 400회 최대 점수의 98% 분위수(higher)라
   그 순위에 해당하는 에피소드의 최대 점수가 제어기 변경에 영향을 받지 않으면 같은 값이 나온다. 에피소드별 결과는 다르다
@@ -1016,7 +1016,7 @@ episodes CSV에는 FSM 경로·센서 값이 기록되지 않으므로 **5011 �
 
 `python docs/verification/ci/check_results.py --os linux --only it4`: 8/8 일치(임계값 3, dev 점검, 오프라인 dev·평가, 폐루프 dev·평가).
 iteration 4 폴더는 Linux에서 만들었으므로 CI의 windows 대조는 같은 원본을 Windows에서 다시 계산한다. v3는 인증된 최적해를 써서 계산값
-끝자리에 덜 민감하다는 것이 기대지만, Windows에서 그대로 재현되는지는 CI 결과로 확인한다(아직 확인 안 함).
+끝자리에 덜 민감하다. Windows에서의 재현은 CI에서 확인했다(§31-4).
 
 ### 31-4. 다른 환경에서의 재현 (2026-12-18, CI)
 

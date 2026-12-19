@@ -46,7 +46,7 @@ I5 dev ablation 판정 중 발견해 baseline에도 소급 재검토했습니다
 | 충돌률 | 0건이 기대값, 발생하면 안 됨(발생 시 결과로 보고) | **1/100 (95% CI 0.2–5.4%) 충돌(seed=85)** | **불합격**(§4 원인분석 정정판: 구현 버그 아님 — 회피 궤적 자체는 존재했음이 확인됨, MPC 비용함수가 장애물을 인지 못 해 그 여유를 못 쓴 **제어기 설계 한계**, `IMPROVEMENT_BACKLOG.md` 후보4 기록) |
 | SAFE_STOP 발생 횟수 | 0건 기대(시나리오상 left_clear 항상 True) | 0/100 (95% CI 0.0–3.7%) | **합격** |
 | FSM 상태별 체류·오차 | 기준 없음(참고) | KEEP_L2 3079, EVADE_L 5229, KEEP_L1 1781, RETURN_TO_L2 5344 step (배터리 실행 기준) | **정보** |
-| MPC 계산시간 | 공식(AC+최고성능)에서 평균이 50ms의 몇 %인지 | AC 조건 확인된 최선의 참고값(§5b, 2026-09-17 22:42 충전기 연결 재실행): mean=0.1124ms(예산의 0.22%), p99=0.3031ms, max=10.595ms(이상치, §6). 배터리: mean=0.1356ms, p99=0.4218ms, max=15.686ms | **보류**(§5b: AC는 확인, "최고 성능" 모드는 미확인 — `power_mode_overlay` 기록 포함 재실행 필요. 참고값 자체는 예산 대비 매우 여유) |
+| MPC 계산시간 | 공식(AC+최고성능)에서 평균이 50ms의 몇 %인지 | AC 조건 확인된 최선의 참고값(§5b, 2026-09-17 22:42 충전기 연결 재실행): mean=0.1124ms(예산의 0.22%), p99=0.3031ms, max=10.595ms(이상치, §6). 배터리: mean=0.1356ms, p99=0.4218ms, max=15.686ms | **보류**(작성 시점) → 공식 측정 `RESULT_IMPROVED.md` §12에서 **합격**(§5b: AC는 확인, "최고 성능" 모드는 미확인 — `power_mode_overlay` 기록 포함 재실행 필요. 참고값 자체는 예산 대비 매우 여유) |
 | 종방향 제어 정합성 | v_cmd가 REQ-SPD를 벗어나면 안 됨 | 위반 0건 | **합격** |
 
 ## §3. P트랙 판정표 — `left_obstacle` 시나리오 (추가 검증, 100 에피소드)
@@ -66,7 +66,7 @@ I5 dev ablation 판정 중 발견해 baseline에도 소급 재검토했습니다
 모름)·REQ-MPC-07(fallback이 약함)의 제어기 설계 한계**로 판정됐습니다(baseline
 `paper`/`left_obstacle`은 ψ0=0 고정이라 영향 없음 — `RESULT_ROBUSTNESS.md` §2 참고). "100% 만족"을 무조건적 보장으로 읽지 말고
 이 범위 조건과 함께 인용하십시오.
-| MPC 계산시간 | 위와 동일(보류 사유 동일) | AC 조건 확인된 참고값(§5b): mean=0.1303ms, p99=0.3553ms, max=0.5871ms(첫 호출, warm-up — 첫호출 제외 max=0.3584ms). 배터리: mean=0.1326ms, p99=0.3125ms, max=0.4793ms | **보류**(§5b: AC는 확인, "최고 성능" 모드는 미확인) |
+| MPC 계산시간 | 위와 동일(보류 사유 동일) | AC 조건 확인된 참고값(§5b): mean=0.1303ms, p99=0.3553ms, max=0.5871ms(첫 호출, warm-up — 첫호출 제외 max=0.3584ms). 배터리: mean=0.1326ms, p99=0.3125ms, max=0.4793ms | **보류**(작성 시점) → 공식 측정 `RESULT_IMPROVED.md` §12에서 **합격**(§5b: AC는 확인, "최고 성능" 모드는 미확인) |
 | 종방향 제어 정합성 | 동일 | 위반 0건 | **합격** |
 
 ---
@@ -196,16 +196,17 @@ left_obstacle은 새 AC 실행에서 max(0.5871ms)가 **그 episode의 첫 호�
   인지하지 않는 제어기 설계 한계**로 확인됨(정정판, §4). 회피에 필요한 거리보다 실제
   여유가 더 컸음(margin 0.299m)에도 MPC가 그 여유를 쓰지 않고 목표 차선 추종 위주로
   완만하게 돌았음. baseline 코드는 결과에 맞춰 수정하지 않았습니다(docs/design/WORK_RULES.md 금지 목록).
-- 계산시간 공식 판정은 **여전히 보류** — 지금까지의 실행 4개(§5, §5b) 전부 정식 공식
-  조건을 만족하지 못했습니다. **도구는 이제 준비됨**: `run.py --power-mode-confirmed`
+- 계산시간 공식 판정은 이 문서 작성 시점에 **보류**였다 — 이 시점까지의 실행 4개(§5, §5b) 전부 정식 공식
+  조건을 만족하지 못했습니다. 공식 측정은 뒤에 `RESULT_IMPROVED.md` §12(2026-09-25)에서 했고 baseline p99는 paper 0.233 ms,
+  left_obstacle 0.224 ms로 예산(50 ms)의 0.5% 미만이었다. **도구는 이제 준비됨**: `run.py --power-mode-confirmed`
   플래그(2026-09-17 추가)가 육안 확인 시각을 `env.json`에 남기고
   `power.meets_official_condition`을 자동 판정합니다(`ac_status=="AC" AND
   (power_mode_overlay 최고 성능 GUID 감지 OR power_mode_user_confirmed==true)`). §8의
   공식 재실행 명령으로 실행하면, `power.meets_official_condition==true`인 결과 폴더의
-  `mpc_solve_time_ms`/`step_time_ms`를 곧바로 "합격/불합격"으로 승격할 수 있습니다(이
-  문서는 아직 그 실행을 반영하지 않은 상태입니다).
+  `mpc_solve_time_ms`/`step_time_ms`를 곧바로 "합격/불합격"으로 승격할 수 있습니다(공식
+  조건 측정 결과는 `RESULT_IMPROVED.md` §12, 2026-09-25).
 
-## §8. 공식 재실행 명령 (준비 완료, 실행 대기)
+## §8. 공식 재실행 명령 (공식 측정은 `RESULT_IMPROVED.md` §12에서 실시, 2026-09-25)
 
 ```bash
 .venv/Scripts/python.exe -m lanechange.baseline.run --scenario paper --seed-start 0 --n-episodes 100 --power-mode-confirmed --out "lanechange/results/$(date +%Y%m%d_%H%M%S)_$(hostname)_baseline_P_OFFICIAL"

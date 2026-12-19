@@ -62,8 +62,8 @@ REQ만 채웁니다. REQ-EVAL-*(측정 지표 정의)는 코드가 아니라 2�
 
 ## 비고
 
-- REQ-EVAL-*(성능/안전성/효율성/성공률 지표)는 `summary.json` 생성 코드(2단계-C 이후)가
-  아직 없어 이 표의 대상이 아닙니다.
+- REQ-EVAL-*(성능/안전성/효율성/성공률 지표)는 이 표를 만든 2단계-B 시점에는 코드가 없어 대상이 아니었습니다.
+  지금은 `lanechange/eval_metrics.py`와 `lanechange/tests/test_req_gaps.py`로 연결돼 있습니다(`docs/verification/aspice/TRACE_MATRIX.md`).
 - "(직접 단위테스트 없음)"으로 표시된 항목은 버그가 아니라 `DESIGN_BASELINE.md` §5의 원래
   테스트 계획(68개)에 포함되지 않았던 항목입니다 — 더 필요하다고 판단되면 사용자 확인 후
   추가합니다(임의 추가 금지 원칙).

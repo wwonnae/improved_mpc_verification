@@ -116,10 +116,10 @@
 
 ---
 
-## 개선 후보 (baseline엔 포함 안 함, `IMPROVEMENT_BACKLOG.md`에 기록)
+## 개선 후보 (baseline엔 포함 안 함, 처리 결과는 `IMPROVEMENT_BACKLOG.md`)
 
-- SAFE_STOP 회복 로직(REQ-FSM-04는 최소 가정만 baseline에 넣고, 더 정교한 이력/재시도 로직은 개선 후보로 분리)
-- RETURN_TO_L2→KEEP_L2에 헤딩각 조건(REQ-FSM-02e)을 넣었을 때의 안정성 튜닝
+- SAFE_STOP 회복 로직(REQ-FSM-04는 최소 가정만 baseline에 넣었고, 더 정교한 이력/재시도 로직은 반영하지 않음)
+- RETURN_TO_L2→KEEP_L2에 헤딩각 조건(REQ-FSM-02e)을 넣었을 때의 안정성 튜닝(튜닝은 하지 않음)
 
 ## 요약: 결정이 필요했던 항목
 

@@ -1,8 +1,20 @@
-# 개선 아이디어 백로그 (누적 기록)
+# 개선 후보와 처리 결과
 
-목적: baseline 구현·검증 중 떠오르는 개선 아이디어를 여기에만 기록합니다.
-baseline(`lanechange/baseline/`)에는 절대 넣지 않고, 3단계(`lanechange/improved/`)에서
-선택적으로 구현·비교합니다.
+baseline 구현·검증 중 나온 개선 후보와, 각 후보를 어떻게 처리했는지 기록한다. baseline(`lanechange/baseline/`)에는 넣지 않고
+개선판(`lanechange/improved/`)에서 구현·비교했다. 처리는 각 후보 첫 줄의 **처리**에 적었다.
+
+| 후보 | 처리 |
+|---|---|
+| 1 SAFE_STOP 회복 | 반영하지 않음(알려진 한계: SAFE_STOP은 종단 상태) |
+| 2 좌측 차선 장애물 시나리오 | 반영함(`left_obstacle` 시나리오, REQ-SIM-07) |
+| 3 IR 센서 물리 모사 | 반영하지 않음(알려진 한계) |
+| 4 장애물 인지 MPC | 반영함(I2) |
+| 7 경계 접촉 판정 정교화 | 반영하지 않음(알려진 한계) |
+| 8 rate 인지 MPC·fallback | 반영함(I1, I3) |
+| 13 노이즈 회피 뒤 SAFE_STOP 지연 | 반영하지 않음(알려진 한계, 안전 분석에 포함) |
+| 15 정지 step의 액추에이터 고장 미적용 | 반영하지 않음(알려진 한계, 영향 크기 기록) |
+| 16 baseline MPC 명세 밖 동작 2건 | 반영하지 않음(알려진 한계) |
+| 17 반복 상한 근사해 | 반영함(I6, v3) |
 
 형식: `## 후보 N — 제목` / **동기** / **baseline과의 차이** / **예상 트레이드오프**
 
@@ -12,12 +24,16 @@ baseline(`lanechange/baseline/`)에는 절대 넣지 않고, 3단계(`lanechange
 
 ## 후보 1 — SAFE_STOP 회복 로직 정교화
 
+- **처리**: 반영하지 않음 — 알려진 한계.
+
 - **동기**: `SPEC.md` REQ-FSM-04, baseline은 "복귀 없음(종단 상태)"로 최소 가정
 - **baseline과의 차이**: front_gap 회복 시 재출발 가능하게 하는 이력 기반 복귀 로직 추가
 - **예상 트레이드오프**: 안전성(불필요한 조기 종료 감소) vs 복잡도·새 파라미터(회복 임계값)
   필요
 
 ## 후보 2 — 좌측 차선 장애물 시나리오 추가
+
+- **처리**: 반영함 — `left_obstacle` 시나리오(REQ-SIM-07).
 
 - **동기**: `SPEC.md` REQ-SIM-07 — 기준 시나리오는 좌측 차선에 장애물이 전혀
   없어 SAFE_STOP이 실제로는 발생하지 않음(이론상으로만 존재)
@@ -28,6 +44,8 @@ baseline(`lanechange/baseline/`)에는 절대 넣지 않고, 3단계(`lanechange
 
 ## 후보 3 — IR 센서 이산 패턴 물리 모사
 
+- **처리**: 반영하지 않음 — 알려진 한계.
+
 - **동기**: `SPEC.md` REQ-SIM-09 — baseline은 이상적 참값(ey_line=y−target_center)을 사용
 - **baseline과의 차이**: 0.04m 간격 3개 이산 센서의 이진 패턴을 실제로 모사하고 보간/추정
   알고리즘을 추가
@@ -35,6 +53,8 @@ baseline(`lanechange/baseline/`)에는 절대 넣지 않고, 3단계(`lanechange
   추가 파라미터(패턴→값 매핑 규칙) 필요
 
 ## 후보 4 — MPC 비용함수에 장애물 근접도(회피 긴급도) 반영
+
+- **처리**: 반영함 — I2(`DESIGN_IMPROVED.md`).
 
 - **정정 안내**: 최초 기록("EVADE_L 트리거에 시간 여유(TTC) 반영")은 원인을 FSM의
   EVADE_L 트리거 시점으로 잘못 짚었습니다. 수기 검산 + 독립 재계산
@@ -69,6 +89,8 @@ baseline(`lanechange/baseline/`)에는 절대 넣지 않고, 3단계(`lanechange
 
 ## 후보 7 — left_clear/right_clear 경계 접촉 판정을 차량 풋프린트 기준으로 정교화
 
+- **처리**: 반영하지 않음 — 알려진 한계.
+
 - **동기**: `ROBUSTNESS_PLAN.md` S7a(장애물 폭 0.30m) 실행 결과, `sensors.py:_window_clear`
   가 경계 접촉(장애물 y_hi가 정확히 차로 경계 0.15에 닿음)을 "막힘"으로 판정해 100/100
   에피소드가 SAFE_STOP으로 끝남(충돌 0건). 실제로는 L1 차로 중심(y≈0.30)까지 도달하면
@@ -87,6 +109,8 @@ baseline(`lanechange/baseline/`)에는 절대 넣지 않고, 3단계(`lanechange
   측정한 뒤 판단. **동작은 이 세션에서 바꾸지 않았음**(baseline `sensors.py` 미수정)
 
 ## 후보 8 — MPC의 rate limit/이전 조향각 인지 + fallback 공격성 강화
+
+- **처리**: 반영함 — 전반부 I1, 후반부 I3(`DESIGN_IMPROVED.md`).
 
 - **동기**: `ROBUSTNESS_PLAN.md` S6(ψ0=-15°, seed=6) 재검증 결과
   (`analysis/results/s6_psi15_step0_reverify.py`) — REQ-SIM-03 초기조건 자체는 실현 가능했는데(step 0부터 이론상

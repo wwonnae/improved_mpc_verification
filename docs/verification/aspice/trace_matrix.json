@@ -380,7 +380,7 @@
    "where": "docs/design/SPEC.md:80",
    "summary": "라인추종: δ=−K_ey·ey_line, K_ey=1.5 — KEEP_L2에서 라인이 명확히 감지될 때 사용",
    "design": [
-    "DESIGN_BASELINE.md B-1 (행 211, 본문 인용)",
+    "DESIGN_BASELINE.md B-1 (행 212, 본문 인용)",
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
     "DESIGN_BASELINE.md §2 (행 32, 본문 인용)",
     "DESIGN_BASELINE.md §4 (행 133, 본문 인용)",
@@ -406,7 +406,7 @@
    "where": "docs/design/SPEC.md:81",
    "summary": "MPC 모드: 라인이 감지되지 않거나 차선 변경 중(EVADE_L, RETURN_TO_L2)에 사용 — EVADE_L·RETU…",
    "design": [
-    "DESIGN_BASELINE.md B-1 (행 211, 본문 인용)",
+    "DESIGN_BASELINE.md B-1 (행 212, 본문 인용)",
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
     "DESIGN_BASELINE.md §2 (행 32, 본문 인용)"
    ],
@@ -429,7 +429,7 @@
    "where": "docs/design/SPEC.md:82",
    "summary": "\"라인이 감지되지 않음\"의 판정 기준",
    "design": [
-    "DESIGN_BASELINE.md B-1 (행 211, 본문 인용)",
+    "DESIGN_BASELINE.md B-1 (행 212, 본문 인용)",
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
     "DESIGN_BASELINE.md §2 (행 32, 본문 인용)",
     "SETTINGS_DECISION.md §4 (행 47, 절 제목)",
@@ -453,7 +453,7 @@
    "where": "docs/design/SPEC.md:83",
    "summary": "KEEP_L1 상태에서의 횡방향 제어 모드",
    "design": [
-    "DESIGN_BASELINE.md B-1 (행 211, 본문 인용)",
+    "DESIGN_BASELINE.md B-1 (행 212, 본문 인용)",
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
     "DESIGN_BASELINE.md §2 (행 32, 본문 인용)",
     "SETTINGS_DECISION.md §5 (행 58, 절 제목)"
@@ -601,7 +601,7 @@
    "where": "docs/design/SPEC.md:49",
    "summary": "제약: −25°≤δ_i≤25°; 헤딩 −80°≤ψ_i≤80°; 횡방향 위치 — L2주행 −0.15≤y≤0.15, L1주행 0.…",
    "design": [
-    "DESIGN_BASELINE.md B-1 (행 211, 본문 인용)",
+    "DESIGN_BASELINE.md B-1 (행 212, 본문 인용)",
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
     "DESIGN_BASELINE.md §5 (행 143, 본문 인용)",
     "SETTINGS_DECISION.md left_clear (행 164, 본문 인용)",
@@ -638,7 +638,7 @@
    "evals": [
     "MEASURE_PLAN.md:95,166,170,171,176,180,183",
     "RESULT_BASELINE.md:28",
-    "RESULT_IMPROVED.md:53,416",
+    "RESULT_IMPROVED.md:53,413",
     "ROBUSTNESS_PLAN.md:6"
    ]
   },
@@ -684,7 +684,7 @@
    "evals": [
     "MEASURE_PLAN.md:95",
     "RESULT_BASELINE.md:28",
-    "RESULT_IMPROVED.md:416",
+    "RESULT_IMPROVED.md:413",
     "ROBUSTNESS_PLAN.md:6,85"
    ]
   },
@@ -1114,7 +1114,7 @@
    "where": "docs/design/SPEC.md:62",
    "summary": "v_ref=0.5m/s, KEEP_L2·EVADE_L·KEEP_L1·RETURN_TO_L2 상태에서 유지",
    "design": [
-    "DESIGN_BASELINE.md B-1 (행 211, 본문 인용)",
+    "DESIGN_BASELINE.md B-1 (행 212, 본문 인용)",
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
     "DESIGN_BASELINE.md §2 (행 32, 본문 인용)"
    ],
@@ -1236,7 +1236,7 @@
    "where": "docs/design/SPEC.md:21",
    "summary": "차량 파라미터: L=0.20m(축간거리), B=0.15m(차폭), δ_max=±25°, 속도범위 0.0–0.5 m/s, δ_r…",
    "design": [
-    "DESIGN_BASELINE.md B-1 (행 211, 본문 인용)",
+    "DESIGN_BASELINE.md B-1 (행 212, 본문 인용)",
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
     "DESIGN_BASELINE.md §5 (행 143, 본문 인용)",
     "SETTINGS_DECISION.md §15 (행 274, 본문 인용)"
@@ -1263,7 +1263,7 @@
    "where": "docs/design/SPEC.md:22",
    "summary": "조향각 rate limiting: Δδ_max = 200deg/s × dt(0.05s) = 10°/step, `δ_cmd=cl…",
    "design": [
-    "DESIGN_BASELINE.md B-1 (행 211, 본문 인용)",
+    "DESIGN_BASELINE.md B-1 (행 212, 본문 인용)",
     "DESIGN_BASELINE.md §1 (행 8, 본문 인용)",
     "DESIGN_BASELINE.md §2 (행 32, 본문 인용)",
     "SETTINGS_DECISION.md §15 (행 274, 본문 인용)"

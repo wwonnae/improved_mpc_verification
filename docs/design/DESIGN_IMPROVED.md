@@ -229,7 +229,7 @@ eval 실행 금지), (4) eval은 1회만, 재실행 시 새 반복으로 명시 
 | 2 | I2 구현(센서 확장 포함) | 단위테스트(margin 계산, 장애물 구간 판정) 통과 + pytest·golden 유지 |
 | 3 | I3 구현 | 단위테스트(shift 로직) 통과 + pytest·golden 유지 |
 | 4 | **dev**에서 ablation 8개 조합 실행 | §5 지표 전부 + dev S3 히트맵(물리한계선 포함) + S4 노이즈 영향, pytest·golden 유지 |
-| 5 | (보류) eval 1회 실행 | **별도 승인 후에만** |
+| 5 | eval 1회 실행(승인 후 실행함, `RESULT_IMPROVED.md`) | **별도 승인 후에만** |
 
 **각 Stage 종료 시 `pytest lanechange/tests -q` + `python -m lanechange.tests.check_golden`
 로 baseline 무회귀 확인**(improved/ 코드가 baseline 파일을 건드리지 않았는지의
