@@ -8,3 +8,5 @@ docs/verification/mutation/overnight_run.sh text eol=lf
 docs/verification/mutation/MUTATION_TABLES.md text eol=lf
 # PowerShell 5.1이 한글을 읽도록 BOM+CRLF로 둔다.
 *.ps1 text eol=crlf
+docs/verification/mutation/MUTATION_TABLES_V3.md text eol=lf
+docs/verification/mutation/equivalence_v3.json text eol=lf

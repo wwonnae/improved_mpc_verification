@@ -12,6 +12,8 @@
 - **time_limit kill 재확인 완료**(사전 선언 변경 5): 대상 127개, kill 유지 127, 재검토 0. 원자료 [raw/run_after_tl_recheck.json](raw/run_after_tl_recheck.json).
 - 모든 표의 수치는 [make_mutation_tables.py](make_mutation_tables.py)가 원자료에서 만든 [MUTATION_TABLES.md](MUTATION_TABLES.md)에 있다(CI `--check`).
 
+- **3·4차 실행(v3 신규 코드 I6·I7, 2026-12-19)**: 사전 선언 [PREREGISTRATION_V3.md](PREREGISTRATION_V3.md), 표 [MUTATION_TABLES_V3.md](MUTATION_TABLES_V3.md). 299개 중 3차 생존 84 → 보강 후 4차 생존 14(모두 등가 판단). 아래 "3·4차 실행" 절.
+
 ## 요약
 
 | 모듈 | 원점수 1차 → 2차 | 등가 제외 점수 1차 → 2차 | 2차 생존(분류) |
@@ -168,6 +170,56 @@
 - 127개 모두 orig·A(time_limit 1e10)에서 5/5 실패했고, 변이 없는 대조는 5/5 통과했다 → **kill 유지 127, 재검토 0**.
 - timeout으로 제외된 kill 0.
 - 재확인 스크립트의 코드 범위 확인(`lanechange`, results 제외): 깨끗함, HEAD = 실행 커밋.
+
+## 3·4차 실행 — v3 신규 코드(I6·I7, 2026-12-19)
+
+사전 선언 [PREREGISTRATION_V3.md](PREREGISTRATION_V3.md)(커밋 `07c297e`, 실행 전)을 따랐다. 수치는 모두 [MUTATION_TABLES_V3.md](MUTATION_TABLES_V3.md)(`make_mutation_tables_v3.py --check`)에서 왔다.
+
+**실행 조건**: 클라우드 Linux, Python 3.9.25, 도구 `mutate.py`(TOOL_VERSION 1, 대상 표에 3개 모듈만 추가). improved 경로라 L3(golden)는 해당 없음.
+- 3차(보강 전): 커밋 `07c297e`, 작업 트리 깨끗함. 원자료 [raw/run3_v3.json](raw/run3_v3.json).
+- 4차(보강 후): 커밋 `f825965`(보강 테스트 커밋 뒤), 작업 트리 깨끗함. 원자료 [raw/run4_v3_after.json](raw/run4_v3_after.json).
+  보강 테스트를 커밋하기 전에 한 번 더 돌린 실행이 있었는데(작업 트리 dirty), 상태·처음 잡힌 층이 299개 모두 이 실행과 같았다. 그 원자료는 저장소에 두지 않았다.
+
+| 모듈 | 생성 | 원점수 3차 → 4차 | 등가 제외 점수 3차 → 4차 | 4차 생존 |
+|---|---:|---|---|---:|
+| qp_refine(I6 전체) | 251 | 69.7% → **94.4%** | 73.8% → **100.0%** (237/237) | 14(등가 판단) |
+| improved_mpc_i6i7(I6·I7 연결부) | 35 | 77.1% → **100.0%** | 77.1% → **100.0%** | 0 |
+| improved_lateral_i7(I7 판정) | 13 | 100.0% → 100.0% | 100.0% → 100.0% | 0 |
+| **합계** | 299 | 71.9% → **95.3%** | 75.4% → **100.0%** (285/285) | 14 |
+
+- 등가 제외 점수 100%는 등가 판단 14개를 뺀 값이다. 이 14개의 판단은 LLM이 적었고 사용자 확인을 받지 않았다([equivalence_v3.json](equivalence_v3.json) `status`).
+- 3차에서 잡혔는데 4차에서 생존한 변이는 0개다.
+
+**3차 생존 84개 분류**([build_equiv_v3.py](build_equiv_v3.py) → [equivalence_v3.json](equivalence_v3.json)):
+- 테스트 공백 70(qp_refine 62, mpc 8): 모두 보강했다(아래).
+- 등가(판단, 코드 근거) 11: 덮어써지는 초기값, 결과가 0인 분기, 정사각 행렬의 shape, 마지막 시도 뒤 쓰이지 않는 갱신 등이다. `qp_refine:210`(갱신 뒤 U·L 겹침 제거)은 근거가 LU 수치 정밀도라 판단으로 남겼다.
+- 등가(판단, 실험 근거) 3(`qp_refine:223·224·225`, Clarabel `tol_ktratio`·`max_iter` 설정): [probes_v3/probe_clarabel_settings.py](probes_v3/probe_clarabel_settings.py)로 무작위 QP 900개와 v3 폐루프 dev seed 100–129의 MPC QP 3418개를 돌렸다. 원본과 변이의 `clarabel_solve` 출력(x, λ, 상태)이 모두 비트 단위로 같았고, Clarabel 반복 수는 최대 17회였다([결과](probes_v3/probe_clarabel_settings.json)).
+
+**공백의 성격**(qp_refine 공백 62개):
+- 활성집합 정밀화 37개(27·31·123–170행): 활성집합 단계가 틀려도 **Clarabel 보조 풀이가 같은 최적해를 내서** 최종 결과가 같았다(예측 V5). 기존 테스트는 "인증된 해가 맞는가"만 보고, 어느 단계가 몇 번 갱신해서 인증했는지는 보지 않았다.
+- KKT 위반 비율 19개(98–116행): 기존 테스트는 위반 여부(비율 > 1)만 보고, 비율의 정확한 값과 문턱 경계는 보지 않았다.
+- 행 묶기·쌍대 되돌리기 3개, Clarabel 출력 2개(표준 출력, 등식 행 쌍대), 비유한 Clarabel 해 거부 1개.
+- 반복 정밀화 1회(`qp_refine:167·168`)는 경로 차이가 불규칙해서 갱신 횟수로는 잡을 수 없었다. [probes_v3/probe_refinement_residual.py](probes_v3/probe_refinement_residual.py)로 행 크기를 1e8배까지 다르게 한 QP 60개에서 재 보니, 정상성 비율의 최댓값이 원본 4.6e-7, 정밀화 삭제 3.1e-5, 부호 반전 6.1e-5였다([결과](probes_v3/probe_refinement_residual.json)). 보강 테스트는 이 문제들에서 최댓값 ≤ 1e-6을 요구한다.
+
+**보강 테스트**: [lanechange/tests/test_mutation_gaps_v3.py](../../../lanechange/tests/test_mutation_gaps_v3.py) — 함수 30개(파라미터 변형 포함 38개).
+- LLM(Claude Code, claude-opus-5-5)이 제안했다. 수락 기준 ①(원본 통과)·②(대상 변이를 잡음)·③(docstring에 DESIGN 절)은 [check_gap_tests.py](check_gap_tests.py)로 자동 확인했다: 대상 70개 모두 잡음 → [raw/gap_tests_v3_qp_refine_check.json](raw/gap_tests_v3_qp_refine_check.json), [raw/gap_tests_v3_mpc_check.json](raw/gap_tests_v3_mpc_check.json).
+- ④(관찰 가능한 동작)는 테스트마다 확인하는 값을 [llm_tests_log.json](llm_tests_log.json)에 적었다. 1·2차와 달리 **사용자 검토는 받지 않았다**.
+- 확인하는 값은 함수 반환값(해, 쌍대, 인증 여부, 경로, 갱신 횟수, 사유, KKT 위반 비율), 생성자 예외, MPC 결과 필드(`warm_start_shift_used`, `compute_time_ms`)다.
+- 동역학 행 검사 범위 테스트 2개는 `qp_refine.row_groups`를 바꿔 끼워(monkeypatch) 생성자의 검사를 확인한다. 이 경우 MPC 동작이 아니라 생성 단계의 방어 검사만 확인한다.
+
+**예측 대조**(PREREGISTRATION_V3.md §5, 3차 기준. 예측은 바꾸지 않았다):
+
+| # | 예측 | 결과 | 판정 |
+|---|---|---|---|
+| V1 | `lateral.py:35` `>`→`>=` L1에서 잡힘 | `improved_lateral_i7:006` L1 killed | 맞음 |
+| V2 | `lateral.py:35-36` bool·operand_drop·not_rm 대부분 L1 | 13개 모두 L1에서 잡힘 | 맞음 |
+| V3 | `mpc.py:158-160` `> 0`→`>= 0` L1 | `improved_mpc_i6i7:011` L1 killed. 같은 행 `0`→`1`(`:012`)은 생존(예측 밖) | 맞음 |
+| V4 | 인증 허용오차 상수 → 0 L1 | `qp_refine:004·006·008·012` L1 killed | 맞음 |
+| V5 | 활성집합 갱신·반복 변이 일부 생존·공백 | 갱신 관련(158–170행) 생존 22개: 공백 20, 등가 판단 2(`:207·210`). 원인도 예측대로 Clarabel 보조 풀이 | 맞음 |
+| V6 | `mpc.py:496` 조향열 저장 삭제 생존·공백 | `:026` 생존·공백. 실제 행은 497(선언의 행 번호가 1 작았다) | 맞음(행 번호 오기) |
+| V7 | `mpc.py:497` 계산 시간 변이 생존·등가 | `:028·029`(498행) 생존했지만 `compute_time_ms`가 결과 필드라 공백으로 분류·보강 | **틀림**(분류), 행 번호도 1 작았다 |
+
+- 집계: 맞음 6(그중 행 번호 오기 1), 틀림 1.
 
 ## 예측 대조 (PREREGISTRATION §7, 1차 실행 기준 — 예측은 보강 전 테스트에 대한 것)
 

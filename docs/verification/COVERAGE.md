@@ -18,8 +18,8 @@ pytest 9.1.1)로 했다. CI 고정 조합(Python 3.9.25, coverage 7.10.7)으로�
 | `improved/lateral.py` (I7) | 24/24 = 100% | 4/4 = 100% |
 | `anomaly/detector_a.py` | 142/142 = 100% | 48/48 = 100% |
 
-- 테스트: `lanechange/tests` + `lanechange/anomaly/tests` = **480 passed**, 0 skipped(두 Python 모두). 저장소 전체(`docs/verification`
-  아래 도구 테스트 포함)는 509 passed.
+- 테스트: `lanechange/tests` + `lanechange/anomaly/tests` = **518 passed**, 0 skipped(두 Python 모두). 저장소 전체(`docs/verification`
+  아래 도구 테스트 포함)는 553 passed.
 - 라이브러리 100%는 이번에 목표로 정하고 맞춘 값이다. 이전 측정(구문 92.6%, 분기 84.1%)에서 비어 있던 경로는 대부분 정상 주행에서 일어나지 않는
   이상·방어 경로와 환경 의존 경로였고, 이를 결함 주입·가짜 객체 테스트로 채웠다(`test_runner_paths.py`, `test_improved_runner_paths.py`,
   `test_baseline_paths.py`, `test_req_gaps.py`, `anomaly/tests/test_paths_coverage.py`). 이 과정에서 제어 동작을 바꾸지 않는 정리 2곳을 고쳤다

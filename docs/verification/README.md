@@ -6,22 +6,22 @@
 |---|---|---|
 | [COVERAGE.md](COVERAGE.md) | 구문·분기 커버리지(모듈별), 미커버 분기 분류. 표 원본: [coverage/COVERAGE_TABLES.md](coverage/COVERAGE_TABLES.md) | 확인됨(실행). 미커버 분기 분류는 추정 |
 | [MCDC_FSM.md](MCDC_FSM.md) | `baseline/fsm.py` 전이 결정 5개·조건 14개의 unique-cause MC/DC. 표: [mcdc/MCDC_TABLES.md](mcdc/MCDC_TABLES.md) | 확인됨(실행): 기존 11/14 → 보강 후 14/14 |
-| [aspice/README.md](aspice/README.md) | ASPICE 4.0 SWE.1–6 관점 매핑(준수·평가 아님), 양방향 추적 매트릭스(자동 생성, `--check`), Mermaid UML 3종(코드 대조) | 확인됨(실행): `--check`·`check_uml.py` 일치. REQ 54개 중 테스트 없는 REQ 13개, REQ 없는 테스트 함수 153개 |
+| [aspice/README.md](aspice/README.md) | ASPICE 4.0 SWE.1–6 관점 매핑(준수·평가 아님), 양방향 추적 매트릭스(자동 생성, `--check`), Mermaid UML 3종(코드 대조) | 확인됨(실행): `--check`·`check_uml.py` 일치. REQ 54개 중 테스트 없는 REQ 0개, REQ 없는 테스트 함수 244개 |
 | [safety/README.md](safety/README.md) | FMEA(주입 고장 9종 + 비주입 2, O·RPN 미적용)와 FTTI·FDTI·FRTI 근사 — 저장된 평가 결과만 분석, 표준 준수·안전 인증 아님 | 확인됨(실행): `make_safety_tables.py --check` 일치, summary.json 교차 대조 통과 |
-| [mutation/README.md](mutation/README.md) | 직접 만든 AST 변이기로 mutation testing(fsm·detector_a·closed_loop 경보/정책·baseline MPC, 변이 600개), LLM 보조 테스트 보강 | 확인됨(실행·파일): 원점수 78.5% → 88.5%, 등가 제외 83.1% → 93.7%, 보강 대상 60개 모두 잡음. 결과: [mutation/RESULTS.md](mutation/RESULTS.md) |
+| [mutation/README.md](mutation/README.md) | 직접 만든 AST 변이기로 mutation testing(fsm·detector_a·closed_loop 경보/정책·baseline MPC 변이 600개, v3 I6·I7 변이 299개), LLM 보조 테스트 보강 | 확인됨(실행·파일): 1·2차 원점수 78.5% → 88.5%, 등가 제외 83.1% → 93.7%, 보강 대상 60개 모두 잡음. v3(3·4차) 원점수 71.9% → 95.3%, 보강 대상 70개 모두 잡음, 남은 생존 14개는 등가 판단(사용자 확인 없음). 결과: [mutation/RESULTS.md](mutation/RESULTS.md) |
 | [CI.md](CI.md) | GitHub Actions(ubuntu·windows × Python 3.9), time_limit 기록, 대조 단계 실패 시 절차 | 워크플로: `.github/workflows/ci.yml` |
 | [ci/TIME_LIMIT.md](ci/TIME_LIMIT.md) | OSQP time_limit 절단으로 결정론 테스트가 가끔 실패했던 문제의 원인·대응 | 확인됨(실행) |
 | [CI.md](CI.md) "결과 재현 대조" | 저장된 이상탐지 결과 폴더를 `--check`로 다시 계산해 바이트 대조(각 OS에서 기준 재계산본(`linux_reference/`·`windows_reference/`)이 있으면 그것, 없으면 원본). 워크플로: `.github/workflows/results-check.yml` | 확인됨(실행, Linux 로컬 19/19 일치) |
 
 ## 숫자 요약 (확인됨, 실행 — Linux, Python 3.9.25, CI와 같은 고정 패키지)
 
-- 테스트 **480 passed**, 0 skipped. golden **6/6 PASS**(조향각 최대 차이 0 rad).
+- 테스트 **518 passed**, 0 skipped. golden **6/6 PASS**(조향각 최대 차이 0 rad).
 - 커버리지(라이브러리 모듈 30개, Python 3.13 측정): 구문 **100%**(2444/2444), 분기 **100%**(638/638). Python 3.9에서는 루프 끝 `continue` 3줄이
   측정되지 않는다(`COVERAGE.md`).
 - 요구사항 54개 전부 테스트·코드와 연결(추적 매트릭스, 테스트 없는 REQ 0).
 - MC/DC(`fsm.py`): `fsm.py`는 이미 분기 100%였지만 MC/DC 쌍은 11/14였다. 테스트 3개를 추가해 14/14가 됐다.
   D3의 `cooldown_ok`는 도달 가능한 상태에서 다른 조건과 결합되어 있어(관찰), 독립 영향을 보일 수 없다.
-- improved MPC의 time_limit: 기본 설정에서 발동 0회 / solve 12,649회.
+- improved MPC의 time_limit: 기본 설정에서 발동 0회 / solve 12,653회.
 
 ## 현업 검증 개념과의 대응 (개념 대응만 — 표준 준수 주장 아님)
 

@@ -93,6 +93,13 @@ jobs:
         if: ${{ always() }}       # 저장된 raw/*.json·equivalence.json으로 MUTATION_TABLES.md를 다시 만들어 바이트 비교 — 변이 재실행 아님
         run: python docs/verification/mutation/make_mutation_tables.py --check 2>&1 | tee ci-out/mutation_tables_check.txt; exit ${PIPESTATUS[0]}
 
+      - name: Mutation v3 tables and survivor classification --check (docs/verification/mutation, 3·4차)
+        if: ${{ always() }}       # raw/run3_v3.json·run4_v3_after.json으로 MUTATION_TABLES_V3.md, 현재 qp_refine·mpc 소스로 equivalence_v3.json을 다시 만들어 비교
+        run: |
+          python docs/verification/mutation/make_mutation_tables_v3.py --check 2>&1 | tee ci-out/mutation_tables_v3_check.txt; s1=${PIPESTATUS[0]}
+          python docs/verification/mutation/build_equiv_v3.py --check 2>&1 | tee ci-out/equivalence_v3_check.txt; s2=${PIPESTATUS[0]}
+          exit $(( s1 || s2 ))
+
       - name: Upload logs
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

@@ -15,11 +15,11 @@
 | 테스트가 1개 이상 연결된 REQ | 54 |
 | **테스트 없는 REQ(고아)** | **0** |
 | 코드 연결 없는 REQ | 0 |
-| 테스트 함수(파라미터 변형 포함 수집 항목) | 305 (480) |
+| 테스트 함수(파라미터 변형 포함 수집 항목) | 335 (518) |
 | REQ가 연결된 테스트 함수 | 91 |
-| **REQ 없는 테스트 함수(고아)** | **214** |
+| **REQ 없는 테스트 함수(고아)** | **244** |
 | — 이상탐지(REQ 체계 밖) | 91 |
-| — improved(SPEC에 REQ 없음) | 69 |
+| — improved(SPEC에 REQ 없음) | 99 |
 | — 인프라·도구(요구사항 수준 아님) | 34 |
 | — 기타 | 20 |
 | TRACEABILITY.md 비-REQ 행 | 8 |
@@ -325,6 +325,36 @@
 | `lanechange/tests/test_mutation_gaps_mpc.py::test_compute_time_ms_is_elapsed_perf_counter_in_milliseconds` | 2 | REQ-EVAL-03, REQ-MPC-07 | — |  |
 | `lanechange/tests/test_mutation_gaps_mpc.py::test_delta0_matches_independent_spec_qp` | 7 | REQ-MPC-01, REQ-MPC-02, REQ-MPC-03, REQ-MPC-03a, REQ-MPC-04 | — |  |
 | `lanechange/tests/test_mutation_gaps_mpc.py::test_heading_constraint_binds_when_optimum_would_exceed_limit` | 1 | REQ-MPC-01, REQ-MPC-04 | — |  |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_adds_violated_bound` | 2 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_drops_wrong_sign_bound` | 2 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_dual_sign_threshold_is_strict` | 2 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_dual_tolerance_scales_with_largest_dual` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_dual_tolerance_with_small_duals` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_iterative_refinement_reduces_kkt_residual` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_nonfinite_dual_start_rejected` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_primal_tolerance_is_relative_to_bound` | 2 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_dual_threshold_is_strict_and_relative` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_excludes_row_exactly_at_primal_gap` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_ignores_wrong_sign_dual_near_lower_bound` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_includes_row_within_primal_gap` | 2 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_near_both_bounds_keeps_lower_only` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_certified_accepts_ratio_exactly_one` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_clarabel_duals_satisfy_kkt_including_equalities` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_clarabel_solve_prints_nothing` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_i6_certified_solution_feeds_i3_shift` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_i6_compute_time_is_elapsed_milliseconds` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_i6_guard_checks_only_dynamics_rows` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_i6_guard_rejects_merged_dynamics_row` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_i7_accepts_threshold_below_one_degree` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_kkt_complementarity_ratio_exact_value` | 3 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_kkt_complementarity_threshold_is_strict` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_kkt_dual_ratio_exact_value` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_kkt_primal_ratio_exact_value` | 2 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_kkt_stationarity_ratio_exact_value` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_merge_identical_rows_with_no_rows` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_refine_rejects_nonfinite_clarabel_solution` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_scatter_duals_small_positive_dual_goes_to_upper_bound_row` | 1 | — | — | improved(SPEC에 REQ 없음) |
+| `lanechange/tests/test_mutation_gaps_v3.py::test_scatter_duals_uses_distance_to_bound` | 1 | — | — | improved(SPEC에 REQ 없음) |
 | `lanechange/tests/test_postprocess.py::test_clip_boundary_exact_not_active` | 1 | — | — | 기타 |
 | `lanechange/tests/test_postprocess.py::test_clip_boundary_just_over_active` | 1 | — | — | 기타 |
 | `lanechange/tests/test_postprocess.py::test_order_is_rate_limit_then_clip` | 1 | REQ-MPC-04a | (비-REQ 행) 후처리 순서(§15) |  |

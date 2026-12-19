@@ -9,6 +9,12 @@
 - time_limit kill 재확인(사전 선언 변경 5)은 127개 모두 유지였다.
 - 상세는 [RESULTS.md](RESULTS.md), 수치 표는 [MUTATION_TABLES.md](MUTATION_TABLES.md)에 있다.
 
+v3 신규 코드(I6 `qp_refine.py`, `improved/mpc.py`의 I6·I7 연결부, `improved/lateral.py`의 I7 판정, 2026-12-19): 3·4차 실행.
+- 사전 선언 [PREREGISTRATION_V3.md](PREREGISTRATION_V3.md)(실행 전 커밋), 변이 299개, 층 L1·L2(improved 경로라 golden 해당 없음).
+- 원점수 71.9% → 95.3%, 등가 제외 점수 75.4% → 100.0%. 테스트 공백 70개는 모두 보강 테스트로 잡혔다.
+- 남은 생존 14개는 등가 판단(코드 근거 11, 실험 근거 3)이다. 판단과 보강 테스트의 ④ 검토는 사용자 확인을 받지 않았다.
+- 상세는 [RESULTS.md](RESULTS.md) "3·4차 실행" 절, 수치 표는 [MUTATION_TABLES_V3.md](MUTATION_TABLES_V3.md)에 있다.
+
 ## 도구 선택 — 직접 만든 AST 변이기
 
 | 기준 | mutmut 3.3.1 | cosmic-ray 8.7.0 | `mutate.py`(직접 작성) |
@@ -20,7 +26,7 @@
 | 층별 판정(처음 잡힌 층) | 단일 테스트 명령 | 단일 테스트 명령 | L1 → L2 → L3를 직접 구현, golden 조향 차이도 기록 |
 
 - 버전과 메타데이터는 2026-10-13에 `pip download --no-deps`로 임시 폴더에 받아 METADATA만 읽고 지웠다. 설치하지 않았다.
-- 직접 만든 도구는 [test_mutate.py](test_mutate.py)(29개)로 신뢰성을 확인한다(PREREGISTRATION §6).
+- 직접 만든 도구는 [test_mutate.py](test_mutate.py)(35개, v3 대상 추가 뒤)로 신뢰성을 확인한다(PREREGISTRATION §6).
   - 개발 중 발견한 버그 2건은 고친 뒤 회귀 테스트로 남겼다.
     - AST 열 위치(UTF-8 바이트)를 문자 위치로 착각해, 한글이 있는 줄에서 편집 위치가 어긋남
     - 여러 줄 구간을 지울 때 줄 수가 바뀜
@@ -45,6 +51,12 @@
 | `mpc_golden_psi_activity.py`, `raw/mpc_golden_psi_activity.json` | golden 시나리오에서 ψ 제약 활성 여부 측정 | B |
 | `check_gap_tests.py`, `raw/gap_tests_*_check*.json` | LLM 보조 테스트 수락 기준 ①–③ 자동 확인 | B |
 | `count_stop_step_steer_faults.py`, `raw/stop_step_steer_fault_count.json` | 저장된 폐루프 평가에서 steer 고장 활성 중 정지 step 수(RESULTS 발견 사항 3, 읽기 전용) | B |
+| [PREREGISTRATION_V3.md](PREREGISTRATION_V3.md) | 3차(v3) 범위 299개, 분류 규칙, 보강 절차, 예측 V1–V7 | 3·4차 |
+| `raw/run3_v3.json`, `raw/run4_v3_after.json` | 3차(보강 전)·4차(보강 후) 원자료 | 3·4차 |
+| `build_equiv_v3.py`, `equivalence_v3.json` | 3차 생존 84개 분류(테스트 공백 70, 등가 판단 14), `--check`(CI) | 3·4차 |
+| `probes_v3/` | 등가·보강 근거 탐색 스크립트와 결과(Clarabel 설정 변이, 반복 정밀화 변이) | 3·4차 |
+| `raw/gap_tests_v3_*_check.json` | 보강 테스트 수락 기준 ①–③ 자동 확인 | 3·4차 |
+| `make_mutation_tables_v3.py`, [MUTATION_TABLES_V3.md](MUTATION_TABLES_V3.md) | 3·4차 원자료 → 표, `--check`(CI) | 3·4차 |
 
 - 위 보조 스크립트들은 `mutate.py`를 고치지 않고 그 함수만 호출한다.
 

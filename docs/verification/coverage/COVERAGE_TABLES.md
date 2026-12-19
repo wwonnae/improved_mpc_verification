@@ -1,4 +1,4 @@
-<!-- 자동 생성: make_coverage_tables.py, coverage 7.18.0, branch=True, 측정 시각 2026-12-19T04:12:46.609407 -->
+<!-- 자동 생성: make_coverage_tables.py, coverage 7.18.0, branch=True, 측정 시각 2026-12-19T16:42:43.144595 -->
 
 ## 패키지 × 분류 요약
 

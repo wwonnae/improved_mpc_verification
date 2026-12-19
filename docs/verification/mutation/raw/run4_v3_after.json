@@ -1,0 +1,8052 @@
+{
+ "tool_version": "1",
+ "started": "2026-12-19T16:26:55",
+ "git": {
+  "commit": "f825965254a8c080382b5a0572d609eb0177836a",
+  "dirty": false
+ },
+ "python": "3.9.25",
+ "pc_load_before": {
+  "host": "vm",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "logical_cpus": 2
+ },
+ "modules": {
+  "improved_lateral_i7": {
+   "path": "lanechange/improved/lateral.py",
+   "ranges": [
+    [
+     35,
+     36
+    ]
+   ],
+   "l1": [
+    "lanechange/tests/test_improved_i7.py"
+   ],
+   "l3_applicable": false,
+   "n_generated": 13
+  },
+  "improved_mpc_i6i7": {
+   "path": "lanechange/improved/mpc.py",
+   "ranges": [
+    [
+     155,
+     160
+    ],
+    [
+     211,
+     218
+    ],
+    [
+     491,
+     510
+    ]
+   ],
+   "l1": [
+    "lanechange/tests/test_improved_i6.py",
+    "lanechange/tests/test_improved_i7.py"
+   ],
+   "l3_applicable": false,
+   "n_generated": 35
+  },
+  "qp_refine": {
+   "path": "lanechange/improved/qp_refine.py",
+   "ranges": [
+    [
+     1,
+     215
+    ]
+   ],
+   "l1": [
+    "lanechange/tests/test_qp_refine.py",
+    "lanechange/tests/test_improved_i6.py"
+   ],
+   "l3_applicable": false,
+   "n_generated": 251
+  }
+ },
+ "mutants": [
+  {
+   "id": "improved_lateral_i7:001",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 35,
+   "operator": "assign_del",
+   "original": "heading_too_large = mpc.enable_i7 and abs(psi_rad * _RAD2DEG",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_off_keeps_line_follow_at_large_heading",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:002",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 35,
+   "operator": "operand_drop",
+   "original": "mpc.enable_i7 and",
+   "replacement": "",
+   "description": "피연산자 제거 #1/2",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_off_keeps_line_follow_at_large_heading",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:003",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 35,
+   "operator": "operand_drop",
+   "original": "and abs(psi_rad * _RAD2DEG) > mpc.i7_psi_max_deg",
+   "replacement": "",
+   "description": "피연산자 제거 #2/2",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.4,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[15.0-line_follow-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:004",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 35,
+   "operator": "bool",
+   "original": "and",
+   "replacement": "or",
+   "description": "논리 and → or",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_off_keeps_line_follow_at_large_heading",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:005",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 35,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[25.0-mpc-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:006",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 35,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.41,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[20.0-line_follow-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:007",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 36,
+   "operator": "operand_drop",
+   "original": "state in (FSMState.KEEP_L2, FSMState.KEEP_L1) and",
+   "replacement": "",
+   "description": "피연산자 제거 #1/3",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_does_not_change_lane_change_states",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:008",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 36,
+   "operator": "rel",
+   "original": "in",
+   "replacement": "not in",
+   "description": "관계 in → not in",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.4,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_off_keeps_line_follow_at_large_heading",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:009",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 36,
+   "operator": "bool",
+   "original": "and",
+   "replacement": "or",
+   "description": "논리 and → or",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[25.0-mpc-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:010",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 36,
+   "operator": "operand_drop",
+   "original": "ey is not None and",
+   "replacement": "",
+   "description": "피연산자 제거 #2/3",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_no_line_still_uses_mpc",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:011",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 36,
+   "operator": "rel",
+   "original": "is not",
+   "replacement": "is",
+   "description": "관계 is not → is",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.35,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_off_keeps_line_follow_at_large_heading",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:012",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 36,
+   "operator": "operand_drop",
+   "original": "and not heading_too_large",
+   "replacement": "",
+   "description": "피연산자 제거 #3/3",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.34,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[25.0-mpc-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_lateral_i7:013",
+   "module": "improved_lateral_i7",
+   "path": "lanechange/improved/lateral.py",
+   "line": 36,
+   "operator": "not_rm",
+   "original": "not",
+   "replacement": "",
+   "description": "not 제거",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.34,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_off_keeps_line_follow_at_large_heading",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:001",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 155,
+   "operator": "assign_del",
+   "original": "self.enable_i6 = improved_config.ENABLE_I6_CERTIFIED_REFINE ",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_default_off_and_v2_path_unchanged",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:002",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 155,
+   "operator": "rel",
+   "original": "is",
+   "replacement": "is not",
+   "description": "관계 is → is not",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.35,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_default_off_and_v2_path_unchanged",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:003",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 156,
+   "operator": "assign_del",
+   "original": "self.enable_i7 = improved_config.ENABLE_I7_HEADING_AWARE_HAN",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.35,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_default_off_and_v2_path_unchanged",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:004",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 156,
+   "operator": "rel",
+   "original": "is",
+   "replacement": "is not",
+   "description": "관계 is → is not",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 1.74,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[25.0-mpc-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:005",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 157,
+   "operator": "assign_del",
+   "original": "self.i7_psi_max_deg = improved_config.I7_PSI_LINE_FOLLOW_MAX",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 1.73,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[25.0-mpc-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:006",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 157,
+   "operator": "rel",
+   "original": "is",
+   "replacement": "is not",
+   "description": "관계 is → is not",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 1.7,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[25.0-mpc-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:007",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 159,
+   "operator": "operand_drop",
+   "original": "self.i7_psi_max_deg is not None and",
+   "replacement": "",
+   "description": "피연산자 제거 #1/2",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 1.76,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_requires_positive_threshold",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:008",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 159,
+   "operator": "rel",
+   "original": "is not",
+   "replacement": "is",
+   "description": "관계 is not → is",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 1.72,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_switches_to_mpc_only_above_threshold[25.0-mpc-FSMState.KEEP_L1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:009",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 159,
+   "operator": "operand_drop",
+   "original": "and self.i7_psi_max_deg > 0",
+   "replacement": "",
+   "description": "피연산자 제거 #2/2",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 1.75,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_requires_positive_threshold",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:010",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 159,
+   "operator": "bool",
+   "original": "and",
+   "replacement": "or",
+   "description": "논리 and → or",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 1.76,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_requires_positive_threshold",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:011",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 159,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 1.75,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i7::test_i7_requires_positive_threshold",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:012",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 159,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.73
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i7_accepts_threshold_below_one_degree",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:013",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 214,
+   "operator": "assign_del",
+   "original": "self._H_dense = qp_refine.symmetric_from_upper(self.P)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.49,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:014",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 215,
+   "operator": "assign_del",
+   "original": "self._row_group = qp_refine.row_groups(self.A.toarray())",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.47,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:015",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 216,
+   "operator": "assign_del",
+   "original": "dyn_rows = range(self._row_dyn0, self._row_dyn0 + 2 * (N - 1",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.49,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:016",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 216,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.73
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_guard_rejects_merged_dynamics_row",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:017",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 216,
+   "operator": "const",
+   "original": "2",
+   "replacement": "0",
+   "description": "상수 2 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.7
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_guard_rejects_merged_dynamics_row",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:018",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 216,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.49,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:019",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 216,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.66
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.54,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_guard_checks_only_dynamics_rows",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:020",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 216,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.75
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_guard_checks_only_dynamics_rows",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:021",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 217,
+   "operator": "assign_del",
+   "original": "counts = np.bincount(self._row_group)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:022",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 218,
+   "operator": "rel",
+   "original": "==",
+   "replacement": "!=",
+   "description": "관계 == → !=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:023",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 218,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.48,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:024",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 493,
+   "operator": "assign_del",
+   "original": "rr = qp_refine.refine(self._H_dense, q, A_cur.toarray(), l, ",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.5,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:025",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 496,
+   "operator": "assign_del",
+   "original": "deltas_rad = np.array([rr.x[self._idx_delta(k)] for k in ran",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.48,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:026",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 497,
+   "operator": "assign_del",
+   "original": "self._last_solution_deltas = deltas_rad",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.73
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_certified_solution_feeds_i3_shift",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:027",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 498,
+   "operator": "assign_del",
+   "original": "compute_ms = (time.perf_counter() - t_start) * 1000.0",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.5,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:028",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 498,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.74
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_compute_time_is_elapsed_milliseconds",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:029",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 498,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.76
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_compute_time_is_elapsed_milliseconds",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:030",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 498,
+   "operator": "const",
+   "original": "1000.0",
+   "replacement": "0.0",
+   "description": "상수 1000.0 → 0.0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.74
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_compute_time_is_elapsed_milliseconds",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:031",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 499,
+   "operator": "return_none",
+   "original": "MPCResult(delta_deg=float(deltas_rad[0] * _RAD2DEG), solver_",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.49,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:032",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 499,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.61,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:033",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 499,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.71,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:034",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 509,
+   "operator": "rel",
+   "original": "in",
+   "replacement": "not in",
+   "description": "관계 in → not in",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.94
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 1.2,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_equivalence::test_single_call_matches_baseline_when_flags_off[0.0-0.0-0.4-0.0-KEEP_L2]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "improved_mpc_i6i7:035",
+   "module": "improved_mpc_i6i7",
+   "path": "lanechange/improved/mpc.py",
+   "line": 510,
+   "operator": "assign_del",
+   "original": "ok = True",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.4,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_default_off_and_v2_path_unchanged",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:001",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 27,
+   "operator": "assign_del",
+   "original": "REFINE_MAX_ITER = 10",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.33,
+     "returncode": 1,
+     "first_failure": "::lanechange.tests.test_qp_refine",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:002",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 27,
+   "operator": "const",
+   "original": "10",
+   "replacement": "0",
+   "description": "상수 10 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.7
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.27,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:003",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 28,
+   "operator": "assign_del",
+   "original": "PRIMAL_TOL = 1e-9",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:004",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 28,
+   "operator": "const",
+   "original": "1e-9",
+   "replacement": "0.0",
+   "description": "상수 1e-9 → 0.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:005",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 29,
+   "operator": "assign_del",
+   "original": "DUAL_TOL = 1e-9",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.41,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:006",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 29,
+   "operator": "const",
+   "original": "1e-9",
+   "replacement": "0.0",
+   "description": "상수 1e-9 → 0.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.41,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:007",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 30,
+   "operator": "assign_del",
+   "original": "STATIONARITY_TOL = 1e-9",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:008",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 30,
+   "operator": "const",
+   "original": "1e-9",
+   "replacement": "0.0",
+   "description": "상수 1e-9 → 0.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:009",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 31,
+   "operator": "assign_del",
+   "original": "ACTIVE_PRIMAL_GAP = 1e-6",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:010",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 31,
+   "operator": "const",
+   "original": "1e-6",
+   "replacement": "0.0",
+   "description": "상수 1e-6 → 0.0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.85
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.28,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_includes_row_within_primal_gap[0.9999995]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:011",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 32,
+   "operator": "assign_del",
+   "original": "CLARABEL_TOL = 1e-10",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:012",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 32,
+   "operator": "const",
+   "original": "1e-10",
+   "replacement": "0.0",
+   "description": "상수 1e-10 → 0.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:013",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 47,
+   "operator": "assign_del",
+   "original": "U = sp.csc_matrix(P_upper).toarray()",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.56,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_symmetric_from_upper",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:014",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 48,
+   "operator": "return_none",
+   "original": "U + U.T - np.diag(np.diag(U))",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.55,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_symmetric_from_upper",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:015",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 48,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.55,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_symmetric_from_upper",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:016",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 48,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.56,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_symmetric_from_upper",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:017",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 53,
+   "operator": "assign_del",
+   "original": "keys = {}",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:018",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 54,
+   "operator": "assign_del",
+   "original": "group = np.empty(A.shape[0], dtype=int)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:019",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 54,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:020",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 55,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:021",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 56,
+   "operator": "assign_del",
+   "original": "group[i] = keys.setdefault(A[i].tobytes(), len(keys))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:022",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 57,
+   "operator": "return_none",
+   "original": "group",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:023",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 64,
+   "operator": "rel",
+   "original": "is",
+   "replacement": "is not",
+   "description": "관계 is → is not",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:024",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 65,
+   "operator": "assign_del",
+   "original": "group = row_groups(A)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:025",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 66,
+   "operator": "assign_del",
+   "original": "n_new = int(group.max()) + 1 if len(group) else 0",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:026",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 66,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:027",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 66,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:028",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 66,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed_exception",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "killed_exception",
+     "seconds": 3.24,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_merge_identical_rows_with_no_rows",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:029",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 67,
+   "operator": "assign_del",
+   "original": "keep = np.full(n_new, -1)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:030",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 67,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.91
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.47
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:031",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 68,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:032",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 68,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:033",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 68,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.46,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:034",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 68,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:035",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 69,
+   "operator": "assign_del",
+   "original": "keep[group[i]] = i",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:036",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 70,
+   "operator": "assign_del",
+   "original": "lo = np.full(n_new, -np.inf)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:037",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 71,
+   "operator": "assign_del",
+   "original": "hi = np.full(n_new, np.inf)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:038",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 74,
+   "operator": "return_none",
+   "original": "A[keep], lo, hi, group",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:039",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 80,
+   "operator": "assign_del",
+   "original": "lg = lam_m[group]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.46,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:040",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 81,
+   "operator": "assign_del",
+   "original": "bound = np.where(lg > 0, u, l)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:041",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 81,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.91
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.09
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:042",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 81,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.83
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_scatter_duals_small_positive_dual_goes_to_upper_bound_row",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:043",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 82,
+   "operator": "assign_del",
+   "original": "dist = np.where(np.isfinite(bound), np.abs(Ax - bound), np.i",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:044",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 82,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.86
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.13,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_scatter_duals_uses_distance_to_bound",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:045",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 83,
+   "operator": "assign_del",
+   "original": "order = np.lexsort((np.arange(len(group)), dist, group))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:046",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 84,
+   "operator": "assign_del",
+   "original": "first = np.ones(len(order), dtype=bool)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:047",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 85,
+   "operator": "assign_del",
+   "original": "first[1:] = group[order][1:] != group[order][:-1]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.53,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_duplicate_active_rows_do_not_make_kkt_singular",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:048",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 85,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:049",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 85,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:050",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 85,
+   "operator": "rel",
+   "original": "!=",
+   "replacement": "==",
+   "description": "관계 != → ==",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.47,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:051",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 85,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:052",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 86,
+   "operator": "assign_del",
+   "original": "chosen = order[first]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.47,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:053",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 87,
+   "operator": "assign_del",
+   "original": "lam = np.zeros(len(group))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:054",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 88,
+   "operator": "assign_del",
+   "original": "lam[chosen] = lam_m[group[chosen]]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.48,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:055",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 89,
+   "operator": "return_none",
+   "original": "lam",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:056",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 97,
+   "operator": "assign_del",
+   "original": "Ax = A @ x",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:057",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 98,
+   "operator": "assign_del",
+   "original": "r_stat = np.abs(H @ x + q + A.T @ lam).max() / (STATIONARITY",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.46,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:058",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 98,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:059",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 98,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:060",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 98,
+   "operator": "arith",
+   "original": "/",
+   "replacement": "*",
+   "description": "산술 / → *",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.53,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_kkt_violation_detects_each_condition",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:061",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 98,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.72,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:062",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 98,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.8
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.16,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_stationarity_ratio_exact_value",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:063",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 98,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.52,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_singular_working_set_reported",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:064",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 99,
+   "operator": "assign_del",
+   "original": "up = np.where(np.isfinite(u), Ax - u, -np.inf) / (PRIMAL_TOL",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:065",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 99,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:066",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 99,
+   "operator": "arith",
+   "original": "/",
+   "replacement": "*",
+   "description": "산술 / → *",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.55,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_kkt_violation_detects_each_condition",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:067",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 99,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.84
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.32,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_primal_ratio_exact_value[l0-u0-x0-166666666.66666666]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:068",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 99,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.93,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_every_solve_certified_and_matches_reference[100]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:069",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 99,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:070",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 99,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.87
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 10.99
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:071",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 100,
+   "operator": "assign_del",
+   "original": "lo = np.where(np.isfinite(l), l - Ax, -np.inf) / (PRIMAL_TOL",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:072",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 100,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.41,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:073",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 100,
+   "operator": "arith",
+   "original": "/",
+   "replacement": "*",
+   "description": "산술 / → *",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.8
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_primal_ratio_exact_value[l1-u1-x1-166666666.66666666]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:074",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 100,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.84
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.34,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_primal_ratio_exact_value[l1-u1-x1-166666666.66666666]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:075",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 100,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.96
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_primal_ratio_exact_value[l1-u1-x1-166666666.66666666]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:076",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 100,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[1]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:077",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 100,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.88
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.36
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:078",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 101,
+   "operator": "assign_del",
+   "original": "r_primal = max(float(up.max(initial=-np.inf)), float(lo.max(",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:079",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 101,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.84
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.32,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_stationarity_ratio_exact_value",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:080",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 102,
+   "operator": "assign_del",
+   "original": "scale = DUAL_TOL * (1 + np.abs(lam).max(initial=0.0))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:081",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 102,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.83
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.27,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_dual_ratio_exact_value",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:082",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 102,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.29,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_stationarity_ratio_exact_value",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:083",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 102,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:084",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 102,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.29,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_dual_ratio_exact_value",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:085",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 103,
+   "operator": "assign_del",
+   "original": "eq = np.isfinite(l) & np.isfinite(u) & (l == u)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:086",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 103,
+   "operator": "rel",
+   "original": "==",
+   "replacement": "!=",
+   "description": "관계 == → !=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.83
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.32,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l0-u0-x0-lam0-550000000.0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:087",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 104,
+   "operator": "assign_del",
+   "original": "wrong = np.where(eq, 0.0, np.where(lam > 0, np.where(np.isfi",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:088",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 104,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:089",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 104,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.91
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.24
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:090",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 104,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.85
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.29,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_dual_ratio_exact_value",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:091",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 104,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:092",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 105,
+   "operator": "rel",
+   "original": "<",
+   "replacement": "<=",
+   "description": "관계 < → <=",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.84
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.03
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:093",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 105,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.81
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.08
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:094",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 105,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.36,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:095",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 105,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:096",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 107,
+   "operator": "assign_del",
+   "original": "gap_u = np.where((lam > scale) & ~eq & np.isfinite(u), np.ab",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:097",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 107,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.67
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.14,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_threshold_is_strict",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:098",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 107,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.4,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:099",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 107,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:100",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 108,
+   "operator": "assign_del",
+   "original": "gap_l = np.where((lam < -scale) & ~eq & np.isfinite(l), np.a",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.51,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:101",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 108,
+   "operator": "rel",
+   "original": "<",
+   "replacement": "<=",
+   "description": "관계 < → <=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.91
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.36,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_threshold_is_strict",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:102",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 108,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:103",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 108,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:104",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 109,
+   "operator": "assign_del",
+   "original": "r_dual = float(np.abs(wrong).max(initial=0.0)) / scale",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:105",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 109,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:106",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 109,
+   "operator": "arith",
+   "original": "/",
+   "replacement": "*",
+   "description": "산술 / → *",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.53,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_kkt_violation_detects_each_condition",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:107",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 110,
+   "operator": "assign_del",
+   "original": "bnd = np.where(np.isfinite(u), np.abs(u), 0) + np.where(np.i",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:108",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 110,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.89
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.32,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l2-u2-x2-lam2-666666666.6666666]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:109",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 110,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.79
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.1,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l0-u0-x0-lam0-550000000.0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:110",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 110,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.78
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.26,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l1-u1-x1-lam1-625000000.0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:111",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 111,
+   "operator": "assign_del",
+   "original": "r_comp = float((np.maximum(gap_u, gap_l) / (PRIMAL_TOL * (1 ",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:112",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 111,
+   "operator": "arith",
+   "original": "/",
+   "replacement": "*",
+   "description": "산술 / → *",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.52,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_kkt_violation_detects_each_condition",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:113",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 111,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.81
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.34,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l0-u0-x0-lam0-550000000.0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:114",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 111,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:115",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 111,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.53,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_kkt_violation_detects_each_condition",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:116",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 111,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.81
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.03,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_stationarity_ratio_exact_value",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:117",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 112,
+   "operator": "return_none",
+   "original": "dict(stationarity=float(r_stat), primal=r_primal, dual=r_dua",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:118",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 116,
+   "operator": "return_none",
+   "original": "all(v <= 1.0 for v in viol.values())",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:119",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 116,
+   "operator": "rel",
+   "original": "<=",
+   "replacement": "<",
+   "description": "관계 <= → <",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.86
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.31,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_certified_accepts_ratio_exactly_one",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:120",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 116,
+   "operator": "const",
+   "original": "1.0",
+   "replacement": "0.0",
+   "description": "상수 1.0 → 0.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:121",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 123,
+   "operator": "assign_del",
+   "original": "n = H.shape[0]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:122",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 123,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.79
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.13
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:123",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 124,
+   "operator": "not_rm",
+   "original": "not",
+   "replacement": "",
+   "description": "not 제거",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:124",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 124,
+   "operator": "operand_drop",
+   "original": "np.all(np.isfinite(x0)) and",
+   "replacement": "",
+   "description": "피연산자 제거 #1/2",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.53,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_nonfinite_start_goes_to_clarabel",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:125",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 124,
+   "operator": "operand_drop",
+   "original": "and np.all(np.isfinite(y0))",
+   "replacement": "",
+   "description": "피연산자 제거 #2/2",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.86
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.36,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_nonfinite_dual_start_rejected",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:126",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 124,
+   "operator": "bool",
+   "original": "and",
+   "replacement": "or",
+   "description": "논리 and → or",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.51,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_nonfinite_start_goes_to_clarabel",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:127",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 125,
+   "operator": "return_none",
+   "original": "None, None, False, 0, \"osqp_nonfinite\"",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.51,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_nonfinite_start_goes_to_clarabel",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:128",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 125,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.52,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_nonfinite_start_goes_to_clarabel",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:129",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 126,
+   "operator": "assign_del",
+   "original": "Am, lm, um, group = merge_identical_rows(A, l, u, group)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:130",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 127,
+   "operator": "assign_del",
+   "original": "ym = np.zeros(len(lm))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:131",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 129,
+   "operator": "assign_del",
+   "original": "eq = np.isfinite(lm) & np.isfinite(um) & (lm == um)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:132",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 129,
+   "operator": "rel",
+   "original": "==",
+   "replacement": "!=",
+   "description": "관계 == → !=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:133",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 130,
+   "operator": "assign_del",
+   "original": "tau = 1e-7 * max(1.0, float(np.abs(ym).max(initial=0.0)))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:134",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 130,
+   "operator": "const",
+   "original": "1e-7",
+   "replacement": "0.0",
+   "description": "상수 1e-7 → 0.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.46,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_exact_start_certifies_without_updates",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:135",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 130,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 1.75,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_improved_i6::test_i6_same_optimum_when_osqp_cut_by_time_limit",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:136",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 130,
+   "operator": "const",
+   "original": "1.0",
+   "replacement": "0.0",
+   "description": "상수 1.0 → 0.0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.89
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.34,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_dual_threshold_is_strict_and_relative",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:137",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 130,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.77
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.24
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:138",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 131,
+   "operator": "assign_del",
+   "original": "Ax0 = Am @ x0",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:139",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 132,
+   "operator": "assign_del",
+   "original": "U = ~eq & np.isfinite(um) & ((ym > tau) | ((um - Ax0 < ACTIV",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:140",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 132,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.83
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.11,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_dual_threshold_is_strict_and_relative",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:141",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 132,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.78
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.29,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_includes_row_within_primal_gap[0.9999995]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:142",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 132,
+   "operator": "rel",
+   "original": "<",
+   "replacement": "<=",
+   "description": "관계 < → <=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.85
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.31,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:143",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 132,
+   "operator": "rel",
+   "original": ">=",
+   "replacement": ">",
+   "description": "관계 >= → >",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.85
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.33,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_includes_row_within_primal_gap[0.9999995]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:144",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 132,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.84
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.3,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_includes_row_within_primal_gap[0.9999995]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:145",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 133,
+   "operator": "assign_del",
+   "original": "L = ~eq & np.isfinite(lm) & ((ym < -tau) | ((Ax0 - lm < ACTI",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:146",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 133,
+   "operator": "rel",
+   "original": "<",
+   "replacement": "<=",
+   "description": "관계 < → <=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.85
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.16,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_dual_threshold_is_strict_and_relative",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:147",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 133,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.47,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_exact_start_certifies_without_updates",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:148",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 133,
+   "operator": "rel",
+   "original": "<",
+   "replacement": "<=",
+   "description": "관계 < → <=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.8
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.28,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:149",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 133,
+   "operator": "rel",
+   "original": "<=",
+   "replacement": "<",
+   "description": "관계 <= → <",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.52,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_nonfinite_kkt_solution_reported",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:150",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 133,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.78
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_ignores_wrong_sign_dual_near_lower_bound",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:151",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 134,
+   "operator": "assign_del",
+   "original": "U &= ~L",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.85
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.33,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_near_both_bounds_keeps_lower_only",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:152",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 135,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.8
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_adds_violated_bound[-10.0--inf-1.0-1.0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:153",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 135,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.41,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_adds_violated_bound[-10.0--inf-1.0-1.0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:154",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 136,
+   "operator": "assign_del",
+   "original": "W = np.where(eq | U | L)[0]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:155",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 136,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:156",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 137,
+   "operator": "assign_del",
+   "original": "b = np.where(U[W] | eq[W], um[W], lm[W])",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:157",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 138,
+   "operator": "assign_del",
+   "original": "AW = Am[W]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:158",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 139,
+   "operator": "assign_del",
+   "original": "m = len(W)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:159",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 140,
+   "operator": "assign_del",
+   "original": "K = np.block([[H, AW.T], [AW, np.zeros((m, m))]])",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:160",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 141,
+   "operator": "assign_del",
+   "original": "rhs = np.concatenate([-q, b])",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:161",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 145,
+   "operator": "assign_del",
+   "original": "lu = la.lu_factor(K, check_finite=False)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:162",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 146,
+   "operator": "const",
+   "original": "0",
+   "replacement": "1",
+   "description": "상수 0 → 1",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:163",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 146,
+   "operator": "rel",
+   "original": "==",
+   "replacement": "!=",
+   "description": "관계 == → !=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:164",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 146,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.53,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_exact_start_certifies_without_updates",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:165",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 147,
+   "operator": "return_none",
+   "original": "None, None, False, k, \"singular\"",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:166",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 148,
+   "operator": "assign_del",
+   "original": "z = la.lu_solve(lu, rhs, check_finite=False)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:167",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 149,
+   "operator": "assign_del",
+   "original": "z = z + la.lu_solve(lu, rhs - K @ z, check_finite=False)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.83
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_iterative_refinement_reduces_kkt_residual",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:168",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 149,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.79
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.4,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_iterative_refinement_reduces_kkt_residual",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:169",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 149,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.48,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:170",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 151,
+   "operator": "return_none",
+   "original": "None, None, False, k, \"singular\"",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.55,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_linear_algebra_failure_reported_as_singular",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:171",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 152,
+   "operator": "not_rm",
+   "original": "not",
+   "replacement": "",
+   "description": "not 제거",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.47,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:172",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 153,
+   "operator": "return_none",
+   "original": "None, None, False, k, \"nonfinite\"",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.55,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_nonfinite_kkt_solution_reported",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:173",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 154,
+   "operator": "assign_del",
+   "original": "x = z[:n]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:174",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 155,
+   "operator": "assign_del",
+   "original": "lam_m = np.zeros(len(lm))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:175",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 156,
+   "operator": "assign_del",
+   "original": "lam_m[W] = z[n:]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.4,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:176",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 157,
+   "operator": "assign_del",
+   "original": "Ax = Am @ x",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:177",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 158,
+   "operator": "assign_del",
+   "original": "vu = ~(U | eq) & np.isfinite(um) & (Ax - um > PRIMAL_TOL * (",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:178",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 158,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.48,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:179",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 158,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.81
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.35,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[True]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:180",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 158,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.78
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.28,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[True]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:181",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 158,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.74
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.25,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[True]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:182",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 158,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.72
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[True]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:183",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 159,
+   "operator": "assign_del",
+   "original": "vl = ~(L | eq) & np.isfinite(lm) & (lm - Ax > PRIMAL_TOL * (",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:184",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 159,
+   "operator": "arith",
+   "original": "-",
+   "replacement": "+",
+   "description": "산술 - → +",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.48,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:185",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 159,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.86
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.32,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[False]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:186",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 159,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.79
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.26,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[False]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:187",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 159,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.32,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[False]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:188",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 159,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.83
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.31,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[False]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:189",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 160,
+   "operator": "assign_del",
+   "original": "dscale = DUAL_TOL * (1 + np.abs(lam_m).max(initial=0.0))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:190",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 160,
+   "operator": "arith",
+   "original": "*",
+   "replacement": "/",
+   "description": "산술 * → /",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.34,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_tolerance_scales_with_largest_dual[1.0005e-06]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:191",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 160,
+   "operator": "const",
+   "original": "1",
+   "replacement": "0",
+   "description": "상수 1 → 0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.84
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.35,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_tolerance_scales_with_largest_dual[1.0005e-06]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:192",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 160,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.66
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.09,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_tolerance_scales_with_largest_dual[1.0005e-06]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:193",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 160,
+   "operator": "const",
+   "original": "0.0",
+   "replacement": "1.0",
+   "description": "상수 0.0 → 1.0",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.86
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.07,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_tolerance_with_small_duals",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:194",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 161,
+   "operator": "assign_del",
+   "original": "bu = U & (lam_m < -dscale)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:195",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 161,
+   "operator": "rel",
+   "original": "<",
+   "replacement": "<=",
+   "description": "관계 < → <=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.8
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.25,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_sign_threshold_is_strict[True]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:196",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 162,
+   "operator": "assign_del",
+   "original": "bl = L & (lam_m > dscale)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:197",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 162,
+   "operator": "rel",
+   "original": ">",
+   "replacement": ">=",
+   "description": "관계 > → >=",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.26,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_sign_threshold_is_strict[False]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:198",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 163,
+   "operator": "not_rm",
+   "original": "not",
+   "replacement": "",
+   "description": "not 제거",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[12]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:199",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 163,
+   "operator": "operand_drop",
+   "original": "vu.any() or",
+   "replacement": "",
+   "description": "피연산자 제거 #1/4",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.79
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.31,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:200",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 163,
+   "operator": "bool",
+   "original": "or",
+   "replacement": "and",
+   "description": "논리 or → and",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.52,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_active_set_max_iter_reported",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:201",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 163,
+   "operator": "operand_drop",
+   "original": "vl.any() or",
+   "replacement": "",
+   "description": "피연산자 제거 #2/4",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.85
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:202",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 163,
+   "operator": "operand_drop",
+   "original": "bu.any() or",
+   "replacement": "",
+   "description": "피연산자 제거 #3/4",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.89
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.23,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_drops_wrong_sign_bound[-1.0--inf-1.0-1.0-0.5-0.5]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:203",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 163,
+   "operator": "operand_drop",
+   "original": "or bl.any()",
+   "replacement": "",
+   "description": "피연산자 제거 #4/4",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.69
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.27,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_drops_wrong_sign_bound[1.0--1.0-inf--1.0--0.5--0.5]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:204",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 164,
+   "operator": "assign_del",
+   "original": "lam = _scatter_duals(lam_m, group, A @ x, l, u)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:205",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 165,
+   "operator": "assign_del",
+   "original": "ok = certified(kkt_violation(H, q, A, l, u, x, lam))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:206",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 166,
+   "operator": "return_none",
+   "original": "(x, lam, True, k, \"ok\") if ok else (None, None, False, k, \"k",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:207",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 167,
+   "operator": "rel",
+   "original": "<",
+   "replacement": "<=",
+   "description": "관계 < → <=",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.79
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.1
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:208",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 168,
+   "operator": "assign_del",
+   "original": "U = (U & ~bu) | vu",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.87
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.12,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:209",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 169,
+   "operator": "assign_del",
+   "original": "L = (L & ~bl) | vl",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.87
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.35,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:210",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 170,
+   "operator": "assign_del",
+   "original": "U &= ~L",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.13
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:211",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 171,
+   "operator": "return_none",
+   "original": "None, None, False, max_iter, \"max_iter\"",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.46,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[15]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:212",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 178,
+   "operator": "assign_del",
+   "original": "eq = np.isfinite(l) & np.isfinite(u) & (l == u)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:213",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 178,
+   "operator": "rel",
+   "original": "==",
+   "replacement": "!=",
+   "description": "관계 == → !=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:214",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 179,
+   "operator": "assign_del",
+   "original": "up = np.isfinite(u) & ~eq",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:215",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 180,
+   "operator": "assign_del",
+   "original": "lo = np.isfinite(l) & ~eq",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:216",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 181,
+   "operator": "assign_del",
+   "original": "Ac = sp.csc_matrix(np.vstack([A[eq], A[up], -A[lo]]))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:217",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 182,
+   "operator": "assign_del",
+   "original": "b = np.concatenate([u[eq], u[up], -l[lo]])",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:218",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 183,
+   "operator": "assign_del",
+   "original": "cones = [clarabel.ZeroConeT(int(eq.sum())), clarabel.Nonnega",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:219",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 183,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:220",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 184,
+   "operator": "assign_del",
+   "original": "s = clarabel.DefaultSettings()",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:221",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 185,
+   "operator": "assign_del",
+   "original": "s.verbose = False",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.95
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.28,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_clarabel_solve_prints_nothing",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:222",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 186,
+   "operator": "assign_del",
+   "original": "s.tol_gap_abs = s.tol_gap_rel = s.tol_feas = CLARABEL_TOL",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[35]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:223",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 187,
+   "operator": "assign_del",
+   "original": "s.tol_ktratio = 1e-8",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.62
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 10.89
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:224",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 187,
+   "operator": "const",
+   "original": "1e-8",
+   "replacement": "0.0",
+   "description": "상수 1e-8 → 0.0",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.82
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 10.96
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:225",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 188,
+   "operator": "assign_del",
+   "original": "s.max_iter = 100",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "survived",
+   "first_layer": null,
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.61
+    },
+    "L2": {
+     "status": "pass",
+     "seconds": 11.16
+    },
+    "L3": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "qp_refine:226",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 188,
+   "operator": "const",
+   "original": "100",
+   "replacement": "0",
+   "description": "상수 100 → 0",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.41,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:227",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 189,
+   "operator": "assign_del",
+   "original": "sol = clarabel.DefaultSolver(sp.triu(sp.csc_matrix(H), forma",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.38,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:228",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 190,
+   "operator": "assign_del",
+   "original": "x = np.array(sol.x, dtype=float)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:229",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 191,
+   "operator": "assign_del",
+   "original": "z = np.array(sol.z, dtype=float)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.4,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:230",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 192,
+   "operator": "assign_del",
+   "original": "lam = np.zeros(len(l))",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.39,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:231",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 193,
+   "operator": "assign_del",
+   "original": "ne, nu = int(eq.sum()), int(up.sum())",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.37,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:232",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 194,
+   "operator": "assign_del",
+   "original": "lam[eq] = z[:ne]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.67
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.43,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_clarabel_duals_satisfy_kkt_including_equalities",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:233",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 195,
+   "operator": "assign_del",
+   "original": "lam[up] += z[ne:ne + nu]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:234",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 195,
+   "operator": "arith",
+   "original": "+=",
+   "replacement": "-=",
+   "description": "산술 += → -=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:235",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 195,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:236",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 196,
+   "operator": "assign_del",
+   "original": "lam[lo] -= z[ne + nu:]",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[4]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:237",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 196,
+   "operator": "arith",
+   "original": "-=",
+   "replacement": "+=",
+   "description": "산술 -= → +=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[4]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:238",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 196,
+   "operator": "arith",
+   "original": "+",
+   "replacement": "-",
+   "description": "산술 + → -",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.46,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:239",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 197,
+   "operator": "return_none",
+   "original": "x, lam, str(sol.status)",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:240",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 203,
+   "operator": "assign_del",
+   "original": "x, lam, ok, k, reason = active_set_refine(H, q, A, l, u, x0,",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:241",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 205,
+   "operator": "return_none",
+   "original": "RefineResult(x, lam, True, \"active_set\", k, \"ok\")",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[2]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:242",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 206,
+   "operator": "assign_del",
+   "original": "xc, lamc, status = clarabel_solve(H, q, A, l, u)",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.45,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:243",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 207,
+   "operator": "operand_drop",
+   "original": "status == \"Solved\" and",
+   "replacement": "",
+   "description": "피연산자 제거 #1/2",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.55,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_reports_failure_when_clarabel_fails",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:244",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 207,
+   "operator": "rel",
+   "original": "==",
+   "replacement": "!=",
+   "description": "관계 == → !=",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:245",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 207,
+   "operator": "operand_drop",
+   "original": "and np.all(np.isfinite(xc))",
+   "replacement": "",
+   "description": "피연산자 제거 #2/2",
+   "status": "killed",
+   "first_layer": "L2",
+   "layers": {
+    "L1": {
+     "status": "pass",
+     "seconds": 1.88
+    },
+    "L2": {
+     "status": "killed",
+     "seconds": 3.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_refine_rejects_nonfinite_clarabel_solution",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:246",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 207,
+   "operator": "bool",
+   "original": "and",
+   "replacement": "or",
+   "description": "논리 and → or",
+   "status": "killed",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed",
+     "seconds": 0.52,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_reports_failure_when_clarabel_fails",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:247",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 209,
+   "operator": "assign_del",
+   "original": "x2, lam2, ok2, k2, _ = active_set_refine(H, q, A, l, u, xc, ",
+   "replacement": "pass",
+   "description": "대입문 삭제",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.44,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:248",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 211,
+   "operator": "return_none",
+   "original": "RefineResult(x2, lam2, True, \"clarabel\", k, \"ok\")",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.42,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_matches_independent_solution_on_random_qps[0]",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:249",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 213,
+   "operator": "return_none",
+   "original": "RefineResult(xc, lamc, True, \"clarabel\", k, \"ok\")",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.56,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_accepts_certified_clarabel_without_second_refine",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:250",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 214,
+   "operator": "return_none",
+   "original": "RefineResult(None, None, False, \"none\", k, f\"{reason}+clarab",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.55,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_rejects_uncertifiable_clarabel_solution",
+     "tail": null
+    }
+   }
+  },
+  {
+   "id": "qp_refine:251",
+   "module": "qp_refine",
+   "path": "lanechange/improved/qp_refine.py",
+   "line": 215,
+   "operator": "return_none",
+   "original": "RefineResult(None, None, False, \"none\", k, f\"{reason}+clarab",
+   "replacement": "None",
+   "description": "return 값 → None",
+   "status": "killed_exception",
+   "first_layer": "L1",
+   "layers": {
+    "L1": {
+     "status": "killed_exception",
+     "seconds": 0.54,
+     "returncode": 1,
+     "first_failure": "lanechange.tests.test_qp_refine::test_refine_reports_failure_when_clarabel_fails",
+     "tail": null
+    }
+   }
+  }
+ ],
+ "clean_run": {
+  "per_module_l1": {
+   "improved_lateral_i7": {
+    "status": "pass",
+    "seconds": 0.44
+   },
+   "improved_mpc_i6i7": {
+    "status": "pass",
+    "seconds": 1.75
+   },
+   "qp_refine": {
+    "status": "pass",
+    "seconds": 1.83
+   }
+  },
+  "l2": {
+   "status": "pass",
+   "seconds": 11.31
+  },
+  "l3": {
+   "status": "pass",
+   "seconds": 0.24,
+   "max_diff_rad": 0.0,
+   "n_scenarios_with_diff": 6,
+   "n_fail": 0
+  }
+ },
+ "timeouts": {
+  "improved_lateral_i7": {
+   "l1": 10.0,
+   "l2": 56.550000000000004,
+   "l3": 10.0
+  },
+  "improved_mpc_i6i7": {
+   "l1": 10.0,
+   "l2": 56.550000000000004,
+   "l3": 10.0
+  },
+  "qp_refine": {
+   "l1": 10.0,
+   "l2": 56.550000000000004,
+   "l3": 10.0
+  }
+ },
+ "coverage_executed_lines": {
+  "lanechange/anomaly/closed_loop.py": [
+   1,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   49,
+   51,
+   53,
+   54,
+   55,
+   56,
+   57,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   73,
+   74,
+   77,
+   78,
+   81,
+   82,
+   83,
+   84,
+   86,
+   87,
+   88,
+   90,
+   91,
+   94,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   123,
+   124,
+   125,
+   127,
+   128,
+   129,
+   130,
+   132,
+   133,
+   134,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   144,
+   146,
+   148,
+   150,
+   151,
+   153,
+   154,
+   157,
+   158,
+   159,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167,
+   170,
+   171,
+   172,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   193,
+   197,
+   198,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   209,
+   210,
+   211,
+   214,
+   215,
+   216,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   226,
+   229,
+   231,
+   232,
+   233,
+   234,
+   237,
+   238,
+   239,
+   240,
+   241,
+   243,
+   244,
+   246,
+   249,
+   252,
+   253,
+   254,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   266,
+   267,
+   268,
+   269,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   281,
+   284,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   302,
+   303,
+   304,
+   307,
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   322,
+   340,
+   341,
+   344,
+   345,
+   346,
+   347,
+   348,
+   349,
+   350,
+   351,
+   352,
+   353,
+   354,
+   355,
+   356,
+   358,
+   364,
+   365,
+   369,
+   374,
+   375,
+   376,
+   377,
+   378,
+   379,
+   380,
+   381,
+   382,
+   383,
+   384,
+   385,
+   386,
+   387,
+   390,
+   392,
+   394,
+   399,
+   400,
+   402,
+   403,
+   406,
+   407,
+   408,
+   411,
+   413,
+   414,
+   416,
+   417,
+   418,
+   419,
+   420,
+   421,
+   422,
+   423,
+   424,
+   425,
+   426,
+   427,
+   428,
+   430,
+   438,
+   443,
+   444,
+   445,
+   446,
+   447,
+   448,
+   451,
+   452,
+   460,
+   478,
+   488,
+   490,
+   491,
+   492,
+   493,
+   494,
+   496,
+   499,
+   500,
+   501,
+   502,
+   503,
+   504,
+   505,
+   506,
+   507,
+   508,
+   509,
+   510,
+   511,
+   512,
+   515,
+   517,
+   518,
+   519,
+   520,
+   521,
+   522,
+   523,
+   526,
+   534,
+   535,
+   536,
+   537,
+   538,
+   539,
+   540,
+   541,
+   542,
+   543,
+   544,
+   545,
+   546,
+   547,
+   548,
+   549,
+   550,
+   551,
+   552,
+   553,
+   554,
+   555,
+   556,
+   557,
+   558,
+   559,
+   561,
+   562,
+   563,
+   564,
+   565,
+   566,
+   567,
+   569,
+   570,
+   571,
+   572,
+   574,
+   575,
+   576,
+   580,
+   581,
+   582,
+   583,
+   585,
+   586,
+   589,
+   590,
+   591,
+   592,
+   593,
+   594,
+   595,
+   597,
+   599,
+   600,
+   601,
+   602,
+   603,
+   604,
+   605,
+   609,
+   610,
+   611,
+   612,
+   614,
+   616,
+   617,
+   625
+  ],
+  "lanechange/anomaly/detector_a.py": [
+   1,
+   26,
+   27,
+   28,
+   30,
+   31,
+   32,
+   34,
+   35,
+   37,
+   40,
+   41,
+   42,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   54,
+   56,
+   58,
+   60,
+   62,
+   63,
+   64,
+   65,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   86,
+   87,
+   90,
+   91,
+   94,
+   95,
+   97,
+   98,
+   99,
+   100,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   111,
+   112,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   131,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   141,
+   142,
+   143,
+   144,
+   145,
+   147,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   162,
+   163,
+   164,
+   165,
+   167,
+   169,
+   171,
+   174,
+   175,
+   176,
+   177,
+   178,
+   180,
+   181,
+   182,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   194,
+   195,
+   196,
+   197,
+   198,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214
+  ],
+  "lanechange/baseline/fsm.py": [
+   1,
+   5,
+   6,
+   7,
+   9,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   20,
+   21,
+   22,
+   23,
+   26,
+   27,
+   28,
+   29,
+   30,
+   33,
+   35,
+   38,
+   40,
+   41,
+   42,
+   45,
+   47,
+   48,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   59,
+   60,
+   61,
+   63,
+   64,
+   65,
+   66,
+   68,
+   69,
+   70,
+   73,
+   74,
+   75
+  ],
+  "lanechange/baseline/mpc.py": [
+   1,
+   16,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23,
+   25,
+   27,
+   28,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   40,
+   42,
+   45,
+   46,
+   49,
+   51,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   63,
+   64,
+   66,
+   67,
+   75,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   100,
+   101,
+   103,
+   105,
+   106,
+   107,
+   109,
+   112,
+   113,
+   114,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   124,
+   125,
+   127,
+   128,
+   129,
+   130,
+   131,
+   133,
+   134,
+   135,
+   136,
+   137,
+   139,
+   142,
+   143,
+   144,
+   145,
+   148,
+   149,
+   150,
+   153,
+   154,
+   155,
+   157,
+   159,
+   163,
+   164,
+   165,
+   166,
+   167,
+   169,
+   170,
+   171,
+   172,
+   173,
+   175,
+   176,
+   178,
+   179,
+   180,
+   181,
+   182,
+   184,
+   185,
+   186,
+   187,
+   188,
+   190,
+   191,
+   192,
+   193,
+   194,
+   196,
+   197,
+   198,
+   199,
+   200,
+   204,
+   206,
+   207,
+   208,
+   211,
+   212,
+   213,
+   215,
+   216,
+   217,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225,
+   228,
+   229,
+   230,
+   231,
+   232,
+   233,
+   234,
+   235,
+   236,
+   239,
+   240,
+   241,
+   243,
+   246,
+   247,
+   248,
+   250,
+   251,
+   252,
+   253,
+   254,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263
+  ],
+  "lanechange/improved/lateral.py": [
+   1,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   13,
+   15,
+   18,
+   19,
+   20,
+   21,
+   22,
+   25,
+   28,
+   29,
+   31,
+   35,
+   36,
+   37,
+   38,
+   39,
+   41,
+   43
+  ],
+  "lanechange/improved/mpc.py": [
+   1,
+   35,
+   36,
+   37,
+   38,
+   40,
+   41,
+   42,
+   44,
+   45,
+   46,
+   47,
+   49,
+   50,
+   57,
+   69,
+   72,
+   86,
+   87,
+   88,
+   89,
+   90,
+   92,
+   93,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   122,
+   123,
+   126,
+   127,
+   130,
+   131,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   161,
+   162,
+   165,
+   166,
+   167,
+   168,
+   169,
+   170,
+   172,
+   173,
+   174,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   185,
+   186,
+   188,
+   189,
+   195,
+   200,
+   201,
+   204,
+   205,
+   207,
+   208,
+   209,
+   210,
+   211,
+   214,
+   215,
+   216,
+   217,
+   218,
+   220,
+   221,
+   223,
+   224,
+   226,
+   227,
+   231,
+   234,
+   235,
+   236,
+   237,
+   238,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   252,
+   253,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   263,
+   264,
+   265,
+   266,
+   268,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   290,
+   293,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   300,
+   301,
+   302,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   314,
+   317,
+   318,
+   319,
+   320,
+   323,
+   324,
+   325,
+   326,
+   327,
+   328,
+   329,
+   332,
+   333,
+   334,
+   335,
+   336,
+   337,
+   338,
+   339,
+   341,
+   343,
+   344,
+   345,
+   346,
+   347,
+   348,
+   349,
+   350,
+   351,
+   352,
+   354,
+   355,
+   357,
+   358,
+   359,
+   360,
+   361,
+   362,
+   363,
+   366,
+   367,
+   368,
+   371,
+   372,
+   373,
+   374,
+   375,
+   378,
+   379,
+   380,
+   381,
+   382,
+   385,
+   386,
+   387,
+   388,
+   389,
+   393,
+   394,
+   395,
+   396,
+   397,
+   398,
+   402,
+   405,
+   406,
+   407,
+   409,
+   410,
+   411,
+   412,
+   413,
+   414,
+   415,
+   416,
+   417,
+   418,
+   419,
+   420,
+   422,
+   423,
+   424,
+   425,
+   426,
+   428,
+   429,
+   430,
+   431,
+   432,
+   433,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439,
+   441,
+   442,
+   443,
+   444,
+   445,
+   446,
+   448,
+   449,
+   450,
+   451,
+   452,
+   454,
+   455,
+   457,
+   458,
+   459,
+   461,
+   462,
+   463,
+   464,
+   465,
+   466,
+   469,
+   470,
+   473,
+   474,
+   482,
+   483,
+   484,
+   485,
+   486,
+   487,
+   488,
+   489,
+   491,
+   493,
+   495,
+   496,
+   497,
+   498,
+   499,
+   509,
+   510,
+   511,
+   520,
+   521,
+   522,
+   523,
+   524,
+   525,
+   527,
+   528,
+   530,
+   532,
+   533,
+   534,
+   535,
+   536,
+   537,
+   546,
+   547,
+   548,
+   549,
+   550,
+   551,
+   552,
+   553,
+   562,
+   563,
+   564,
+   566,
+   575,
+   581,
+   582,
+   583,
+   584,
+   586,
+   587,
+   588,
+   589,
+   590,
+   591,
+   592,
+   593,
+   594,
+   595,
+   596,
+   598,
+   599,
+   600
+  ],
+  "lanechange/improved/qp_refine.py": [
+   1,
+   19,
+   20,
+   21,
+   23,
+   24,
+   25,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   45,
+   47,
+   48,
+   51,
+   53,
+   54,
+   55,
+   56,
+   57,
+   60,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   77,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   92,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   115,
+   116,
+   119,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167,
+   168,
+   169,
+   170,
+   171,
+   174,
+   176,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   192,
+   193,
+   194,
+   195,
+   196,
+   197,
+   200,
+   203,
+   204,
+   205,
+   206,
+   207,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215
+  ]
+ },
+ "pc_load_after": {
+  "host": "vm",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "logical_cpus": 2
+ },
+ "finished": "2026-12-19T16:38:26",
+ "git_after": {
+  "commit": "f825965254a8c080382b5a0572d609eb0177836a",
+  "dirty": true
+ }
+}

@@ -1,5 +1,5 @@
 {
- "note": "LLM(Claude Code, claude-opus-5-5) 제안 테스트 기록. PREREGISTRATION.md §8. 수락 기준 ①~③은 check_gap_tests.py로 자동 확인, ④는 사용자 검토.",
+ "note": "LLM(Claude Code, claude-opus-5-5) 제안 테스트 기록. PREREGISTRATION.md §8. 수락 기준 ①~③은 check_gap_tests.py로 자동 확인, ④는 사용자 검토. 3차(v3, 2026-12-19) 항목은 PREREGISTRATION_V3.md §4이고, ④ 사용자 검토를 받지 않았다(criterion4_review).",
  "entries": [
   {
    "module": "closed_loop",
@@ -464,6 +464,330 @@
    "rejected": [],
    "human_edits": "사용자 조건에 따라 합성 입력(순간이동·정지 중 회전·갑작스러운 장애물 출현·주입한 측정 오차·장애물 통과) 사용 사실을 docstring 6곳에 추가했다(LLM이 수정, 동작 변경 없음).",
    "criterion4_partial_count": 4
+  },
+  {
+   "module": "qp_refine",
+   "file": "lanechange/tests/test_mutation_gaps_v3.py",
+   "file_sha256": "99980253129d651fde37cc9a0b1705820f62f5e107cc96ecc8bd5be87c0b86d6",
+   "proposed": "2026-12-19",
+   "proposer": "Claude Code (claude-opus-5-5)",
+   "criteria_auto": {
+    "source": "raw/gap_tests_v3_qp_refine_check.json",
+    "criterion1_pass": true,
+    "criterion3_all": true,
+    "n_targets": 62,
+    "n_killed": 62,
+    "survived": [],
+    "note": "대상 변이마다 처음 실패한 테스트 하나만 기록한다(tests[].targets). 한 변이를 여러 테스트가 잡을 수 있다."
+   },
+   "criterion4_review": {
+    "status": "not_reviewed_by_user",
+    "note": "④(관찰 가능한 동작)는 테스트마다 observable에 적었다. 사용자 검토는 받지 않았다(PREREGISTRATION_V3.md §4)."
+   },
+   "tests": [
+    {
+     "name": "test_active_set_adds_violated_bound",
+     "targets": [
+      "qp_refine:152",
+      "qp_refine:153"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 위반한 경계를 넣어 다시 푼다(기본 상한·갱신 상한 1에서 갱신 1회로 인증).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_drops_wrong_sign_bound",
+     "targets": [
+      "qp_refine:202",
+      "qp_refine:203"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 쌍대 부호가 틀린 활성 경계를 빼고 다시 푼다(갱신 1회로 인증).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_dual_sign_threshold_is_strict",
+     "targets": [
+      "qp_refine:195",
+      "qp_refine:197"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 틀린 부호의 크기가 문턱과 정확히 같으면 빼지 않는다(그대로 인증).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_dual_tolerance_scales_with_largest_dual",
+     "targets": [
+      "qp_refine:190",
+      "qp_refine:191",
+      "qp_refine:192"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 활성 경계의 틀린 부호는 1e-9·(1+max|λ|) 안이면 그대로 둔다(큰 등식 쌍대가 문턱을 키운다).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_dual_tolerance_with_small_duals",
+     "targets": [
+      "qp_refine:193"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 쌍대가 모두 1보다 작으면 문턱은 1e-9·(1+max|λ|)로 1e-9 근처다(1.5e-9 틀린 부호는 뺀다).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_iterative_refinement_reduces_kkt_residual",
+     "targets": [
+      "qp_refine:167",
+      "qp_refine:168"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: KKT 연립방정식을 반복 정밀화 1회로 다시 맞추므로, 행 크기가 1e8배까지 차이 나는 문제에서도",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_nonfinite_dual_start_rejected",
+     "targets": [
+      "qp_refine:125"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: OSQP 쌍대(y)가 NaN이면 활성집합 단계를 쓰지 않는다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_primal_tolerance_is_relative_to_bound",
+     "targets": [
+      "qp_refine:179",
+      "qp_refine:180",
+      "qp_refine:181",
+      "qp_refine:182",
+      "qp_refine:185",
+      "qp_refine:186",
+      "qp_refine:187",
+      "qp_refine:188"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 경계 위반 판정은 1e-9·(1+|경계|)보다 클 때만이다(같거나 작으면 위반 아님).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_start_dual_threshold_is_strict_and_relative",
+     "targets": [
+      "qp_refine:136",
+      "qp_refine:140",
+      "qp_refine:146"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 쌍대로 활성 판단하는 문턱은 1e-7·max(1, max|y|)이고, 같으면 활성이 아니다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_start_excludes_row_exactly_at_primal_gap",
+     "targets": [
+      "qp_refine:002",
+      "qp_refine:142",
+      "qp_refine:148",
+      "qp_refine:199",
+      "qp_refine:201",
+      "qp_refine:208",
+      "qp_refine:209"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 경계까지 거리가 정확히 1e-6이면 처음 집합에 넣지 않는다(갱신 1회로 인증).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_start_ignores_wrong_sign_dual_near_lower_bound",
+     "targets": [
+      "qp_refine:150"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 하한 근처라도 쌍대가 양(상한 쪽 부호)이면 하한 활성으로 보지 않는다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_start_includes_row_within_primal_gap",
+     "targets": [
+      "qp_refine:010",
+      "qp_refine:141",
+      "qp_refine:143",
+      "qp_refine:144"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 쌍대가 0이어도 경계까지 1e-6 안이면 처음부터 활성으로 보아 갱신 없이 인증한다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_active_set_start_near_both_bounds_keeps_lower_only",
+     "targets": [
+      "qp_refine:151"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 두 경계가 모두 가까우면 하한만 활성으로 둔다(한 행이 두 경계에 동시에 걸리지 않음).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_certified_accepts_ratio_exactly_one",
+     "targets": [
+      "qp_refine:119"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 비율이 1 이하이면 만족이다(경계 포함).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_clarabel_duals_satisfy_kkt_including_equalities",
+     "targets": [
+      "qp_refine:232"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: Clarabel이 돌려준 (x, λ) 자체가 KKT 검사를 통과한다(등식 행의 쌍대 포함).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_clarabel_solve_prints_nothing",
+     "targets": [
+      "qp_refine:221"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 보조 풀이는 제어 루프 안에서 불리므로 표준 출력에 아무것도 쓰지 않는다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_kkt_complementarity_ratio_exact_value",
+     "targets": [
+      "qp_refine:086",
+      "qp_refine:108",
+      "qp_refine:109",
+      "qp_refine:110",
+      "qp_refine:113"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 상보성 비율 = 경계까지 거리 / (1e-9·(1+|u|+|l|)), 유한한 경계만 더한다. 등식이 아닌 행만 본다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_kkt_complementarity_threshold_is_strict",
+     "targets": [
+      "qp_refine:097",
+      "qp_refine:101"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: |λ|가 쌍대 허용오차(1e-9·(1+max|λ|))와 정확히 같으면 활성으로 보지 않는다(상보성 검사 안 함).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_kkt_dual_ratio_exact_value",
+     "targets": [
+      "qp_refine:081",
+      "qp_refine:084",
+      "qp_refine:090"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 상한이 없는 행의 λ>0(0<λ<1 포함)은 부호 위반이고, 비율 = |λ| / (1e-9·(1+max|λ|)).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_kkt_primal_ratio_exact_value",
+     "targets": [
+      "qp_refine:067",
+      "qp_refine:073",
+      "qp_refine:074",
+      "qp_refine:075"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 원 실현가능성 비율 = 위반량 / (1e-9·(1+|경계|)).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_kkt_stationarity_ratio_exact_value",
+     "targets": [
+      "qp_refine:062",
+      "qp_refine:079",
+      "qp_refine:082",
+      "qp_refine:116"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 정상성 비율 = ‖Hx+q+Aᵀλ‖∞ / (1e-9·(1+‖q‖∞)). 실현가능하면 원 비율은 0이다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_merge_identical_rows_with_no_rows",
+     "targets": [
+      "qp_refine:028"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 제약 행이 없으면 빈 결과를 돌려준다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_refine_rejects_nonfinite_clarabel_solution",
+     "targets": [
+      "qp_refine:245"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: Clarabel이 'Solved'라고 해도 해가 유한하지 않으면 쓰지 않고 그 상태를 사유로 남긴다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_scatter_duals_small_positive_dual_goes_to_upper_bound_row",
+     "targets": [
+      "qp_refine:042"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 0<λ<1이어도 부호가 양이면 상한에 가장 가까운 행에 준다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_scatter_duals_uses_distance_to_bound",
+     "targets": [
+      "qp_refine:044"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 거리는 |Ax − 경계|다(하한 쌍대는 하한에 가장 가까운 행).",
+     "decision": "kept"
+    }
+   ]
+  },
+  {
+   "module": "improved_mpc_i6i7",
+   "file": "lanechange/tests/test_mutation_gaps_v3.py",
+   "file_sha256": "99980253129d651fde37cc9a0b1705820f62f5e107cc96ecc8bd5be87c0b86d6",
+   "proposed": "2026-12-19",
+   "proposer": "Claude Code (claude-opus-5-5)",
+   "criteria_auto": {
+    "source": "raw/gap_tests_v3_mpc_check.json",
+    "criterion1_pass": true,
+    "criterion3_all": true,
+    "n_targets": 8,
+    "n_killed": 8,
+    "survived": [],
+    "note": "대상 변이마다 처음 실패한 테스트 하나만 기록한다(tests[].targets). 한 변이를 여러 테스트가 잡을 수 있다."
+   },
+   "criterion4_review": {
+    "status": "not_reviewed_by_user",
+    "note": "④(관찰 가능한 동작)는 테스트마다 observable에 적었다. 사용자 검토는 받지 않았다(PREREGISTRATION_V3.md §4)."
+   },
+   "tests": [
+    {
+     "name": "test_i6_certified_solution_feeds_i3_shift",
+     "targets": [
+      "improved_mpc_i6i7:026"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2·DESIGN_IMPROVED.md I3: I6로 인증된 조향열은 다음 solve가 실패할 때 I3 shift의 출발점이 된다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_i6_compute_time_is_elapsed_milliseconds",
+     "targets": [
+      "improved_mpc_i6i7:028",
+      "improved_mpc_i6i7:029"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: I6 경로의 compute_time_ms는 solve 호출 안에서 흐른 시간(ms)이다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_i6_guard_checks_only_dynamics_rows",
+     "targets": [
+      "improved_mpc_i6i7:019",
+      "improved_mpc_i6i7:020"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 동역학 행 바로 뒤의 행끼리 합쳐지는 것은 막지 않는다(검사 범위는 동역학 행 2·(N−1)개).",
+     "decision": "kept"
+    },
+    {
+     "name": "test_i6_guard_rejects_merged_dynamics_row",
+     "targets": [
+      "improved_mpc_i6i7:016",
+      "improved_mpc_i6i7:017"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §2: 속도에 따라 값이 바뀌는 동역학 행(마지막 행 포함)이 다른 행과 합쳐지면 생성 단계에서 막는다.",
+     "decision": "kept"
+    },
+    {
+     "name": "test_i7_accepts_threshold_below_one_degree",
+     "targets": [
+      "improved_mpc_i6i7:012"
+     ],
+     "observable": "DESIGN_IMPROVED_V3.md §5: I7 임계값은 양수이기만 하면 된다(1° 미만도 허용).",
+     "decision": "kept"
+    }
+   ]
   }
  ]
 }

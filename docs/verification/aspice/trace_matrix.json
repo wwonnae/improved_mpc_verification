@@ -34,13 +34,13 @@
   "req_with_tests": 54,
   "req_without_tests": 0,
   "req_without_code": 0,
-  "test_functions": 305,
-  "test_items_with_params": 480,
+  "test_functions": 335,
+  "test_items_with_params": 518,
   "tests_with_req": 91,
-  "tests_without_req": 214,
+  "tests_without_req": 244,
   "tests_without_req_by_category": {
    "이상탐지(REQ 체계 밖)": 91,
-   "improved(SPEC에 REQ 없음)": 69,
+   "improved(SPEC에 REQ 없음)": 99,
    "인프라·도구(요구사항 수준 아님)": 34,
    "기타": 20
   },
@@ -3059,6 +3059,216 @@
     "REQ-MPC-04"
    ],
    "nonreq_rows": []
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_adds_violated_bound",
+   "variants": 2,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_drops_wrong_sign_bound",
+   "variants": 2,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_dual_sign_threshold_is_strict",
+   "variants": 2,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_dual_tolerance_scales_with_largest_dual",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_dual_tolerance_with_small_duals",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_iterative_refinement_reduces_kkt_residual",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_nonfinite_dual_start_rejected",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_primal_tolerance_is_relative_to_bound",
+   "variants": 2,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_dual_threshold_is_strict_and_relative",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_excludes_row_exactly_at_primal_gap",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_ignores_wrong_sign_dual_near_lower_bound",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_includes_row_within_primal_gap",
+   "variants": 2,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_active_set_start_near_both_bounds_keeps_lower_only",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_certified_accepts_ratio_exactly_one",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_clarabel_duals_satisfy_kkt_including_equalities",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_clarabel_solve_prints_nothing",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_i6_certified_solution_feeds_i3_shift",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_i6_compute_time_is_elapsed_milliseconds",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_i6_guard_checks_only_dynamics_rows",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_i6_guard_rejects_merged_dynamics_row",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_i7_accepts_threshold_below_one_degree",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_kkt_complementarity_ratio_exact_value",
+   "variants": 3,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_kkt_complementarity_threshold_is_strict",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_kkt_dual_ratio_exact_value",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_kkt_primal_ratio_exact_value",
+   "variants": 2,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_kkt_stationarity_ratio_exact_value",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_merge_identical_rows_with_no_rows",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_refine_rejects_nonfinite_clarabel_solution",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_scatter_duals_small_positive_dual_goes_to_upper_bound_row",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
+  },
+  {
+   "test": "lanechange/tests/test_mutation_gaps_v3.py::test_scatter_duals_uses_distance_to_bound",
+   "variants": 1,
+   "reqs": [],
+   "nonreq_rows": [],
+   "category": "improved(SPEC에 REQ 없음)"
   },
   {
    "test": "lanechange/tests/test_postprocess.py::test_clip_boundary_exact_not_active",

@@ -16,6 +16,7 @@
 | 안전 수치표 대조 | `python docs/verification/safety/make_safety_tables.py --check` | 저장된 평가 CSV로 FMEA·FTTI 수치표를 다시 계산해 바이트 비교(평가 재실행 아님) |
 | mutation 도구 자체 테스트 | `python -m pytest docs/verification/mutation/test_mutate.py` | 변이 생성·적용·층 실행기 자체 테스트. 전체 변이 실행은 CI에서 하지 않는다(약 1시간, 타임아웃 판정이 러너 부하에 묶임 — PREREGISTRATION §9) |
 | mutation 수치표 대조 | `python docs/verification/mutation/make_mutation_tables.py --check` | 저장된 `raw/*.json`·`equivalence.json`으로 `MUTATION_TABLES.md`를 다시 만들어 바이트 비교(변이 재실행 아님) |
+| mutation v3 수치표·생존 분류 대조 | `make_mutation_tables_v3.py --check`, `build_equiv_v3.py --check` | 3·4차 원자료로 `MUTATION_TABLES_V3.md`를, 현재 `qp_refine.py`·`mpc.py`로 `equivalence_v3.json`을 다시 만들어 비교(대상 코드가 바뀌면 실패해 재분류가 필요함을 알린다) |
 | 로그 보관 | `ci-out/`를 OS별 artifact로 업로드 | 실패해도 업로드한다 |
 
 - golden 이후 다섯 대조 단계는 모두 `if: always()`라 앞 단계가 실패해도 실행된다. 각 단계는 `tee`로 파이프하지만 `exit ${PIPESTATUS[0]}`로 원래 명령의 종료 코드를 돌려준다.
@@ -80,10 +81,10 @@ ubuntu만 실패하면 OS·수치 라이브러리 차이, 두 OS 모두 실패�
 - 보고 수치는 원본 기준이다.
 - **CI 확인(2026-12-18, 커밋 `ebc6927`, 실행 50288847697)**: ubuntu-24.04 19/19, windows-2025 19/19 일치.
 
-## 로컬 확인 (확인됨, 실행, 2026-12-18)
+## 로컬 확인 (확인됨, 실행, 2026-12-18 · 테스트 수와 time_limit 집계는 2026-12-19 다시 실행)
 
 Linux, Python 3.9.25, numpy 2.0.2 / scipy 1.13.1 / osqp 1.1.1 / pytest 8.4.2(CI와 같은 고정 조합), CI와 같은 명령:
-- 단위 테스트 **480 passed**, 0 skipped. improved MPC solve 12,649회 중 기본 설정의 time_limit 발동 **0회**, 의도적 발동 103회(설정을 바꾼 테스트 3개, 모두 통과).
+- 단위 테스트 **518 passed**, 0 skipped. improved MPC solve 12,653회 중 기본 설정의 time_limit 발동 **0회**, 의도적 발동 103회(설정을 바꾼 테스트 3개, 모두 통과).
 - golden **6/6 PASS**(조향각 최대 차이 0.000000 rad).
-- 추적 매트릭스·UML·안전 수치표·mutation 수치표 대조 모두 일치, mutation 도구 자체 테스트 29 passed.
+- 추적 매트릭스·UML·안전 수치표·mutation 수치표 대조 모두 일치, mutation 도구 자체 테스트 35 passed(2026-12-19, v3 대상 3개 추가 뒤).
 - 결과 재현 대조(`check_results.py --os linux`): 19/19 일치(iteration 3: 재계산본 10개 + 원본 폐루프 eval, iteration 4: 원본 8개). iteration 3 11개는 앞서 확인했고 iteration 4 8개는 `--only it4`로 확인했다.
