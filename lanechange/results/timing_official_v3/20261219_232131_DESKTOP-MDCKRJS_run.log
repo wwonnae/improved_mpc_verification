@@ -1,0 +1,62 @@
+﻿[2026-12-19T23:21:31] repo=C:\Users\user\MPC_LINETRACING\_v3_timing\repo commit=42e299afe9f629c84963c5eda87c29942d72f7bf
+[2026-12-19T23:22:09] python: 3.9.12 (tags/v3.9.12:b28265d, Mar 23 2022, 23:52:46) [MSC v.1929 64 bit (AMD64)]
+[2026-12-19T23:22:11] golden: [PASS] paper seed=0: ��ġ (max|diff|=0.000000 rad)
+[2026-12-19T23:22:11] golden: [PASS] paper seed=1: ��ġ (max|diff|=0.000000 rad)
+[2026-12-19T23:22:11] golden: [PASS] paper seed=2: ��ġ (max|diff|=0.000000 rad)
+[2026-12-19T23:22:11] golden: [PASS] left_obstacle seed=0: ��ġ (max|diff|=0.000000 rad)
+[2026-12-19T23:22:11] golden: [PASS] left_obstacle seed=1: ��ġ (max|diff|=0.000000 rad)
+[2026-12-19T23:22:11] golden: [PASS] left_obstacle seed=2: ��ġ (max|diff|=0.000000 rad)
+[2026-12-19T23:22:11] golden: 
+[2026-12-19T23:22:11] golden: ��ü ���: PASS
+[2026-12-19T23:22:11] 측정 시작: baseline → lanechange\results\timing_official_v3\20261219_232131_DESKTOP-MDCKRJS_baseline
+[2026-12-19T23:22:11] baseline: cooldown 60s ...
+[2026-12-19T23:23:12] baseline: Exception in thread Thread-1:
+[2026-12-19T23:23:12] baseline: Traceback (most recent call last):
+[2026-12-19T23:23:12] baseline:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\threading.py", line 973, in _bootstrap_inner
+[2026-12-19T23:23:12] baseline:     self.run()
+[2026-12-19T23:23:12] baseline:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\threading.py", line 910, in run
+[2026-12-19T23:23:12] baseline:     self._target(*self._args, **self._kwargs)
+[2026-12-19T23:23:12] baseline:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\subprocess.py", line 1479, in _readerthread
+[2026-12-19T23:23:12] baseline:     buffer.append(fh.read())
+[2026-12-19T23:23:12] baseline: UnicodeDecodeError: 'cp949' codec can't decode byte 0xec in position 0: illegal multibyte sequence
+[2026-12-19T23:23:12] baseline: meets_official_condition = True
+[2026-12-19T23:23:14] baseline: [baseline/paper] 2.1s  mpc p99=0.42433099999918505ms  step p99=0.47283600000000003ms
+[2026-12-19T23:23:14] baseline: [baseline/left_obstacle] 0.1s  mpc p99=0.6237799999986764ms  step p99=0.2426399999999987ms
+[2026-12-19T23:23:16] baseline: [baseline/S6_psi-15] 1.9s  mpc p99=0.37338000000062294ms  step p99=0.41407000000000077ms
+[2026-12-19T23:23:16] baseline: done
+[2026-12-19T23:23:16] 측정 끝: baseline
+[2026-12-19T23:23:16] 측정 시작: v2 → lanechange\results\timing_official_v3\20261219_232131_DESKTOP-MDCKRJS_v2
+[2026-12-19T23:23:16] v2: cooldown 60s ...
+[2026-12-19T23:24:16] v2: Exception in thread Thread-1:
+[2026-12-19T23:24:16] v2: Traceback (most recent call last):
+[2026-12-19T23:24:16] v2:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\threading.py", line 973, in _bootstrap_inner
+[2026-12-19T23:24:16] v2:     self.run()
+[2026-12-19T23:24:16] v2:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\threading.py", line 910, in run
+[2026-12-19T23:24:16] v2:     self._target(*self._args, **self._kwargs)
+[2026-12-19T23:24:16] v2:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\subprocess.py", line 1479, in _readerthread
+[2026-12-19T23:24:16] v2:     buffer.append(fh.read())
+[2026-12-19T23:24:16] v2: UnicodeDecodeError: 'cp949' codec can't decode byte 0xec in position 0: illegal multibyte sequence
+[2026-12-19T23:24:16] v2: meets_official_condition = True
+[2026-12-19T23:24:20] v2: [v2/paper] 3.8s  mpc p99=1.9047530000005246ms  step p99=1.5812999999980093ms
+[2026-12-19T23:24:21] v2: [v2/left_obstacle] 0.2s  mpc p99=2.3166059999941457ms  step p99=0.759052000002502ms
+[2026-12-19T23:24:25] v2: [v2/S6_psi-15] 4.7s  mpc p99=2.4832799999990036ms  step p99=2.4409919999996488ms
+[2026-12-19T23:24:25] v2: done
+[2026-12-19T23:24:25] 측정 끝: v2
+[2026-12-19T23:24:25] 측정 시작: v3 → lanechange\results\timing_official_v3\20261219_232131_DESKTOP-MDCKRJS_v3
+[2026-12-19T23:24:26] v3: cooldown 60s ...
+[2026-12-19T23:25:26] v3: Exception in thread Thread-1:
+[2026-12-19T23:25:26] v3: Traceback (most recent call last):
+[2026-12-19T23:25:26] v3:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\threading.py", line 973, in _bootstrap_inner
+[2026-12-19T23:25:26] v3:     self.run()
+[2026-12-19T23:25:26] v3:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\threading.py", line 910, in run
+[2026-12-19T23:25:26] v3:     self._target(*self._args, **self._kwargs)
+[2026-12-19T23:25:26] v3:   File "C:\Users\user\AppData\Local\Programs\Python\Python39\lib\subprocess.py", line 1479, in _readerthread
+[2026-12-19T23:25:26] v3:     buffer.append(fh.read())
+[2026-12-19T23:25:26] v3: UnicodeDecodeError: 'cp949' codec can't decode byte 0xec in position 0: illegal multibyte sequence
+[2026-12-19T23:25:26] v3: meets_official_condition = True
+[2026-12-19T23:25:37] v3: [v3/paper] 10.8s  mpc p99=3.051949999999703ms  step p99=2.7407319999991935ms
+[2026-12-19T23:25:37] v3: [v3/left_obstacle] 0.5s  mpc p99=6.746740000002231ms  step p99=1.6474259999961325ms
+[2026-12-19T23:25:48] v3: [v3/S6_psi-15] 10.7s  mpc p99=3.720276000011608ms  step p99=3.3269199999961065ms
+[2026-12-19T23:25:48] v3: done
+[2026-12-19T23:25:48] 측정 끝: v3
+[2026-12-19T23:25:48] 전체 완료

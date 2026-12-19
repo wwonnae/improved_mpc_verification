@@ -40,8 +40,10 @@ analysis/           사전 계산(feasibility)과 결과 분석 스크립트(읽
 - v3를 만든 과정(`docs/design/DESIGN_IMPROVED_V3.md`): 이상탐지 결과를 Linux에서 다시 계산하다가 반복 상한에서 끊긴 근사해가 최적해에서
   크게 벗어난다는 것을 찾았다(I6). I6만 넣은 후보는 dev에서 차로 위반이 v2보다 1 step 늘어 미리 정한 규칙대로 기각했고, 원인을 추적해
   라인추종 전환 규칙을 고쳤다(I7). 후보·채택 규칙은 dev 실행 전에 적고 커밋했다.
-- 계산 시간: v2는 노트북 공식 조건에서 제어 1 step p99 1.413 ms, 최댓값 3.936 ms(`docs/design/RESULT_IMPROVED.md` §12).
-  v3는 클라우드 Linux에서 MPC solve p99 2.91 ms, 최댓값 39.8 ms다(같은 실행에서 v2는 p99 2.27 ms). 두 측정은 기기와 조건이 달라 직접 비교하지 않는다.
+- 계산 시간(노트북 공식 조건: AC 전원 + 전원 모드 "최고 성능", MPC solve 시간, 시나리오 3개, 예산 50 ms):
+  - v3(2026-12-19): p99 1.79–3.92 ms, 최댓값 7.8 ms. 같은 날 v2는 p99 1.33–1.46 ms(`docs/design/RESULT_IMPROVED_V3.md` §4-1).
+  - v2(2026-09-25): p99 1.38–1.44 ms, 최댓값 3.8 ms(`docs/design/RESULT_IMPROVED.md` §12).
+  - v3 판정 기준(p99 ≤ 5 ms)은 클라우드 Linux 측정으로 정해 두었다: p99 2.91 ms, 최댓값 39.8 ms.
 
 고장 탐지(폐루프, 기준 제어기 v3, 새 seed 1,100 에피소드, `lanechange/anomaly/DESIGN.md` §31)
 
