@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-   (pip가 Windows 한글 로캘(cp949)에서도 이 파일을 UTF-8로 읽게 한다)
 # 노트북 환경(현재 세션) — 실제 설치·검증 완료 버전을 고정.
 # 생성: `.venv`(Python 3.9.12, host DESKTOP-MDCKRJS) 확인. 2026-09-17.
 # 참고: 프로젝트 공용 `requirements.txt`는 범위만 지정합니다(환경 충돌 최소화 목적).

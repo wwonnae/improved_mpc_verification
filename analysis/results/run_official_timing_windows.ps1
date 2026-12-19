@@ -28,6 +28,7 @@ if (-not (Test-Path ".venv\Scripts\python.exe")) {
 }
 $py = Join-Path $root ".venv\Scripts\python.exe"
 & $py -m pip install --disable-pip-version-check -q -r lanechange\requirements-py39.txt 2>&1 | ForEach-Object { Log "pip: $_" }
+if ($LASTEXITCODE -ne 0) { Log "pip 설치 실패 — 측정 중단"; "FAILED pip" | Set-Content (Join-Path $outBase "${stamp}_${host_}_STATUS.txt"); exit 1 }
 & $py -m pip freeze | Set-Content -Path (Join-Path $outBase "${stamp}_${host_}_pip_freeze.txt") -Encoding UTF8
 Log "python: $(& $py -c 'import sys;print(sys.version)')"
 

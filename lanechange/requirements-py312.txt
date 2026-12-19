@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-   (pip가 Windows 한글 로캘(cp949)에서도 이 파일을 UTF-8로 읽게 한다)
 # SSAFY PC 환경 — docs/design/DESIGN_BASELINE.md §6에 기록된 확인값을 고정.
 # 대상 Python: 3.12.9 (pip requirements 파일은 인터프리터 버전을 직접 지정할 수 없어 주석으로만 기록)
 # 참고: 프로젝트 공용 `requirements.txt`는 범위만 지정합니다(환경 충돌 최소화 목적).
