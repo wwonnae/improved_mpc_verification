@@ -1,0 +1,12 @@
+{
+ "problems": {
+  "random": 900,
+  "mpc_dev": 3418
+ },
+ "differing_outputs": {
+  "qp_refine:223": 0,
+  "qp_refine:224": 0,
+  "qp_refine:225": 0
+ },
+ "clarabel_max_iterations": 17
+}

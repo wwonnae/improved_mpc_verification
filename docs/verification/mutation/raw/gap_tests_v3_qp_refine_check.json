@@ -1,0 +1,677 @@
+{
+ "tests": "lanechange/tests/test_mutation_gaps_v3.py",
+ "deselect_k": null,
+ "tests_sha256": "99980253129d651fde37cc9a0b1705820f62f5e107cc96ecc8bd5be87c0b86d6",
+ "module": "qp_refine",
+ "started": "2026-12-19T16:10:48",
+ "git": {
+  "commit": "71ba0fb6344c9f60809b85a4e1908ed2d23a059d",
+  "dirty": true
+ },
+ "python": "3.9.25",
+ "criterion3_docstring": {
+  "test_kkt_stationarity_ratio_exact_value": true,
+  "test_kkt_primal_ratio_exact_value": true,
+  "test_kkt_dual_ratio_exact_value": true,
+  "test_kkt_complementarity_ratio_exact_value": true,
+  "test_kkt_complementarity_threshold_is_strict": true,
+  "test_certified_accepts_ratio_exactly_one": true,
+  "test_merge_identical_rows_with_no_rows": true,
+  "test_scatter_duals_small_positive_dual_goes_to_upper_bound_row": true,
+  "test_scatter_duals_uses_distance_to_bound": true,
+  "test_active_set_nonfinite_dual_start_rejected": true,
+  "test_active_set_start_includes_row_within_primal_gap": true,
+  "test_active_set_start_excludes_row_exactly_at_primal_gap": true,
+  "test_active_set_start_dual_threshold_is_strict_and_relative": true,
+  "test_active_set_start_ignores_wrong_sign_dual_near_lower_bound": true,
+  "test_active_set_start_near_both_bounds_keeps_lower_only": true,
+  "test_active_set_adds_violated_bound": true,
+  "test_active_set_drops_wrong_sign_bound": true,
+  "test_active_set_primal_tolerance_is_relative_to_bound": true,
+  "test_active_set_dual_tolerance_scales_with_largest_dual": true,
+  "test_active_set_dual_tolerance_with_small_duals": true,
+  "test_active_set_dual_sign_threshold_is_strict": true,
+  "test_active_set_iterative_refinement_reduces_kkt_residual": true,
+  "test_clarabel_solve_prints_nothing": true,
+  "test_clarabel_duals_satisfy_kkt_including_equalities": true,
+  "test_refine_rejects_nonfinite_clarabel_solution": true,
+  "test_i7_accepts_threshold_below_one_degree": true,
+  "test_i6_guard_rejects_merged_dynamics_row": true,
+  "test_i6_guard_checks_only_dynamics_rows": true,
+  "test_i6_certified_solution_feeds_i3_shift": true,
+  "test_i6_compute_time_is_elapsed_milliseconds": true
+ },
+ "mutants": [
+  {
+   "id": "qp_refine:002",
+   "line": 27,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap"
+  },
+  {
+   "id": "qp_refine:010",
+   "line": 31,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_includes_row_within_primal_gap[0.9999995]"
+  },
+  {
+   "id": "qp_refine:028",
+   "line": 66,
+   "operator": "const",
+   "killed": true,
+   "status": "killed_exception",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_merge_identical_rows_with_no_rows"
+  },
+  {
+   "id": "qp_refine:042",
+   "line": 81,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.44,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_scatter_duals_small_positive_dual_goes_to_upper_bound_row"
+  },
+  {
+   "id": "qp_refine:044",
+   "line": 82,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_scatter_duals_uses_distance_to_bound"
+  },
+  {
+   "id": "qp_refine:062",
+   "line": 98,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.4,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_stationarity_ratio_exact_value"
+  },
+  {
+   "id": "qp_refine:067",
+   "line": 99,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_primal_ratio_exact_value[l0-u0-x0-166666666.66666666]"
+  },
+  {
+   "id": "qp_refine:073",
+   "line": 100,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_primal_ratio_exact_value[l1-u1-x1-166666666.66666666]"
+  },
+  {
+   "id": "qp_refine:074",
+   "line": 100,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_primal_ratio_exact_value[l1-u1-x1-166666666.66666666]"
+  },
+  {
+   "id": "qp_refine:075",
+   "line": 100,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_primal_ratio_exact_value[l1-u1-x1-166666666.66666666]"
+  },
+  {
+   "id": "qp_refine:079",
+   "line": 101,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_stationarity_ratio_exact_value"
+  },
+  {
+   "id": "qp_refine:081",
+   "line": 102,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.44,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_dual_ratio_exact_value"
+  },
+  {
+   "id": "qp_refine:082",
+   "line": 102,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_stationarity_ratio_exact_value"
+  },
+  {
+   "id": "qp_refine:084",
+   "line": 102,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_dual_ratio_exact_value"
+  },
+  {
+   "id": "qp_refine:086",
+   "line": 103,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l0-u0-x0-lam0-550000000.0]"
+  },
+  {
+   "id": "qp_refine:090",
+   "line": 104,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.41,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_dual_ratio_exact_value"
+  },
+  {
+   "id": "qp_refine:097",
+   "line": 107,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_threshold_is_strict"
+  },
+  {
+   "id": "qp_refine:101",
+   "line": 108,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_threshold_is_strict"
+  },
+  {
+   "id": "qp_refine:108",
+   "line": 110,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.36,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l2-u2-x2-lam2-666666666.6666666]"
+  },
+  {
+   "id": "qp_refine:109",
+   "line": 110,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.36,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l0-u0-x0-lam0-550000000.0]"
+  },
+  {
+   "id": "qp_refine:110",
+   "line": 110,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l1-u1-x1-lam1-625000000.0]"
+  },
+  {
+   "id": "qp_refine:113",
+   "line": 111,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_complementarity_ratio_exact_value[l0-u0-x0-lam0-550000000.0]"
+  },
+  {
+   "id": "qp_refine:116",
+   "line": 111,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_kkt_stationarity_ratio_exact_value"
+  },
+  {
+   "id": "qp_refine:119",
+   "line": 116,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_certified_accepts_ratio_exactly_one"
+  },
+  {
+   "id": "qp_refine:125",
+   "line": 124,
+   "operator": "operand_drop",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_nonfinite_dual_start_rejected"
+  },
+  {
+   "id": "qp_refine:136",
+   "line": 130,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_dual_threshold_is_strict_and_relative"
+  },
+  {
+   "id": "qp_refine:140",
+   "line": 132,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_dual_threshold_is_strict_and_relative"
+  },
+  {
+   "id": "qp_refine:141",
+   "line": 132,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.41,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_includes_row_within_primal_gap[0.9999995]"
+  },
+  {
+   "id": "qp_refine:142",
+   "line": 132,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.38,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap"
+  },
+  {
+   "id": "qp_refine:143",
+   "line": 132,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.37,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_includes_row_within_primal_gap[0.9999995]"
+  },
+  {
+   "id": "qp_refine:144",
+   "line": 132,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.37,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_includes_row_within_primal_gap[0.9999995]"
+  },
+  {
+   "id": "qp_refine:146",
+   "line": 133,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.36,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_dual_threshold_is_strict_and_relative"
+  },
+  {
+   "id": "qp_refine:148",
+   "line": 133,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.38,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap"
+  },
+  {
+   "id": "qp_refine:150",
+   "line": 133,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.38,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_ignores_wrong_sign_dual_near_lower_bound"
+  },
+  {
+   "id": "qp_refine:151",
+   "line": 134,
+   "operator": "assign_del",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.37,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_near_both_bounds_keeps_lower_only"
+  },
+  {
+   "id": "qp_refine:152",
+   "line": 135,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.37,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_adds_violated_bound[-10.0--inf-1.0-1.0]"
+  },
+  {
+   "id": "qp_refine:153",
+   "line": 135,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.38,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_adds_violated_bound[-10.0--inf-1.0-1.0]"
+  },
+  {
+   "id": "qp_refine:167",
+   "line": 149,
+   "operator": "assign_del",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.46,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_iterative_refinement_reduces_kkt_residual"
+  },
+  {
+   "id": "qp_refine:168",
+   "line": 149,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.49,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_iterative_refinement_reduces_kkt_residual"
+  },
+  {
+   "id": "qp_refine:179",
+   "line": 158,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.37,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[True]"
+  },
+  {
+   "id": "qp_refine:180",
+   "line": 158,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[True]"
+  },
+  {
+   "id": "qp_refine:181",
+   "line": 158,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.44,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[True]"
+  },
+  {
+   "id": "qp_refine:182",
+   "line": 158,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.37,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[True]"
+  },
+  {
+   "id": "qp_refine:185",
+   "line": 159,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.45,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[False]"
+  },
+  {
+   "id": "qp_refine:186",
+   "line": 159,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.45,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[False]"
+  },
+  {
+   "id": "qp_refine:187",
+   "line": 159,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.41,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[False]"
+  },
+  {
+   "id": "qp_refine:188",
+   "line": 159,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.39,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_primal_tolerance_is_relative_to_bound[False]"
+  },
+  {
+   "id": "qp_refine:190",
+   "line": 160,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.38,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_tolerance_scales_with_largest_dual[1.0005e-06]"
+  },
+  {
+   "id": "qp_refine:191",
+   "line": 160,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.37,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_tolerance_scales_with_largest_dual[1.0005e-06]"
+  },
+  {
+   "id": "qp_refine:192",
+   "line": 160,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.39,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_tolerance_scales_with_largest_dual[1.0005e-06]"
+  },
+  {
+   "id": "qp_refine:193",
+   "line": 160,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.38,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_tolerance_with_small_duals"
+  },
+  {
+   "id": "qp_refine:195",
+   "line": 161,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.39,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_sign_threshold_is_strict[True]"
+  },
+  {
+   "id": "qp_refine:197",
+   "line": 162,
+   "operator": "rel",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.45,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_dual_sign_threshold_is_strict[False]"
+  },
+  {
+   "id": "qp_refine:199",
+   "line": 163,
+   "operator": "operand_drop",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.4,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap"
+  },
+  {
+   "id": "qp_refine:201",
+   "line": 163,
+   "operator": "operand_drop",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.43,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap"
+  },
+  {
+   "id": "qp_refine:202",
+   "line": 163,
+   "operator": "operand_drop",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.44,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_drops_wrong_sign_bound[-1.0--inf-1.0-1.0-0.5-0.5]"
+  },
+  {
+   "id": "qp_refine:203",
+   "line": 163,
+   "operator": "operand_drop",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.45,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_drops_wrong_sign_bound[1.0--1.0-inf--1.0--0.5--0.5]"
+  },
+  {
+   "id": "qp_refine:208",
+   "line": 168,
+   "operator": "assign_del",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.45,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap"
+  },
+  {
+   "id": "qp_refine:209",
+   "line": 169,
+   "operator": "assign_del",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.42,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_active_set_start_excludes_row_exactly_at_primal_gap"
+  },
+  {
+   "id": "qp_refine:221",
+   "line": 185,
+   "operator": "assign_del",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.56,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_clarabel_solve_prints_nothing"
+  },
+  {
+   "id": "qp_refine:232",
+   "line": 194,
+   "operator": "assign_del",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.51,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_clarabel_duals_satisfy_kkt_including_equalities"
+  },
+  {
+   "id": "qp_refine:245",
+   "line": 207,
+   "operator": "operand_drop",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.54,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_refine_rejects_nonfinite_clarabel_solution"
+  }
+ ],
+ "criterion1_original": {
+  "status": "pass",
+  "seconds": 0.53
+ },
+ "summary": {
+  "criterion1_pass": true,
+  "criterion3_all": true,
+  "n_targets": 62,
+  "n_killed": 62,
+  "survived": []
+ }
+}

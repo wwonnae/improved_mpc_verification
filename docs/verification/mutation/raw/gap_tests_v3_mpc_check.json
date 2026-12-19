@@ -1,0 +1,137 @@
+{
+ "tests": "lanechange/tests/test_mutation_gaps_v3.py",
+ "deselect_k": null,
+ "tests_sha256": "99980253129d651fde37cc9a0b1705820f62f5e107cc96ecc8bd5be87c0b86d6",
+ "module": "improved_mpc_i6i7",
+ "started": "2026-12-19T16:11:15",
+ "git": {
+  "commit": "71ba0fb6344c9f60809b85a4e1908ed2d23a059d",
+  "dirty": true
+ },
+ "python": "3.9.25",
+ "criterion3_docstring": {
+  "test_kkt_stationarity_ratio_exact_value": true,
+  "test_kkt_primal_ratio_exact_value": true,
+  "test_kkt_dual_ratio_exact_value": true,
+  "test_kkt_complementarity_ratio_exact_value": true,
+  "test_kkt_complementarity_threshold_is_strict": true,
+  "test_certified_accepts_ratio_exactly_one": true,
+  "test_merge_identical_rows_with_no_rows": true,
+  "test_scatter_duals_small_positive_dual_goes_to_upper_bound_row": true,
+  "test_scatter_duals_uses_distance_to_bound": true,
+  "test_active_set_nonfinite_dual_start_rejected": true,
+  "test_active_set_start_includes_row_within_primal_gap": true,
+  "test_active_set_start_excludes_row_exactly_at_primal_gap": true,
+  "test_active_set_start_dual_threshold_is_strict_and_relative": true,
+  "test_active_set_start_ignores_wrong_sign_dual_near_lower_bound": true,
+  "test_active_set_start_near_both_bounds_keeps_lower_only": true,
+  "test_active_set_adds_violated_bound": true,
+  "test_active_set_drops_wrong_sign_bound": true,
+  "test_active_set_primal_tolerance_is_relative_to_bound": true,
+  "test_active_set_dual_tolerance_scales_with_largest_dual": true,
+  "test_active_set_dual_tolerance_with_small_duals": true,
+  "test_active_set_dual_sign_threshold_is_strict": true,
+  "test_active_set_iterative_refinement_reduces_kkt_residual": true,
+  "test_clarabel_solve_prints_nothing": true,
+  "test_clarabel_duals_satisfy_kkt_including_equalities": true,
+  "test_refine_rejects_nonfinite_clarabel_solution": true,
+  "test_i7_accepts_threshold_below_one_degree": true,
+  "test_i6_guard_rejects_merged_dynamics_row": true,
+  "test_i6_guard_checks_only_dynamics_rows": true,
+  "test_i6_certified_solution_feeds_i3_shift": true,
+  "test_i6_compute_time_is_elapsed_milliseconds": true
+ },
+ "mutants": [
+  {
+   "id": "improved_mpc_i6i7:012",
+   "line": 159,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.55,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i7_accepts_threshold_below_one_degree"
+  },
+  {
+   "id": "improved_mpc_i6i7:016",
+   "line": 216,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.53,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_guard_rejects_merged_dynamics_row"
+  },
+  {
+   "id": "improved_mpc_i6i7:017",
+   "line": 216,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.55,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_guard_rejects_merged_dynamics_row"
+  },
+  {
+   "id": "improved_mpc_i6i7:019",
+   "line": 216,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.57,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_guard_checks_only_dynamics_rows"
+  },
+  {
+   "id": "improved_mpc_i6i7:020",
+   "line": 216,
+   "operator": "const",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.52,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_guard_checks_only_dynamics_rows"
+  },
+  {
+   "id": "improved_mpc_i6i7:026",
+   "line": 497,
+   "operator": "assign_del",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.48,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_certified_solution_feeds_i3_shift"
+  },
+  {
+   "id": "improved_mpc_i6i7:028",
+   "line": 498,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.49,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_compute_time_is_elapsed_milliseconds"
+  },
+  {
+   "id": "improved_mpc_i6i7:029",
+   "line": 498,
+   "operator": "arith",
+   "killed": true,
+   "status": "killed",
+   "seconds": 0.55,
+   "returncode": 1,
+   "first_failure": "lanechange.tests.test_mutation_gaps_v3::test_i6_compute_time_is_elapsed_milliseconds"
+  }
+ ],
+ "criterion1_original": {
+  "status": "pass",
+  "seconds": 0.52
+ },
+ "summary": {
+  "criterion1_pass": true,
+  "criterion3_all": true,
+  "n_targets": 8,
+  "n_killed": 8,
+  "survived": []
+ }
+}

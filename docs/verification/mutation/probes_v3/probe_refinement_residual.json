@@ -1,0 +1,17 @@
+{
+ "original": {
+  "certified": 46,
+  "stationarity_median": 1.947840503739269e-07,
+  "stationarity_max": 4.588131386202593e-07
+ },
+ "qp_refine:167": {
+  "certified": 46,
+  "stationarity_median": 1.6780797179525676e-06,
+  "stationarity_max": 3.072000324677272e-05
+ },
+ "qp_refine:168": {
+  "certified": 49,
+  "stationarity_median": 3.4459678302781327e-06,
+  "stationarity_max": 6.146440681383676e-05
+ }
+}
